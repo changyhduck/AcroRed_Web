@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        var xhr = new XMLHttpRequest();
+        var pageTitle = document.title;
+        xhr.open("GET", "data_collection.php?title=" + encodeURIComponent(pageTitle), true);
+        xhr.send();
+      });
+    </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>關於瑞紅科技 | 超融合、非聚合式架構專家</title>
+  <meta name="description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇。">
+  <meta name="keywords" content="代替,replace,alternative,VMware,vSphere,vSAN,叢集儲存,軟體定義儲存,SDS,Software Defined Storage,超融合,HCI,Hyper-Converged Infrastructure,非聚合式,Disaggregated,dHCI,虛擬機器,VM,Virtual Machine,虛擬桌面,Virtual Desktop,vdi,idv,3D繪圖,渲染,GPU,vGPU,計算主機,混合主機,儲存主機,computing node,hybrid node,storage node,雲基礎設備,cloud,雲主機,雲桌面,快照,snapshot,備份,backup,避風港,Air Gap,離線式備份,停電防護,邊緣運算,edge computing,人工智慧,AI,精簡型電腦,Thin Client,工控,儲存器,Storage,iSCSI,NAS,samba,HA,高可用性,不可變快照,immutable snapshot,USB passthrough,Keypro">
+  <meta property="og:title" content="關於瑞紅科技 | 超融合架構專家">
+  <meta property="og:description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com/"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'acrored-blue': '#1e3a8a',
+            'acrored-light-blue': '#3b82f6',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .feature-card:hover {
+      transform: translateY(-5px);
+      transition: transform 0.3s ease;
+    }
+    .comparison-table th, .comparison-table td {
+      border: 1px solid #e5e7eb;
+      padding: 1rem;
+      text-align: center;
+    }
+    .comparison-table .highlight {
+      background-color: #eff6ff;
+      font-weight: 600;
+    }
+    .comparison-table .fa-check-circle {
+      color: #10b981;
+    }
+    .comparison-table .fa-times-circle {
+      color: #ef4444;
+    }
+    .hero-gradient {
+      background: #416ACE;
+    }
+    .section-bg {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    }
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .step-number {
+      background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+      box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+    }
+    .download-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      transition: all 0.3s ease;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    /* 下拉選單加上scroll bar，避免超過螢幕高度 */
+    #dropdown,
+    #solutions-dropdown {
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <header class="hero-gradient text-white p-4 shadow-lg sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="flex flex-col">
+          <h1 class="text-4xl font-bold leading-tight text-red-500" style="letter-spacing: 0.15em; margin-bottom: -0.25rem;">瑞紅科技</h1>
+          <div class="text-xs font-medium text-white leading-tight" style="width: fit-content;">AcroRed Technologies, Inc.</div>
+        </div>
+      </div>
+      <nav class="flex items-center space-x-6">
+        <a href="index.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-home"></i> 首頁</a>
+        <a href="news.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-newspaper"></i> 最新消息</a>
+        <div class="relative">
+          <button onclick="toggleDropdown()" class="hover:text-blue-200 transition-colors font-medium flex items-center"><i class="fas fa-box"></i>&nbsp;產品 <i class="fas fa-chevron-down ml-1"></i></button>
+          <div id="dropdown" class="absolute top-full left-0 mt-2 w-64 bg-white rounded-md shadow-lg z-20 hidden">
+            <a href="cloud_computing.html" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50" onclick="closeDropdown()"> 雲計算</a>
+            <a href="cloud_computing.html#host-cloud" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 超融合主機雲</a>
+            <a href="cloud_computing.html#smart-desktop-cloud" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 超融合智慧桌面雲</a>
+            <a href="cloud_computing.html#desktop-cloud" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 超融合桌面雲</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="cloud_storage.html" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50" onclick="closeDropdown()">雲儲存</a>
+            <a href="cloud_storage.html#iscsi" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ iSCSI儲存器</a>
+            <a href="cloud_storage.html#nas" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ NAS儲存器</a>
+            <a href="cloud_storage.html#airgap" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 避風港儲存器</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="edge_computing.html" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50" onclick="closeDropdown()">邊計算</a>
+            <a href="edge_computing.html#smart-office-workstation" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 智慧文書工作站</a>
+            <a href="edge_computing.html#smart-graphics-workstation" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 智慧3D繪圖工作站</a>
+            <a href="edge_computing.html#smart-industrial-workstation" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 智慧工控工作站</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="client.html" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50" onclick="closeDropdown()">端裝置</a>
+            <a href="client.html#acroviewer" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 虛擬桌面連線軟體(免費)</a>
+            <a href="client.html#office-thin-client" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 文書型精簡型電腦</a>
+            <a href="client.html#professional-thin-client" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 3D繪圖型精簡型電腦</a>
+            <a href="client.html#industrial-thin-client" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 工控型精簡型電腦</a>
+            
+            <div class="border-t border-gray-200"></div>
+            <a href="backup.html" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50" onclick="closeDropdown()">資料保全</a>
+            <a href="backup.html#snapshot" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 快照和排程快照</a>
+            <a href="backup.html#backup" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 備份和排程備份</a>
+          </div>
+        </div>
+        <div class="relative">
+          <button onclick="toggleSolutionsDropdown()" class="hover:text-blue-200 transition-colors font-medium flex items-center">
+            <i class="fas fa-cogs"></i>&nbsp;解決方案 <i class="fas fa-chevron-down ml-1"></i>
+          </button>
+          <div id="solutions-dropdown" class="absolute top-full left-0 mt-2 w-48 bg-white rounded-md shadow-lg z-20 hidden">
+            <a href="coming_soon.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100" style="display:none;"><i class="fas fa-server"></i> 虛擬機器解決方案</a>
+            <a href="coming_soon.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100" style="display:none;"><i class="fas fa-desktop"></i> 虛擬桌面解決方案</a>
+            <a href="info_security.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 font-bold text-acrored-blue"><i class="fas fa-shield-alt"></i> 資安解決方案</a>
+          </div>
+        </div>
+        <a href="seeking_distributors.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-handshake"></i> 徵經銷商</a>
+        <a href="about_acrored.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-info-circle"></i> 關於我們</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-10 pb-20 px-4 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="max-w-7xl mx-auto mb-16">
+          <h2 class="text-5xl font-bold mb-6 leading-tight text-center" style="color: #416ACE;">關於瑞紅科技</h2>
+          <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed text-left">瑞紅科技創立於2007年，總部設於桃園，資本額新台幣6億元。瑞紅科技既是「超融合雲基礎設備」的<strong style="color: #416ACE;">原廠</strong>，也是「超融合雲基礎設備」 之<strong style="color: #416ACE;">系統整合商(SI)</strong>，直接對終端客戶提供「一站式採購、一條龍服務」，累積20幾年之研發、規劃、導入、銷售和售後服務經驗。</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="flex justify-center mb-12 flex-wrap">
+          <div class="bg-gray-100 p-1 rounded-lg flex flex-wrap">
+            <button id="intro-tab" class="px-8 py-3 rounded-md font-semibold transition-colors bg-acrored-blue text-white">
+              <i class="fas fa-info-circle mr-2"></i>瑞紅科技簡介
+            </button>
+            <button id="products-tab" class="px-8 py-3 rounded-md font-semibold transition-colors text-gray-700 hover:text-acrored-blue">
+              <i class="fas fa-box mr-2"></i>主要商品和服務項目
+            </button>
+            <button id="history-tab" class="px-8 py-3 rounded-md font-semibold transition-colors text-gray-700 hover:text-acrored-blue">
+              <i class="fas fa-history mr-2"></i>公司沿革
+            </button>
+            <button id="contact-tab" class="px-8 py-3 rounded-md font-semibold transition-colors text-gray-700 hover:text-acrored-blue">
+              <i class="fas fa-address-book mr-2"></i>聯絡我們
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="intro-content" class="tab-content">
+          <div>
+            <h3 class="text-3xl font-bold mb-8 text-acrored-blue">瑞紅科技之研發與產品</h3>
+            <p class="text-lg mb-8 text-gray-700 leading-relaxed">研發團隊自2000年開始即研發「超融合雲基礎設備」，包含下列功能：非聚合式之虛擬化平台、軟體定義儲存、軟體定義網路、主機雲、桌面雲、智慧桌面雲、智慧文書工作站、智慧繪圖工作站、智慧工控工作站、手機是電腦、軟體定義網路、停電防護、離線式之資料保全、iSCSI儲存器(HA功能)、NAS儲存器(不可變快照功能)、避風港儲存器(AirGap等級隔離之異備功能)、精簡型電腦。</p>
+            <div class="grid grid-cols-1 md:grid-cols-[36.7%_26.4%_36.9%] gap-4">
+              <img src="pic/lobby1.jpg" alt="瑞紅科技大廳1" class="w-full object-contain rounded-lg shadow-lg">
+              <img src="pic/lobby2.jpg" alt="瑞紅科技大廳2" class="w-full object-contain rounded-lg shadow-lg">
+              <img src="pic/lab1.jpg" alt="瑞紅科技實驗室" class="w-full object-contain rounded-lg shadow-lg">
+            </div>
+          </div>
+
+          <div class="mt-16">
+            <h3 class="text-3xl font-bold mb-12 text-acrored-blue text-center">經營理念</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl shadow-lg">
+                <i class="fas fa-handshake text-3xl text-blue-600 mb-4"></i>
+                <h4 class="text-xl font-semibold mb-2 text-acrored-blue">誠勤樸實</h4>
+                <p class="text-gray-700">以誠信、勤奮、樸素、實在的態度面對每一位客戶</p>
+              </div>
+              <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl shadow-lg">
+                <i class="fas fa-lightbulb text-3xl text-green-600 mb-4"></i>
+                <h4 class="text-xl font-semibold mb-2 text-acrored-blue">前瞻創新</h4>
+                <p class="text-gray-700">不斷創新，引領雲端技術的前瞻發展</p>
+              </div>
+              <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl shadow-lg">
+                <i class="fas fa-trophy text-3xl text-purple-600 mb-4"></i>
+                <h4 class="text-xl font-semibold mb-2 text-acrored-blue">追求卓越</h4>
+                <p class="text-gray-700">追求卓越品質，提供最佳的解決方案</p>
+              </div>
+              <div class="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-xl shadow-lg">
+                <i class="fas fa-smile text-3xl text-red-600 mb-4"></i>
+                <h4 class="text-xl font-semibold mb-2 text-acrored-blue">客戶滿意</h4>
+                <p class="text-gray-700">以客戶滿意為最高目標，提供優質服務</p>
+              </div>
+              <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-xl shadow-lg">
+                <i class="fas fa-users text-3xl text-yellow-600 mb-4"></i>
+                <h4 class="text-xl font-semibold mb-2 text-acrored-blue">員工滿意</h4>
+                <p class="text-gray-700">關心員工福祉，創造良好的工作環境</p>
+              </div>
+              <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-xl shadow-lg">
+                <i class="fas fa-heart text-3xl text-indigo-600 mb-4"></i>
+                <h4 class="text-xl font-semibold mb-2 text-acrored-blue">社會責任</h4>
+                <p class="text-gray-700">積極履行社會責任，貢獻社會發展</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="products-content" class="tab-content hidden">
+          <div class="max-w-6xl mx-auto">
+            <h3 class="text-3xl font-bold mb-12 text-acrored-blue text-center">主要商品和服務項目</h3>
+            
+            <div class="flex flex-row flex-wrap gap-12 justify-center">
+              <div>
+                <h4 class="text-2xl font-semibold mb-6 text-acrored-blue">主要商品</h4>
+                <ul class="space-y-4">
+                  <li class="flex items-start">
+                    <div class="flex-shrink-0 w-6 h-6 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
+                      <i class="fas fa-cloud text-white text-xs"></i>
+                    </div>
+                    <span class="text-gray-700"><strong>雲產品</strong></span>
+                  </li>
+                  <li class="flex items-start">
+                    <div class="flex-shrink-0 w-6 h-6 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
+                      <i class="fas fa-database text-white text-xs"></i>
+                    </div>
+                    <span class="text-gray-700"><strong>雲儲存</strong></span>
+                  </li>
+                  <li class="flex items-start">
+                    <div class="flex-shrink-0 w-6 h-6 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
+                      <i class="fas fa-microchip text-white text-xs"></i>
+                    </div>
+                    <span class="text-gray-700"><strong>邊產品</strong></span>
+                  </li>
+                  <li class="flex items-start">
+                    <div class="flex-shrink-0 w-6 h-6 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
+                      <i class="fas fa-desktop text-white text-xs"></i>
+                    </div>
+                    <span class="text-gray-700"><strong>端產品</strong></span>
+                  </li>
+                  <li class="flex items-start">
+                    <div class="flex-shrink-0 w-6 h-6 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
+                      <i class="fas fa-shield-alt text-white text-xs"></i>
+                    </div>
+                    <span class="text-gray-700"><strong>資料保全</strong></span>
+                  </li>
+                  <li class="flex items-start">
+                    <div class="flex-shrink-0 w-6 h-6 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
+                      <i class="fas fa-lock text-white text-xs"></i>
+                    </div>
+                    <span class="text-gray-700"><strong>避風港解決方案</strong></span>
+                  </li>
+                </ul>
+              </div>
+              
+              <div>
+                <h4 class="text-2xl font-semibold mb-6 text-acrored-blue">服務項目</h4>
+                <ul class="space-y-4">
+                  <li class="flex items-start">
+                    <div class="flex-shrink-0 w-6 h-6 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
+                      <i class="fas fa-server text-white text-xs"></i>
+                    </div>
+                    <span class="text-gray-700"><strong>虛擬機器基礎設備之規劃、販售、導入和售後服務</strong></span>
+                  </li>
+                  <li class="flex items-start">
+                    <div class="flex-shrink-0 w-6 h-6 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
+                      <i class="fas fa-desktop text-white text-xs"></i>
+                    </div>
+                    <span class="text-gray-700"><strong>虛擬桌面基礎設備之規劃、販售、導入和售後服務</strong></span>
+                  </li>
+                  <li class="flex items-start">
+                    <div class="flex-shrink-0 w-6 h-6 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
+                      <i class="fas fa-shield-alt text-white text-xs"></i>
+                    </div>
+                    <span class="text-gray-700"><strong>避風港級備份之規劃、販售、導入和售後服務</strong></span>
+                  </li>
+                  <li class="flex items-start">
+                    <div class="flex-shrink-0 w-6 h-6 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
+                      <i class="fas fa-lock text-white text-xs"></i>
+                    </div>
+                    <span class="text-gray-700"><strong>資訊安全設備之規劃、販售、導入和售後服務</strong></span>
+                  </li>
+                  <li class="flex items-start">
+                    <div class="flex-shrink-0 w-6 h-6 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
+                      <i class="fas fa-network-wired text-white text-xs"></i>
+                    </div>
+                    <span class="text-gray-700"><strong>網路設備之規劃、販售、導入和售後服務</strong></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="history-content" class="tab-content hidden">
+          <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead class="bg-acrored-blue text-white">
+                  <tr>
+                    <th class="px-6 py-4 text-left font-semibold">年 分</th>
+                    <th class="px-6 py-4 text-left font-semibold">事 紀</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2016 年</td>
+                    <td class="px-6 py-4 text-gray-700">【賀】本公司榮獲桃園市105年度優良商號！</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2016 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表獨力研發之「桌面雲、主機雲 (超大型)」基礎設備 (公有雲)。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2015 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表獨力研發之「桌面雲、主機雲 (大型)」基礎設備 (自建雲)。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2015 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表獨力研發之「超融合桌面雲 (中型)」基礎設備 (自建雲)。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2015 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表獨力研發之「超融合桌面雲 (小型)」基礎設備 (自建雲)。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2015 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表搭配瑞紅科技桌面雲之「精簡型電腦」。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2015 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表獨力研發之「桌面雲」系統。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2014 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表獨力研發之高安全性「備份雲」系統。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2013 年</td>
+                    <td class="px-6 py-4 text-gray-700">【賀】「主機雲」榮獲某物聯網公司之評比第一名，並獲採用於其資訊中心！</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2013 年</td>
+                    <td class="px-6 py-4 text-gray-700">【賀】「高可用性iSCSI儲存器」榮獲某大多系統運營商(MSO)之評比第一名，並獲採用於其資訊中心！</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2013 年</td>
+                    <td class="px-6 py-4 text-gray-700">【賀】「高可用性iSCSI儲存器」榮獲某農漁會資訊中心之評比第一名，並獲採用於其資訊中心！</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2013 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表「雲遊四海」網頁雲端儲存系統之「音樂廳」功能。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2013 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表「高可用性快速復原」功能。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2012 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表「雲遊四海」網頁雲端儲存系統。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2012 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表「虛擬化鑽石包」- 雲計算虛擬化解決方案。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2012 年</td>
+                    <td class="px-6 py-4 text-gray-700">「高可用性iSCSI儲存器」榮獲某大跨國集團之嚴格測試，並獲採用於該集團之資訊總部。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2012 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表 64位元 iSCSI 雲端儲存器，效能可達 2,220MB/s。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2011 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表「IP SAN管理系統」。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2011 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表「高可用性iSCSI儲存器」，提供無間斷的儲存服務。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2011 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表「異地備援」和「異地克隆」。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2010 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表「儲存資源隨需分配」、「Volume Clone」、「iClone」。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2010 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表「準連續性資料保護」達成每 30秒備份 1次 (相較於業界每15 分鐘備份1次，好30倍)。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2010 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表排程快照系統，最大可達 4,000層快照，第 4,000層快照的效能和第一層的快照性能一樣，可達原始效能之95%。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2009 年</td>
+                    <td class="px-6 py-4 text-gray-700">取得中華人民共和國國家知識產權局「一種iSCSI服務的磁盤虛擬化方法」之發明專利證書 (專利號：ZL 2009 10159221.2)。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2009 年</td>
+                    <td class="px-6 py-4 text-gray-700">取得中華人民共和國國家知識產權局「IP儲存建置器」之實用新型專利證書 (專利號：ZL 2009 2 0162209.2)。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2009 年</td>
+                    <td class="px-6 py-4 text-gray-700">取得「IP儲存建置器」之新型專利技術報告(新型第M 364231號)，使得新型第M 364231號專利等於發明專利。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2009 年</td>
+                    <td class="px-6 py-4 text-gray-700">取得中華民國「IP儲存建置器」之專利證書(新型第M 364231號)。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2009 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表可擴充之 iSCSI 儲存器，效能可達1,300 MB/s。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2008 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表 iSCSI 雲端儲存系統，10GbE iSCSI 儲存器可以建立10,000個帳號，同時服務4,000個iSCSI 連線。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2008 年</td>
+                    <td class="px-6 py-4 text-gray-700">發表高階 10GbE iSCSI 儲存器，效能達到 1,100MB/s。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2008 年</td>
+                    <td class="px-6 py-4 text-gray-700">完成空間導向磁碟陣列系統、iSCSI 存取介面和使用者導向 iSCSI 磁碟管理技術，發表 4Bay 之 iSCSI儲存器，效能達230MB/s。</td>
+                  </tr>
+                  <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 font-medium text-acrored-blue">2007 年</td>
+                    <td class="px-6 py-4 text-gray-700">創辦人林瑞興先生延攬一群資深工程師，創立「瑞紅科技股份有限公司」，研發以iSCSI 儲存器、災難備援為基礎之相關雲基礎設備產品。</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="contact-content" class="tab-content hidden">
+          <div class="max-w-4xl mx-auto">
+            <h3 class="text-3xl font-bold mb-12 text-acrored-blue text-center">聯絡我們</h3>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+              <div>
+                <h4 class="text-2xl font-semibold mb-6 text-acrored-blue">公司資訊</h4>
+                <div class="space-y-4">
+                  <div class="flex items-start">
+                    <i class="fas fa-building text-acrored-blue mt-1 mr-3"></i>
+                    <div>
+                      <p class="font-semibold text-gray-800">瑞紅科技股份有限公司</p>
+                      <p class="text-gray-600">AcroRed Technologies, Inc.</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <i class="fas fa-map-marker-alt text-acrored-blue mt-1 mr-3"></i>
+                    <div>
+                      <p class="font-semibold text-gray-800">公司地址</p>
+                      <p class="text-gray-600">桃園市蘆竹區南崁路一段99號11樓之3</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <i class="fas fa-phone text-acrored-blue mt-1 mr-3"></i>
+                    <div>
+                      <p class="font-semibold text-gray-800">電話</p>
+                      <p class="text-gray-600">886-3-3527678</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <i class="fas fa-headset text-acrored-blue mt-1 mr-3"></i>
+                    <div>
+                      <p class="font-semibold text-gray-800">服務專線</p>
+                      <p class="text-gray-600">886-3-3526659</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <i class="fas fa-fax text-acrored-blue mt-1 mr-3"></i>
+                    <div>
+                      <p class="font-semibold text-gray-800">傳真</p>
+                      <p class="text-gray-600">886-3-3527378</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start">
+                    <i class="fas fa-envelope text-acrored-blue mt-1 mr-3"></i>
+                    <div>
+                      <p class="font-semibold text-gray-800">E-mail</p>
+                      <p class="text-gray-600">sales@acrored.com</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div>
+                <h4 class="text-2xl font-semibold mb-6 text-acrored-blue">地圖位置</h4>
+                <div class="bg-gray-200 rounded-lg h-64 flex items-center justify-center">
+                  <iframe 
+                    src="https://maps.google.com/maps?q=%E6%A1%83%E5%9C%92%E5%B8%82%E8%98%86%E7%AB%B9%E5%8D%80%E5%8D%97%E5%B4%81%E8%B7%AF%E4%B8%80%E6%AE%B599%E8%99%9F11%E6%A8%93%E4%B9%8B3&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                  </iframe>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">桃園市蘆竹區南崁路一段99號11樓之3</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="hero-gradient text-white py-20">
+    <div class="max-w-4xl mx-auto text-center px-4">
+      <h2 class="text-4xl font-bold mb-6">您需要最先進的雲基礎設備嗎？</h2>
+      <p class="text-xl mb-12 leading-relaxed">立即聯絡瑞紅科技，我們將為您提供專業諮詢與導入服務。</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#contact" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
+          <i class="fas fa-envelope mr-3"></i>
+          聯絡我們
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-20 px-4 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-acrored-blue mb-6">聯絡我們</h2>
+        <p class="text-xl text-gray-600 leading-relaxed">請填寫以下表單，我們將盡快回覆您的需求。</p>
+      </div>
+      <form id="contactForm" class="bg-gray-50 p-8 rounded-2xl shadow-xl">
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label for="company" class="block text-sm font-medium text-gray-700 mb-2">客戶名稱</label>
+            <input type="text" id="company" name="company" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="contact" class="block text-sm font-medium text-gray-700 mb-2">聯絡人</label>
+            <input type="text" id="contact" name="contact" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">連絡電話</label>
+            <input type="tel" id="phone" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="mobile" class="block text-sm font-medium text-gray-700 mb-2">手機</label>
+            <input type="tel" id="mobile" name="mobile" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="email" class="block text-sm font-medium text-gray-700 mb-2">電子郵件</label>
+          <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 mb-2">客戶需求 (可多選)</label>
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="主機雲(虛擬機器)" class="mr-2">
+              主機雲(虛擬機器)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="桌面雲(虛擬桌面)" class="mr-2">
+              桌面雲(虛擬桌面)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="智慧桌面雲(3D繪圖虛擬桌面，可離線作業)" class="mr-2">
+              智慧桌面雲(3D繪圖虛擬桌面，可離線作業)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="虛擬機器等級備份" class="mr-2">
+              虛擬機器等級備份
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="iSCSI儲存器" class="mr-2">
+              iSCSI儲存器
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="NAS儲存器" class="mr-2">
+              NAS儲存器
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="避風港儲存器" class="mr-2">
+              避風港儲存器
+            </label>
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="message" class="block text-sm font-medium text-gray-700 mb-2">請留下訊息</label>
+          <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent resize-vertical" placeholder="除了以上固定資料外，請留下一些額外的要求..."></textarea>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="bg-acrored-blue text-white font-bold px-8 py-4 rounded-lg hover:bg-acrored-light-blue transition-colors">發送郵件</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-gray-800 text-white p-6">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="text-left">
+        <p>公司地址：桃園市蘆竹區南崁路一段99號11樓之3</p>
+        <p>公司電話：886-3-3527678</p>
+      </div>
+      <div class="text-right">
+        <p>&copy; 2007-2025 瑞紅科技 | 版權所有</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleDropdown() {
+      const dropdown = document.getElementById('dropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    function closeDropdown() {
+      const dropdown = document.getElementById('dropdown');
+      dropdown.classList.add('hidden');
+    }
+
+    function toggleSolutionsDropdown() {
+      const dropdown = document.getElementById('solutions-dropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    // Tab functionality
+    function switchTab(activeTabId, activeContentId) {
+      // Reset all tabs
+      const tabs = ['intro-tab', 'products-tab', 'history-tab', 'contact-tab'];
+      const contents = ['intro-content', 'products-content', 'history-content', 'contact-content'];
+      
+      tabs.forEach(tabId => {
+        const tab = document.getElementById(tabId);
+        tab.classList.remove('bg-acrored-blue', 'text-white');
+        tab.classList.add('text-gray-700', 'hover:text-acrored-blue');
+      });
+      
+      contents.forEach(contentId => {
+        document.getElementById(contentId).classList.remove('active');
+      });
+      
+      // Set active tab
+      document.getElementById(activeTabId).classList.add('bg-acrored-blue', 'text-white');
+      document.getElementById(activeTabId).classList.remove('text-gray-700', 'hover:text-acrored-blue');
+      
+      // Set active content
+      document.getElementById(activeContentId).classList.add('active');
+    }
+
+    // Initialize first tab as active
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('intro-content').classList.add('active');
+    });
+
+    // Tab event listeners
+    document.getElementById('intro-tab').addEventListener('click', function() {
+      switchTab('intro-tab', 'intro-content');
+    });
+
+    document.getElementById('products-tab').addEventListener('click', function() {
+      switchTab('products-tab', 'products-content');
+    });
+
+    document.getElementById('history-tab').addEventListener('click', function() {
+      switchTab('history-tab', 'history-content');
+    });
+
+    document.getElementById('contact-tab').addEventListener('click', function() {
+      switchTab('contact-tab', 'contact-content');
+    });
+
+    document.addEventListener('click', function(event) {
+      const dropdown = document.getElementById('dropdown');
+      const solutionsDropdown = document.getElementById('solutions-dropdown');
+      const button = document.querySelector('button[onclick="toggleDropdown()"]');
+      const solutionsButton = document.querySelector('button[onclick="toggleSolutionsDropdown()"]');
+      
+      if (!button.contains(event.target) && !dropdown.contains(event.target)) {
+        dropdown.classList.add('hidden');
+      }
+      
+      if (!solutionsButton.contains(event.target) && !solutionsDropdown.contains(event.target)) {
+        solutionsDropdown.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const company = document.getElementById('company').value;
+      const contact = document.getElementById('contact').value;
+      const phone = document.getElementById('phone').value;
+      const mobile = document.getElementById('mobile').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      
+      const requirements = Array.from(document.querySelectorAll('input[name="requirements"]:checked')).map(cb => cb.value);
+      
+      const subject = `${company}的資料和需求`;
+      
+      let body = `客戶名稱: ${company}\n`;
+      body += `聯絡人: ${contact}\n`;
+      body += `連絡電話: ${phone}\n`;
+      body += `手機: ${mobile}\n`;
+      body += `電子郵件: ${email}\n\n`;
+      
+      body += `客戶需求:\n`;
+      requirements.forEach(req => {
+        body += `- ${req}\n`;
+      });
+      
+      if (message.trim()) {
+        body += `\n額外訊息:\n${message}`;
+      }
+      
+      const mailtoLink = `mailto:sales@acrored.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      
+      window.location.href = mailtoLink;
+    });
+  </script>
+</body>
+</html>

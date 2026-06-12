@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        var xhr = new XMLHttpRequest();
+        var pageTitle = document.title;
+        xhr.open("GET", "data_collection.php?title=" + encodeURIComponent(pageTitle), true);
+        xhr.send();
+      });
+    </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>雲儲存 | 瑞紅科技 | iSCSI、NAS、快照、備份</title>
+  <meta name="description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇。">
+  <meta name="keywords" content="代替,replace,alternative,VMware,vSphere,vSAN,叢集儲存,軟體定義儲存,SDS,Software Defined Storage,超融合,HCI,Hyper-Converged Infrastructure,非聚合式,Disaggregated,dHCI,虛擬機器,VM,Virtual Machine,虛擬桌面,Virtual Desktop,vdi,idv,3D繪圖,渲染,GPU,vGPU,計算主機,混合主機,儲存主機,computing node,hybrid node,storage node,雲基礎設備,cloud,雲主機,雲桌面,快照,snapshot,備份,backup,避風港,Air Gap,離線式備份,停電防護,邊緣運算,edge computing,人工智慧,AI,精簡型電腦,Thin Client,工控,儲存器,Storage,iSCSI,NAS,samba,HA,高可用性,不可變快照,immutable snapshot,USB passthrough,Keypro">
+  <meta property="og:title" content="雲儲存解決方案 | 瑞紅科技">
+  <meta property="og:description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com/"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'acrored-blue': '#1e3a8a',
+            'acrored-light-blue': '#3b82f6',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .feature-card:hover {
+      transform: translateY(-5px);
+      transition: transform 0.3s ease;
+    }
+    .comparison-table th, .comparison-table td {
+      border: 1px solid #e5e7eb;
+      padding: 1rem;
+      text-align: center;
+    }
+    .comparison-table .highlight {
+      background-color: #eff6ff;
+      font-weight: 600;
+    }
+    .comparison-table .fa-check-circle {
+      color: #10b981;
+    }
+    .comparison-table .fa-times-circle {
+      color: #ef4444;
+    }
+    .hero-gradient {
+      background: #416ACE;
+    }
+    .section-bg {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    }
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .step-number {
+      background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+      box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+    }
+    .download-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      transition: all 0.3s ease;
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+    }
+    /* 下拉選單加上scroll bar，避免超過螢幕高度 */
+    #dropdown,
+    #solutions-dropdown {
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <header class="hero-gradient text-white p-4 shadow-lg sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="flex flex-col">
+          <h1 class="text-4xl font-bold leading-tight text-red-500" style="letter-spacing: 0.15em; margin-bottom: -0.25rem;">瑞紅科技</h1>
+          <div class="text-xs font-medium text-white leading-tight" style="width: fit-content;">AcroRed Technologies, Inc.</div>
+        </div>
+      </div>
+      <nav class="flex space-x-6 relative">
+        <a href="index.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-home"></i> 首頁</a>
+        <a href="news.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-newspaper"></i> 最新消息</a>
+        <div class="relative">
+          <button onclick="toggleDropdown()" class="hover:text-blue-200 transition-colors font-medium flex items-center"><i class="fas fa-box"></i>&nbsp;產品 <i class="fas fa-chevron-down ml-1"></i></button>
+          <div id="dropdown" class="absolute left-0 mt-2 w-64 bg-white text-gray-800 rounded-md shadow-lg hidden z-20">
+            <a href="cloud_computing.html" onclick="closeDropdown()" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50">雲計算</a>
+            <a href="cloud_computing.html#host-cloud" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 超融合主機雲</a>
+            <a href="cloud_computing.html#smart-desktop-cloud" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 超融合智慧桌面雲</a>
+            <a href="cloud_computing.html#desktop-cloud" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 超融合桌面雲</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="cloud_storage.html" onclick="closeDropdown()" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50">雲儲存</a>
+            <a href="#iscsi" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ iSCSI儲存器</a>
+            <a href="#nas" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ NAS儲存器</a>
+            <a href="#airgap" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 避風港儲存器</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="edge_computing.html" onclick="closeDropdown()" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50">邊計算</a>
+            <a href="edge_computing.html#smart-office-workstation" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 智慧文書工作站</a>
+            <a href="edge_computing.html#smart-graphics-workstation" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 智慧3D繪圖工作站</a>
+            <a href="edge_computing.html#smart-industrial-workstation" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 智慧工控工作站</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="client.html" onclick="closeDropdown()" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50">端裝置</a>
+            <a href="client.html#acroviewer" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 虛擬桌面連線軟體(免費)</a>
+            <a href="client.html#office-thin-client" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 文書型精簡型電腦</a>
+            <a href="client.html#professional-thin-client" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 3D繪圖型精簡型電腦</a>
+            <a href="client.html#industrial-thin-client" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 工控型精簡型電腦</a>
+            
+            <div class="border-t border-gray-200"></div>
+            <a href="backup.html" onclick="closeDropdown()" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50">資料保全</a>
+            <a href="backup.html#snapshot" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 快照和排程快照</a>
+            <a href="backup.html#backup" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 備份和排程備份</a>
+          </div>
+        </div>
+        <div class="relative">
+          <button onclick="toggleSolutionsDropdown()" class="hover:text-blue-200 transition-colors font-medium flex items-center">
+            <i class="fas fa-cogs"></i>&nbsp;解決方案 <i class="fas fa-chevron-down ml-1"></i>
+          </button>
+          <div id="solutions-dropdown" class="absolute top-full left-0 mt-2 w-48 bg-white rounded-md shadow-lg z-20 hidden">
+            <a href="coming_soon.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100" style="display:none;"><i class="fas fa-server"></i> 虛擬機器解決方案</a>
+            <a href="coming_soon.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100" style="display:none;"><i class="fas fa-desktop"></i> 虛擬桌面解決方案</a>
+            <a href="info_security.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 font-bold text-acrored-blue"><i class="fas fa-shield-alt"></i> 資安解決方案</a>
+          </div>
+        </div>
+        <a href="seeking_distributors.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-handshake"></i> 徵經銷商</a>
+        <a href="about_acrored.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-info-circle"></i> 關於我們</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-10 pb-20 px-4 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-5xl font-bold mb-6 leading-tight" style="color: #416ACE;">雲儲存</h2>
+          <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">瑞紅科技以最先進的軟體定義儲存的技術開發iSCSI儲存器和NAS儲存器。不同於消費級的儲存器，瑞紅科技的儲存器以高正確、高穩定和高效能三項特色提供企業級儲存器解決方案。另外，瑞紅科技開發避風港級備份儲存器，作為企業在AI病毒和駭客的威脅下的最後一道防線。</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <a href="#iscsi" class="block">
+            <div class="feature-card bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-xl shadow-lg h-full flex flex-col justify-between">
+              <div>
+                <div class="animate-float mb-6">
+                  <i class="fas fa-server text-4xl text-blue-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-acrored-blue">iSCSI儲存器</h3>
+                <p class="text-gray-700 leading-relaxed">具備高可用性(HA)功能之iSCSI儲存器，提供高品質SAN儲存器。可用於傳統聚合式虛擬化平台，提供高正確、高穩定和高效能資料存取。</p>
+              </div>
+            </div>
+          </a>
+          <a href="#nas" class="block">
+            <div class="feature-card bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-xl shadow-lg h-full flex flex-col justify-between">
+              <div>
+                <div class="animate-float mb-6">
+                  <i class="fas fa-network-wired text-4xl text-green-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-acrored-blue">NAS儲存器</h3>
+                <p class="text-gray-700 leading-relaxed">高通用性的NAS儲存器，可以作為資料儲存和資料分享的網路儲存器，亦可作為超融合主機雲或超融合桌面雲的備份儲存器。</p>
+              </div>
+            </div>
+          </a>
+          <a href="#airgap" class="block">
+            <div class="feature-card bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-xl shadow-lg h-full flex flex-col justify-between">
+              <div>
+                <div class="animate-float mb-6">
+                  <i class="fas fa-shield-alt text-4xl text-purple-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-acrored-blue">避風港儲存器</h3>
+                <p class="text-gray-700 leading-relaxed">在NAS儲存器的基礎上實作快照和異地備份。快照提供不可變快照來防止駭客和勒索病毒，異地備份則提供從資料目的端主動備份資料來源端的資料，形成資安斷點。AirGap可以將避風港儲存器隱身在網路內，不受任何的攻擊和入侵。</p>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="iscsi" class="py-20 px-4 section-bg">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">iSCSI儲存器</h2>
+          <p class="text-lg mb-8 text-gray-700 leading-relaxed">瑞紅科技已軟體定義儲存為基礎打造新一代iSCSI儲存器，它支援高可用性(HA)功能、一寫多讀模式和多層快取，提供最佳的SAN解決方案。</p>
+          <ul class="space-y-6">
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">高可用性(HA)功能</h4>
+                <p class="text-gray-700 leading-relaxed">混合式超融合主機同時提供計算和儲存兩種資源，所以混合式主機必須採購AcroServer和AcroSAN兩種軟體的授權。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">一寫多讀模式</h4>
+                <p class="text-gray-700 leading-relaxed">計算超融合主機只提供計算資源，所以計算超融合主機只須採購AcroServer軟體的授權。若客戶需要，已經上線的計算超融合主機可以加購AcroSAN軟體授權後，升級為混合式超融合主機。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">分層快取</h4>
+                <p class="text-gray-700 leading-relaxed">iSCSI儲存器支援分層快取功能，提升讀寫速度。完整的資料放在硬碟或SSD上，而時常用到的資料會放在更高速的NVMe快取上，若是時時用到的資料(例如檔案表)則會放在記憶體上。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
+          <img src="pic/iscsi_storage.png" alt="iSCSI儲存器架構圖" class="max-w-full h-auto rounded-lg cursor-pointer" onclick="openModal('pic/iscsi_storage.png', 'iSCSI儲存器架構圖')">
+          <p class="text-sm text-gray-500 mt-4">點選圖片可放大查看</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="nas" class="py-20 px-4 bg-white">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">NAS儲存器</h2>
+          <p class="text-lg mb-8 text-gray-700 leading-relaxed">AcroNAS儲存器是瑞紅科技採用最新的軟體定義儲存技術開發高可用性、高可擴充性之AcroNAS儲存器。軟體定義儲存架構取代了已經50年的傳統單機儲存架構，提供大容量、高可用性、高擴充性的儲存器，滿足新世代應用儲存容量越來越大(例如：8K影片)、資料越來越重要(大數據和AI)的趨勢。</p>
+          <ul class="space-y-6">
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">嚴密權限管理</h4>
+                <p class="text-gray-700 leading-relaxed">僅被授權的使用者可存取，降低資安風險。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">區塊層級之快照保護</h4>
+                <p class="text-gray-700 leading-relaxed">備份儲存器具備區塊層級之快照保護，並以唯讀方式讀取，確保資料完整性。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">不可變快照</h4>
+                <p class="text-gray-700 leading-relaxed">快照資料於不可變期間內不可刪除，防止惡意破壞。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">稽核和合規性</h4>
+                <p class="text-gray-700 leading-relaxed">事件紀錄回報至Syslog和SNMP伺服器，協助製作資安稽核報表，符合法規要求。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
+          <img src="pic/nas_storage.png" alt="NAS儲存器架構圖" class="max-w-full h-auto rounded-lg cursor-pointer" onclick="openModal('pic/nas_storage.png', 'NAS儲存器架構圖')">
+          <p class="text-sm text-gray-500 mt-4">點選圖片可放大查看</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="airgap" class="py-20 px-4 section-bg">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">避風港儲存器</h2>
+          <p class="text-lg mb-8 text-gray-700 leading-relaxed">避風港儲存器內建AcroSS-區塊級快照和AcroRR避風港式異地備援。AcroSS可杜絕勒索病毒加密資料，確保資料可用性。AcroRR則整合AcroSS，在異地備援時為資料快照，並配合避風港式的異地備援架構，建立資安斷點，提供資訊安全最後一層保障。AcroRR更支援差異備份，在備份VM檔案(大檔案)時，可以節省網路頻寬和增加磁碟機壽命。</p>
+          <ul class="space-y-6">
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">嚴密權限管理</h4>
+                <p class="text-gray-700 leading-relaxed">僅被授權的使用者可存取，降低資安風險。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">區塊層級之快照保護</h4>
+                <p class="text-gray-700 leading-relaxed">備份儲存器具備區塊層級之快照保護，並以唯讀方式讀取，確保資料完整性。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">不可變快照</h4>
+                <p class="text-gray-700 leading-relaxed">快照資料於不可變期間內不可刪除，防止惡意破壞。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">稽核和合規性</h4>
+                <p class="text-gray-700 leading-relaxed">事件紀錄回報至Syslog和SNMP伺服器，協助製作資安稽核報表，符合法規要求。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">目的端讀取設計</h4>
+                <p class="text-gray-700 leading-relaxed">由目的端主動讀取來源端資料，不在來源端留存紀錄，建立真正資安斷點、降低風險。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AirGap等級隔離</h4>
+                <p class="text-gray-700 leading-relaxed">即使在備份期間內也全面阻斷外部連線，並支援排程化之網路管理。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">差異+加密之異備</h4>
+                <p class="text-gray-700 leading-relaxed">支援差異備份機制，並於異備過程中啟用端對端加密，確保資料之高度安全性。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
+          <img src="pic/shelter_storage.png" alt="避風港儲存器架構圖" class="max-w-full h-auto rounded-lg cursor-pointer" onclick="openModal('pic/shelter_storage.png', '避風港儲存器架構圖')">
+          <p class="text-sm text-gray-500 mt-4">點選圖片可放大查看</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="hero-gradient text-white py-20">
+    <div class="max-w-4xl mx-auto text-center px-4">
+      <h2 class="text-4xl font-bold mb-6">您需要最新的雲儲存產品嗎？</h2>
+      <p class="text-xl mb-12 leading-relaxed">立即聯絡瑞紅科技，我們將為您提供專業諮詢與導入服務。</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#contact" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
+          <i class="fas fa-envelope mr-3"></i>
+          聯絡我們
+        </a>
+        <a href="get_spec.html" class="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white hover:text-acrored-blue transition-colors text-lg inline-flex items-center justify-center">
+          <i class="fas fa-file-alt mr-3"></i>
+          索取技術資料
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-20 px-4 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-acrored-blue mb-6">聯絡我們</h2>
+        <p class="text-xl text-gray-600 leading-relaxed">請填寫以下表單，我們將盡快回覆您的雲儲存需求。</p>
+      </div>
+      <form id="contactForm" class="bg-gray-50 p-8 rounded-2xl shadow-xl">
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label for="company" class="block text-sm font-medium text-gray-700 mb-2">客戶名稱</label>
+            <input type="text" id="company" name="company" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="contact" class="block text-sm font-medium text-gray-700 mb-2">聯絡人</label>
+            <input type="text" id="contact" name="contact" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">連絡電話</label>
+            <input type="tel" id="phone" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="mobile" class="block text-sm font-medium text-gray-700 mb-2">手機</label>
+            <input type="tel" id="mobile" name="mobile" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="email" class="block text-sm font-medium text-gray-700 mb-2">電子郵件</label>
+          <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 mb-2">客戶需求 (可多選)</label>
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="主機雲(虛擬機器)" class="mr-2">
+              主機雲(虛擬機器)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="桌面雲(虛擬桌面)" class="mr-2">
+              桌面雲(虛擬桌面)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="智慧桌面雲(3D繪圖虛擬桌面，可離線作業)" class="mr-2">
+              智慧桌面雲(3D繪圖虛擬桌面，可離線作業)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="虛擬機器等級備份" class="mr-2">
+              虛擬機器等級備份
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="iSCSI儲存器" class="mr-2">
+              iSCSI儲存器
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="NAS儲存器" class="mr-2">
+              NAS儲存器
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="避風港儲存器" class="mr-2">
+              避風港儲存器
+            </label>
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="message" class="block text-sm font-medium text-gray-700 mb-2">請留下訊息</label>
+          <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent resize-vertical" placeholder="除了以上固定資料外，請留下一些額外的要求..."></textarea>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="bg-acrored-blue text-white font-bold px-8 py-4 rounded-lg hover:bg-acrored-light-blue transition-colors">發送郵件</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-gray-800 text-white p-6">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="text-left">
+        <p>公司地址：桃園市蘆竹區南崁路一段99號11樓之3</p>
+        <p>公司電話：886-3-3527678</p>
+      </div>
+      <div class="text-right">
+        <p>&copy; 2007-2025 瑞紅科技 | 版權所有</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+    <div class="relative max-w-4xl max-h-full p-4">
+      <img id="modalImage" src="" alt="" class="max-w-full max-h-full rounded-lg">
+      <button onclick="closeModal()" class="absolute top-2 right-2 text-white text-2xl bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-75">&times;</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleDropdown() {
+      const dropdown = document.getElementById('dropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    function closeDropdown() {
+      const dropdown = document.getElementById('dropdown');
+      dropdown.classList.add('hidden');
+    }
+
+    function toggleSolutionsDropdown() {
+      const dropdown = document.getElementById('solutions-dropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    function openModal(src, alt) {
+      const modalImage = document.getElementById('modalImage');
+      modalImage.src = src;
+      modalImage.alt = alt;
+      document.getElementById('imageModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('imageModal').classList.add('hidden');
+    }
+
+    document.addEventListener('click', function(event) {
+      const dropdown = document.getElementById('dropdown');
+      const solutionsDropdown = document.getElementById('solutions-dropdown');
+      const button = document.querySelector('button[onclick="toggleDropdown()"]');
+      const solutionsButton = document.querySelector('button[onclick="toggleSolutionsDropdown()"]');
+      
+      if (!button.contains(event.target) && !dropdown.contains(event.target)) {
+        dropdown.classList.add('hidden');
+      }
+      
+      if (!solutionsButton.contains(event.target) && !solutionsDropdown.contains(event.target)) {
+        solutionsDropdown.classList.add('hidden');
+      }
+    });
+
+    // Modal backdrop click to close
+    document.getElementById('imageModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const company = document.getElementById('company').value;
+      const contact = document.getElementById('contact').value;
+      const phone = document.getElementById('phone').value;
+      const mobile = document.getElementById('mobile').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      
+      // 收集勾選的需求
+      const requirements = Array.from(document.querySelectorAll('input[name="requirements"]:checked'))
+        .map(checkbox => checkbox.value);
+      
+      // 建立郵件標題
+      const subject = `${company}的雲儲存需求`;
+      
+      // 建立郵件內容
+      let body = `客戶名稱: ${company}\n`;
+      body += `聯絡人: ${contact}\n`;
+      body += `連絡電話: ${phone}\n`;
+      body += `手機: ${mobile}\n`;
+      body += `電子郵件: ${email}\n\n`;
+      
+      body += `客戶需求:\n`;
+      requirements.forEach(req => {
+        body += `- ${req}\n`;
+      });
+      
+      if (message.trim()) {
+        body += `\n額外訊息:\n${message}`;
+      }
+      
+      // 建立 mailto 連結
+      const mailtoLink = `mailto:sales@acrored.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      
+      // 開啟郵件客戶端
+      window.location.href = mailtoLink;
+    });
+  </script>
+</body>
+</html>

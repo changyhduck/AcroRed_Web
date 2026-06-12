@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        var xhr = new XMLHttpRequest();
+        var pageTitle = document.title;
+        xhr.open("GET", "data_collection.php?title=" + encodeURIComponent(pageTitle), true);
+        xhr.send();
+      });
+    </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>雲計算 | 瑞紅科技 | 超融合、非聚合式、虛擬機器、虛擬桌面</title>
+  <meta name="description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇。">
+  <meta name="keywords" content="代替,replace,alternative,VMware,vSphere,vSAN,叢集儲存,軟體定義儲存,SDS,Software Defined Storage,超融合,HCI,Hyper-Converged Infrastructure,非聚合式,Disaggregated,dHCI,虛擬機器,VM,Virtual Machine,虛擬桌面,Virtual Desktop,vdi,idv,3D繪圖,渲染,GPU,vGPU,計算主機,混合主機,儲存主機,computing node,hybrid node,storage node,雲基礎設備,cloud,雲主機,雲桌面,快照,snapshot,備份,backup,避風港,Air Gap,離線式備份,停電防護,邊緣運算,edge computing,人工智慧,AI,精簡型電腦,Thin Client,工控,儲存器,Storage,iSCSI,NAS,samba,HA,高可用性,不可變快照,immutable snapshot,USB passthrough,Keypro">
+  <meta property="og:title" content="雲計算解決方案 | 瑞紅科技">
+  <meta property="og:description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com/"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'acrored-blue': '#1e3a8a',
+            'acrored-light-blue': '#3b82f6',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .feature-card:hover {
+      transform: translateY(-5px);
+      transition: transform 0.3s ease;
+    }
+    .comparison-table th, .comparison-table td {
+      border: 1px solid #e5e7eb;
+      padding: 1rem;
+      text-align: center;
+    }
+    .comparison-table .highlight {
+      background-color: #eff6ff;
+      font-weight: 600;
+    }
+    .comparison-table .fa-check-circle {
+      color: #10b981;
+    }
+    .comparison-table .fa-times-circle {
+      color: #ef4444;
+    }
+    .hero-gradient {
+      background: #416ACE;
+    }
+    .section-bg {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    }
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .step-number {
+      background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+      box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+    }
+    .download-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      transition: all 0.3s ease;
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+    }
+    /* 下拉選單加上scroll bar，避免超過螢幕高度 */
+    #dropdown,
+    #solutions-dropdown {
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+    /* 影片放大 modal 樣式 */
+    .modal-bg {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-video {
+      max-width: 90vw;
+      max-height: 80vh;
+      border-radius: 1rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      background: #000;
+    }
+    /* 影片放大 modal 樣式 結束 */
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- 影片放大 Modal (VDI區塊) -->
+  <div id="vdiVideoModal" class="modal-bg" style="display:none;">
+    <video id="modalVDIVideo" src="pic/acroflex_vdi.mp4" controls autoplay loop class="modal-video" poster="pic/acroflex_vdi.png"></video>
+  </div>
+  <!-- 影片放大 Modal (多螢幕影片) -->
+  <div id="multiScreenVideoModal" class="modal-bg" style="display:none;">
+    <video id="modalMultiScreenVideo" src="pic/multi_screen.mp4" controls autoplay loop class="modal-video" poster="pic/multi_screen.png"></video>
+  </div>
+  <!-- 影片放大 Modal (IDV區塊) -->
+  <div id="idvVideoModal" class="modal-bg" style="display:none;">
+    <video id="modalIDVVideo" src="pic/acroflex_idv.mp4" controls autoplay loop class="modal-video" poster="pic/acroflex_idv.png"></video>
+  </div>
+  <!-- 影片放大 Modal (IDV比較影片1) -->
+  <div id="idvCompare1VideoModal" class="modal-bg" style="display:none;">
+    <video id="modalIDVCompare1Video" src="pic/idv_compare_1.mp4" controls autoplay loop class="modal-video" poster="pic/idv_compare_1.png"></video>
+  </div>
+  <!-- 影片放大 Modal (IDV比較影片2) -->
+  <div id="idvCompare2VideoModal" class="modal-bg" style="display:none;">
+    <video id="modalIDVCompare2Video" src="pic/idv_compare_2.mp4" controls autoplay loop class="modal-video" poster="pic/idv_compare_2.png"></video>
+  </div>
+  <!-- 影片放大 Modal (架構影片) -->
+  <div id="archVideoModal" class="modal-bg" style="display:none;">
+    <video id="modalArchVideo" src="pic/acroflex_arch.mp4" controls autoplay loop class="modal-video" poster="pic/acroflex_arch.png"></video>
+  </div>
+  <header class="hero-gradient text-white p-4 shadow-lg sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="flex flex-col">
+          <h1 class="text-4xl font-bold leading-tight text-red-500" style="letter-spacing: 0.15em; margin-bottom: -0.25rem;">瑞紅科技</h1>
+          <div class="text-xs font-medium text-white leading-tight" style="width: fit-content;">AcroRed Technologies, Inc.</div>
+        </div>
+      </div>
+      <nav class="flex space-x-6 relative">
+        <a href="index.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-home"></i> 首頁</a>
+        <a href="news.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-newspaper"></i> 最新消息</a>
+        <div class="relative">
+          <button onclick="toggleDropdown()" class="hover:text-blue-200 transition-colors font-medium flex items-center"><i class="fas fa-box"></i>&nbsp;產品 <i class="fas fa-chevron-down ml-1"></i></button>
+          <div id="dropdown" class="absolute left-0 mt-2 w-64 bg-white text-gray-800 rounded-md shadow-lg hidden z-20">
+            <a href="cloud_computing.html" onclick="closeDropdown()" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50">雲計算</a>
+            <a href="#host-cloud" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 超融合主機雲</a>
+            <a href="#smart-desktop-cloud" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 超融合智慧桌面雲</a>
+            <a href="#desktop-cloud" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 超融合桌面雲</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="cloud_storage.html" onclick="closeDropdown()" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50">雲儲存</a>
+            <a href="cloud_storage.html#iscsi" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ iSCSI儲存器</a>
+            <a href="cloud_storage.html#nas" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ NAS儲存器</a>
+            <a href="cloud_storage.html#airgap" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 避風港儲存器</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="edge_computing.html" onclick="closeDropdown()" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50">邊計算</a>
+            <a href="edge_computing.html#smart-office-workstation" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 智慧文書工作站</a>
+            <a href="edge_computing.html#smart-graphics-workstation" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 智慧3D繪圖工作站</a>
+            <a href="edge_computing.html#smart-industrial-workstation" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 智慧工控工作站</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="client.html" onclick="closeDropdown()" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50">端裝置</a>
+            <a href="client.html#acroviewer" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 虛擬桌面連線軟體(免費)</a>
+            <a href="client.html#office-thin-client" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 文書型精簡型電腦</a>
+            <a href="client.html#professional-thin-client" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 3D繪圖型精簡型電腦</a>
+            <a href="client.html#industrial-thin-client" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 工控型精簡型電腦</a>
+            
+            <div class="border-t border-gray-200"></div>
+            <a href="backup.html" onclick="closeDropdown()" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50">資料保全</a>
+            <a href="backup.html#snapshot" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 快照和排程快照</a>
+            <a href="backup.html#backup" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 備份和排程備份</a>
+          </div>
+        </div>
+        <div class="relative">
+          <button onclick="toggleSolutionsDropdown()" class="hover:text-blue-200 transition-colors font-medium flex items-center">
+            <i class="fas fa-cogs"></i>&nbsp;解決方案 <i class="fas fa-chevron-down ml-1"></i>
+          </button>
+          <div id="solutions-dropdown" class="absolute top-full left-0 mt-2 w-48 bg-white rounded-md shadow-lg z-20 hidden">
+            <a href="coming_soon.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100" style="display:none;"><i class="fas fa-server"></i> 虛擬機器解決方案</a>
+            <a href="coming_soon.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100" style="display:none;"><i class="fas fa-desktop"></i> 虛擬桌面解決方案</a>
+            <a href="info_security.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 font-bold text-acrored-blue"><i class="fas fa-shield-alt"></i> 資安解決方案</a>
+          </div>
+        </div>
+        <a href="seeking_distributors.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-handshake"></i> 徵經銷商</a>
+        <a href="about_acrored.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-info-circle"></i> 關於我們</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-10 pb-20 px-4 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-5xl font-bold mb-6 leading-tight" style="color: #416ACE;">雲計算</h2>
+          <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">用非聚合式超融合系統執行虛擬機器和虛擬桌面，並提供虛擬機器管理、虛擬桌面管理、虛擬網路管理、使用者管理、零信任機制...等功能。</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <a href="#host-cloud" class="block h-full">
+            <div class="feature-card bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
+              <div class="animate-float">
+                <i class="fas fa-server text-4xl text-blue-600 mb-6"></i>
+              </div>
+              <h3 class="text-xl font-semibold mb-3 text-acrored-blue">超融合主機雲</h3>
+              <p class="text-gray-700 flex-grow">在非聚合式超融合系統上建立並管理虛擬機器，用於伺服器虛擬化。</p>
+            </div>
+          </a>
+          <a href="#smart-desktop-cloud" class="block h-full">
+            <div class="feature-card bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
+              <div class="animate-float">
+                <i class="fas fa-brain text-4xl text-green-600 mb-6"></i>
+              </div>
+              <h3 class="text-xl font-semibold mb-3 text-acrored-blue">超融合智慧桌面雲</h3>
+              <p class="text-gray-700 flex-grow">優異的集中管理，分散運算的虛擬桌面架構，可提供等同於個人電腦效能的虛擬桌面，用於個人電腦虛擬化。</p>
+            </div>
+          </a>
+          <a href="#desktop-cloud" class="block h-full">
+            <div class="feature-card bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
+              <div class="animate-float">
+                <i class="fas fa-desktop text-4xl text-purple-600 mb-6"></i>
+              </div>
+              <h3 class="text-xl font-semibold mb-3 text-acrored-blue">超融合桌面雲</h3>
+              <p class="text-gray-700 flex-grow">在非聚合式超融合系統上建立並管理虛擬桌面，用於個人電腦虛擬化。</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="host-cloud" class="py-20 px-4 section-bg">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">超融合主機雲</h2>
+          <p class="text-lg mb-8 text-gray-700 leading-relaxed">瑞紅科技採用最新的非聚合式超融合架構，超融合混合主機、超融合計算主機、超融合儲存主機三種超融合主機，用AcorServer和AcroSAN軟體統合成一套非聚合式超融合主機雲。每一個組合最少要有一對超融合混合主機，超融合計算主機和超融合儲存主機則是依據使用者需求擴增。</p>
+          <ul class="space-y-6">
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">1</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">非聚合式超融合架構，兼顧高效能和高可擴充性</h4>
+                <p class="text-gray-700">最新的非聚合式超融合架構聚焦於彈性的擴增超融合系統的資源，透過超融合計算主機和超融合儲存主機，可單獨擴充計算資源和儲存空間，解決聚合式超融合系統，必須同時擴充計算資源和儲存空間的缺點，可以節省使用者成本和降低管理成本。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">2</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">高可用性的超融合主機雲</h4>
+                <p class="text-gray-700">提供動態移轉(Live Migration)和容錯移轉(Failover)兩大功能，讓虛擬機器服務不中斷。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">3</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">稽核和合規性</h4>
+                <p class="text-gray-700">瑞紅科技的超融合系統提供強大的可稽核功能，透過事件紀錄回報至Syslog和SNMP伺服器，協助製作資安稽核報表，符合法規要求等資安管控功能。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">4</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">強化零信任機制</h4>
+                <p class="text-gray-700">瑞紅科技超融合主機雲支援零信任機制，具備雙因子認證(人員確認)、安全閘道和安全連線(允入控制)和完善的資安稽核(持續追蹤)，三大零信任功能。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">5</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">USB控管</h4>
+                <p class="text-gray-700">強制控制虛擬機器存取USB裝置的權限，避免敏感資料洩漏和病毒入侵。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">6</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">支援USB硬體鎖(Keypro)</h4>
+                <p class="text-gray-700">支援USB介面之硬體鎖，提供特殊軟體驗證合法使用的機制。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">7</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">延長作業系統和應用軟體的壽命</h4>
+                <p class="text-gray-700">透過虛擬機器可以讓新的硬體執行舊的作業系統和應用軟體，可以延長作業系統和應用軟體的壽命，降低企業營用成本和風險。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">8</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">支援AI應用</h4>
+                <p class="text-gray-700">支援GPU Passthrough，可以讓虛擬機器使用AI應用。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">9</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">支援容器</h4>
+                <p class="text-gray-700">超融合主機雲之虛擬機器可以執行容器環境，並且提供優異的管理功能。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="space-y-6">
+          <!-- 圖片容器 -->
+          <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
+            <img src="pic/acroflex_vm.png" alt="超融合主機雲架構圖" class="max-w-full h-auto rounded-lg cursor-pointer">
+            <p class="text-sm text-gray-500 mt-4">點選圖片可放大查看</p>
+          </div>
+          
+          <!-- 影片容器 -->
+          <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
+            <video id="archVideo" src="pic/acroflex_arch.mp4" autoplay muted loop playsinline class="max-w-full h-auto rounded-lg cursor-pointer hover:opacity-90 transition-opacity" style="background:#000;" poster="pic/acroflex_arch.png" onclick="openArchVideoModal()"></video>
+            <p class="text-sm text-gray-500 mt-2 text-center">點選影片可放大播放</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="smart-desktop-cloud" class="py-20 px-4 bg-white">
+  <h2 class="text-4xl font-bold mb-8 text-acrored-blue max-w-7xl mx-auto">超融合智慧桌面雲 (IDV, Intelligent Desktop Virtualization)</h2>
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-start">
+        <div>
+          <div class="mb-8 text-gray-700 text-lg leading-relaxed">
+            瑞紅科技的超融合智慧桌面雲(IDV)結合<span class="text-blue-600 font-bold">「集中管理」</span>與<span class="text-blue-600 font-bold">「分散運算」</span>的創新架構。<br>
+            IDV 將虛擬桌面與資料集中化管理，包含桌面設定、資安控管與版本更新；同時，運算工作則分散至邊緣的智慧桌面工作站來執行，不但提升虛擬桌面效能和反應速度，而且更提供可離線作業的特性，讓桌面雲(VDI)無法匹敵。
+          </div>
+          <div class="mb-6 text-gray-700 text-lg font-semibold">瑞紅科技的超融合智慧桌面雲(IDV)的核心價值包括：</div>
+          <ul class="space-y-6">
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">1</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">資安提升：資料集中存放，降低外洩風險。</h4>
+                <p class="text-gray-700">超融合智慧桌面雲(IDV)將所有虛擬桌面資料集中放於資料中心，並且利用雙因子認證、安全閘道、安全連線、USB分類控管功能嚴格控制資料存取，大大降低資料外洩的風險。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">2</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">管理容易：桌面與應用集中控管，維運效率高。</h4>
+                <p class="text-gray-700">超融合智慧桌面雲(IDV)集中虛擬桌面的設定、資安控管與版本統一更新，管理者只要透過AcroFlex HCI Administrator管理程式便可以掌控全局，提高資訊系統的維運效率。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">3</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">效能優異：運算分散至終端，減輕伺服器負擔。</h4>
+                <p class="text-gray-700">超融合智慧桌面雲(IDV)將計算分散至各個智慧工作站上執行，大大提升使用者的操作體驗，同時可以提升尖峰小時虛擬桌面效能。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">4</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">方便操作：使用體驗和傳統PC一樣，學習成本低。</h4>
+                <p class="text-gray-700">超融合智慧桌面雲(IDV)提供和傳統PC一樣的操作體驗，大大降低學習曲線，同時又兼具如虛擬桌面般，支援移動辦公和居家辦公。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">5</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">離線作業：即使網路中斷，也能持續作業。</h4>
+                <p class="text-gray-700">超融合智慧桌面雲(IDV)支援智慧文書工作站、智慧繪圖工作站、智慧工控工作站等邊計算裝置啟用本地快取功能，讓虛擬桌面可以在網路或資料中心發生問題後，可以繼續使用。</p>
+              </div>
+            </li>
+          </ul>
+          <p class="mt-8 text-gray-700 text-lg">
+            超融合智慧桌面雲(IDV)在保有集中式管理優勢的同時，兼具邊緣運算的高效能與彈性，特別適合需兼顧效能表現、資安控管、離線作業的應用場景。
+          </p>
+          <p class="mt-4 text-gray-700 text-lg">
+            瑞紅科技智慧桌面雲(IDV)不但具備資安提升、管理容易、效能優異、方便操作和可離線作業的優勢，而且內建雙因子認證、安全閘道、安全連線、USB分類控管、硬體鎖(KeyPro/USB Key)、稽核和合規性(事件紀錄回報至Syslog和SNMP伺服器，協助製作資安稽核報表，符合法規要求)等資安管控功能。
+          </p>
+        </div>
+        <div class="space-y-6">
+          <!-- IDV 影片 -->
+          <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
+            <video id="mainIDVVideo" src="pic/acroflex_idv.mp4" poster="pic/acroflex_idv.png" autoplay muted loop playsinline class="rounded-xl shadow-lg max-w-full h-auto cursor-pointer" style="background:#000;" onclick="openIDVVideoModal()"></video>
+            <div class="text-xs text-gray-500 mt-2 text-center w-full">影片自動播放（靜音循環）<br>點選影片可放大播放</div>
+          </div>
+          <!-- IDV 比較影片 1 -->
+          <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
+            <video id="idvCompare1Video" src="pic/idv_compare_1.mp4" poster="pic/idv_compare_1.png" autoplay muted loop playsinline class="rounded-xl shadow-lg max-w-full h-auto cursor-pointer" style="background:#000;" onclick="openIDVCompare1VideoModal()"></video>
+            <div class="text-xs text-gray-500 mt-2 text-center w-full">影片自動播放（靜音循環）<br>點選影片可放大播放</div>
+          </div>
+          <!-- IDV 比較影片 2 -->
+          <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
+            <video id="idvCompare2Video" src="pic/idv_compare_2.mp4" poster="pic/idv_compare_2.png" autoplay muted loop playsinline class="rounded-xl shadow-lg max-w-full h-auto cursor-pointer" style="background:#000;" onclick="openIDVCompare2VideoModal()"></video>
+            <div class="text-xs text-gray-500 mt-2 text-center w-full">影片自動播放（靜音循環）<br>點選影片可放大播放</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="desktop-cloud" class="py-20 px-4 section-bg">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">超融合桌面雲(VDI)</h2>
+          <div class="mb-8 text-gray-700 text-lg leading-relaxed">
+            超融合桌面雲結合了虛擬桌面基礎架構(VDI)與超融合基礎架構(HCI)的優勢。<br>
+            VDI 透過集中化部署，將使用者桌面環境(作業系統、應用程式、資料)統一運行於資料中心，並即時傳送到各種終端裝置，實現靈活存取與集中管理。<br>
+            HCI則將運算、儲存與網路資源整合於單一平台，具備高擴充性與高效能。<br>
+            瑞紅科技的超融合桌面雲透過兩者結合，超融合桌面雲提供企業：
+          </div>
+          <ul class="space-y-6">
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">1</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">集中管理：統一部署、快速配置，降低 IT 維運成本。</h4>
+                <p class="text-gray-700">超融合桌面雲(VDI)集中虛擬桌面的設定、資安控管與版本統一更新，管理者只要透過AcroFlex HCI Administrator管理程式便可以掌控全局，提高資訊系統的維運效率。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">2</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">高效能與擴充性：彈性增加節點，隨需應變。</h4>
+                <p class="text-gray-700">採用瑞紅科技之非聚合式超融合架構，超融合桌面雲可以根據使用者需求增加超融合計算主機或超融合儲存主機，以最經濟的方式，量身打造完全符合客戶需求的超融合桌面雲。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">3</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">資安強化：資料集中於資料中心，降低外洩風險。</h4>
+                <p class="text-gray-700">超融合桌面雲(VDI)將所有虛擬桌面資料集中放於資料中心，並且利用雙因子認證、安全閘道、安全連線、USB控管功能嚴格控制資料存取，大大降低資料外洩的風險。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">4</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">高可用性：透過超融合架構的容錯與備援機制，確保業務持續運作。</h4>
+                <p class="text-gray-700">採用瑞紅科技之非聚合式超融合架構，提供優異的動態移轉和容錯移轉功能，提供強大的持續運作能力，降低超融合桌面雲的停機時間(Downtime)。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                <span class="text-white text-lg font-bold">5</span>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">行動辦公：隨時隨地、跨裝置安全存取桌面。</h4>
+                <p class="text-gray-700">超融合桌面雲讓使用者可以用多樣的裝置使用虛擬桌面，並可以在任何地點和任何時間(若MIS許可)使用公司的工作環境，讓移動辦公和居家辦公更容易實現。</p>
+              </div>
+            </li>
+          </ul>
+          <p class="mt-8 text-gray-700 text-lg">
+            瑞紅科技的桌面雲(VDI)不但具備資安提升、管理容易、方便操作的優勢，而且內建雙因子認證、安全閘道、安全連線、USB控管、硬體鎖(KeyPro/USB Key)、支援GPU、稽核和合規性(事件紀錄回報至Syslog和SNMP伺服器，協助製作資安稽核報表，符合法規要求)等資安管控功能。
+          </p>
+        </div>
+        <div class="space-y-6">
+          <!-- VDI 影片 -->
+          <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
+            <video id="mainVDIVideo" src="pic/acroflex_vdi.mp4" poster="pic/acroflex_vdi.png" autoplay muted loop playsinline class="rounded-xl shadow-lg max-w-full h-auto cursor-pointer" style="background:#000;" onclick="openVDIVideoModal()"></video>
+            <div class="text-xs text-gray-500 mt-2 text-center w-full">影片自動播放（靜音循環）<br>點選影片可放大播放</div>
+          </div>
+          <!-- 多螢幕影片 -->
+          <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
+            <video id="multiScreenVideo" src="pic/multi_screen.mp4" poster="pic/multi_screen.png" autoplay muted loop playsinline class="rounded-xl shadow-lg max-w-full h-auto cursor-pointer" style="background:#000;" onclick="openMultiScreenVideoModal()"></video>
+            <div class="text-xs text-gray-500 mt-2 text-center w-full">影片自動播放（靜音循環）<br>點選影片可放大播放</div>
+          </div>
+        </div>
+      </div>
+  </main>
+  <!-- 影片放大 Modal (IDV區塊) -->
+  <div id="idvVideoModal" class="modal-bg" style="display:none;">
+    <video id="modalIDVVideo" src="pic/acroflex_idv.mp4" controls autoplay loop class="modal-video" poster="pic/acroflex_idv.png"></video>
+  </div>
+  <!-- 影片放大 Modal (IDV比較影片1) -->
+  <div id="idvCompare1VideoModal" class="modal-bg" style="display:none;">
+    <video id="modalIDVCompare1Video" src="pic/idv_compare_1.mp4" controls autoplay loop class="modal-video" poster="pic/idv_compare_1.png"></video>
+  </div>
+  <!-- 影片放大 Modal (IDV比較影片2) -->
+  <div id="idvCompare2VideoModal" class="modal-bg" style="display:none;">
+    <video id="modalIDVCompare2Video" src="pic/idv_compare_2.mp4" controls autoplay loop class="modal-video" poster="pic/idv_compare_2.png"></video>
+  </div>
+  <script>
+    function openIDVVideoModal() {
+      document.getElementById('idvVideoModal').style.display = 'flex';
+    }
+    function closeIDVVideoModal() {
+      document.getElementById('idvVideoModal').style.display = 'none';
+    }
+    function openIDVCompare1VideoModal() {
+      document.getElementById('idvCompare1VideoModal').style.display = 'flex';
+      var video = document.getElementById('modalIDVCompare1Video');
+      video.currentTime = 0;
+      video.play();
+    }
+    function closeIDVCompare1VideoModal() {
+      document.getElementById('idvCompare1VideoModal').style.display = 'none';
+    }
+    function openIDVCompare2VideoModal() {
+      document.getElementById('idvCompare2VideoModal').style.display = 'flex';
+      var video = document.getElementById('modalIDVCompare2Video');
+      video.currentTime = 0;
+      video.play();
+    }
+    function closeIDVCompare2VideoModal() {
+      document.getElementById('idvCompare2VideoModal').style.display = 'none';
+    }
+    // 點擊 modal 背景關閉
+    document.addEventListener('DOMContentLoaded', function() {
+      var modal = document.getElementById('idvVideoModal');
+      if (modal) {
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) closeIDVVideoModal();
+        });
+      }
+      var idvCompare1Modal = document.getElementById('idvCompare1VideoModal');
+      if (idvCompare1Modal) {
+        idvCompare1Modal.addEventListener('click', function(e) {
+          if (e.target === idvCompare1Modal) closeIDVCompare1VideoModal();
+        });
+      }
+      var idvCompare2Modal = document.getElementById('idvCompare2VideoModal');
+      if (idvCompare2Modal) {
+        idvCompare2Modal.addEventListener('click', function(e) {
+          if (e.target === idvCompare2Modal) closeIDVCompare2VideoModal();
+        });
+      }
+    });
+  </script>
+
+  <section class="hero-gradient text-white py-20">
+    <div class="max-w-4xl mx-auto text-center px-4">
+      <h2 class="text-4xl font-bold mb-6">您需要最新的雲計算產品嗎？</h2>
+      <p class="text-xl mb-12 leading-relaxed">立即聯絡瑞紅科技，我們將為您提供專業諮詢與導入服務。</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#contact" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
+          <i class="fas fa-envelope mr-3"></i>
+          聯絡我們
+        </a>
+        <a href="get_spec.html" class="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white hover:text-acrored-blue transition-colors text-lg inline-flex items-center justify-center">
+          <i class="fas fa-file-alt mr-3"></i>
+          索取技術資料
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-20 px-4 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-acrored-blue mb-6">聯絡我們</h2>
+        <p class="text-xl text-gray-600 leading-relaxed">請填寫以下表單，我們將盡快回覆您的雲計算需求。</p>
+      </div>
+      <form id="contactForm" class="bg-gray-50 p-8 rounded-2xl shadow-xl">
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label for="company" class="block text-sm font-medium text-gray-700 mb-2">客戶名稱</label>
+            <input type="text" id="company" name="company" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="contact" class="block text-sm font-medium text-gray-700 mb-2">聯絡人</label>
+            <input type="text" id="contact" name="contact" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">連絡電話</label>
+            <input type="tel" id="phone" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="mobile" class="block text-sm font-medium text-gray-700 mb-2">手機</label>
+            <input type="tel" id="mobile" name="mobile" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="email" class="block text-sm font-medium text-gray-700 mb-2">電子郵件</label>
+          <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 mb-2">客戶需求 (可多選)</label>
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="主機雲(虛擬機器)" class="mr-2">
+              主機雲(虛擬機器)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="桌面雲(虛擬桌面)" class="mr-2">
+              桌面雲(虛擬桌面)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="智慧桌面雲(3D繪圖虛擬桌面，可離線作業)" class="mr-2">
+              智慧桌面雲(3D繪圖虛擬桌面，可離線作業)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="虛擬機器等級備份" class="mr-2">
+              虛擬機器等級備份
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="iSCSI儲存器" class="mr-2">
+              iSCSI儲存器
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="NAS儲存器" class="mr-2">
+              NAS儲存器
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="避風港儲存器" class="mr-2">
+              避風港儲存器
+            </label>
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="message" class="block text-sm font-medium text-gray-700 mb-2">請留下訊息</label>
+          <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent resize-vertical" placeholder="除了以上固定資料外，請留下一些額外的要求..."></textarea>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="bg-acrored-blue text-white font-bold px-8 py-4 rounded-lg hover:bg-acrored-light-blue transition-colors">發送郵件</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-gray-800 text-white p-6">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="text-left">
+        <p>公司地址：桃園市蘆竹區南崁路一段99號11樓之3</p>
+        <p>公司電話：886-3-3527678</p>
+      </div>
+      <div class="text-right">
+        <p>&copy; 2007-2025 瑞紅科技 | 版權所有</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+    <div class="relative max-w-4xl max-h-full p-4">
+      <img src="pic/acroflex_vm.png" alt="超融合主機雲架構圖" class="max-w-full max-h-full rounded-lg">
+      <button onclick="closeModal()" class="absolute top-2 right-2 text-white text-2xl bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-75">&times;</button>
+    </div>
+  </div>
+
+
+
+
+  <script>
+    function toggleDropdown() {
+      const dropdown = document.getElementById('dropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    function closeDropdown() {
+      const dropdown = document.getElementById('dropdown');
+      dropdown.classList.add('hidden');
+    }
+
+    function toggleSolutionsDropdown() {
+      const dropdown = document.getElementById('solutions-dropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    function openModal() {
+      document.getElementById('imageModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('imageModal').classList.add('hidden');
+    }
+
+
+
+
+
+    // Add event listeners
+    document.querySelector('#host-cloud img').addEventListener('click', openModal);
+
+    document.addEventListener('click', function(event) {
+      const dropdown = document.getElementById('dropdown');
+      const solutionsDropdown = document.getElementById('solutions-dropdown');
+      const button = document.querySelector('button[onclick="toggleDropdown()"]');
+      const solutionsButton = document.querySelector('button[onclick="toggleSolutionsDropdown()"]');
+      
+      if (!button.contains(event.target) && !dropdown.contains(event.target)) {
+        dropdown.classList.add('hidden');
+      }
+      
+      if (!solutionsButton.contains(event.target) && !solutionsDropdown.contains(event.target)) {
+        solutionsDropdown.classList.add('hidden');
+      }
+    });
+
+    // Modal backdrop click to close
+    document.getElementById('imageModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+
+
+
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const company = document.getElementById('company').value;
+      const contact = document.getElementById('contact').value;
+      const phone = document.getElementById('phone').value;
+      const mobile = document.getElementById('mobile').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      
+      // 收集勾選的需求
+      const requirements = Array.from(document.querySelectorAll('input[name="requirements"]:checked'))
+        .map(checkbox => checkbox.value);
+      
+      // 建立郵件標題
+      const subject = `${company}的雲計算需求`;
+      
+      // 建立郵件內容
+      let body = `客戶名稱: ${company}\n`;
+      body += `聯絡人: ${contact}\n`;
+      body += `連絡電話: ${phone}\n`;
+      body += `手機: ${mobile}\n`;
+      body += `電子郵件: ${email}\n\n`;
+      
+      body += `客戶需求:\n`;
+      requirements.forEach(req => {
+        body += `- ${req}\n`;
+      });
+      
+      if (message.trim()) {
+        body += `\n額外訊息:\n${message}`;
+      }
+      
+      // 建立 mailto 連結
+      const mailtoLink = `mailto:sales@acrored.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      
+      // 開啟郵件客戶端
+      window.location.href = mailtoLink;
+    });
+
+    function openVDIVideoModal() {
+      var modal = document.getElementById('vdiVideoModal');
+      var modalVideo = document.getElementById('modalVDIVideo');
+      modal.style.display = 'flex';
+      modalVideo.currentTime = 0;
+      modalVideo.play();
+    }
+
+    function openMultiScreenVideoModal() {
+      var modal = document.getElementById('multiScreenVideoModal');
+      var modalVideo = document.getElementById('modalMultiScreenVideo');
+      modal.style.display = 'flex';
+      modalVideo.currentTime = 0;
+      modalVideo.play();
+    }
+
+    function openIDVVideoModal() {
+      var modal = document.getElementById('idvVideoModal');
+      var modalVideo = document.getElementById('modalIDVVideo');
+      modal.style.display = 'flex';
+      modalVideo.currentTime = 0;
+      modalVideo.play();
+    }
+
+    function openArchVideoModal() {
+      var modal = document.getElementById('archVideoModal');
+      var modalVideo = document.getElementById('modalArchVideo');
+      modal.style.display = 'flex';
+      modalVideo.currentTime = 0;
+      modalVideo.play();
+    }
+    
+    // 確保 DOM 載入後才掛事件
+    window.addEventListener('DOMContentLoaded', function() {
+      var vdiModal = document.getElementById('vdiVideoModal');
+      if (vdiModal) {
+        vdiModal.addEventListener('click', function(e) {
+          if (e.target === this) {
+            this.style.display = 'none';
+            var modalVideo = document.getElementById('modalVDIVideo');
+            modalVideo.pause();
+          }
+        });
+      }
+
+      var multiScreenModal = document.getElementById('multiScreenVideoModal');
+      if (multiScreenModal) {
+        multiScreenModal.addEventListener('click', function(e) {
+          if (e.target === this) {
+            this.style.display = 'none';
+            var modalVideo = document.getElementById('modalMultiScreenVideo');
+            modalVideo.pause();
+          }
+        });
+      }
+
+      var idvModal = document.getElementById('idvVideoModal');
+      if (idvModal) {
+        idvModal.addEventListener('click', function(e) {
+          if (e.target === this) {
+            this.style.display = 'none';
+            var modalVideo = document.getElementById('modalIDVVideo');
+            modalVideo.pause();
+          }
+        });
+      }
+
+      var archModal = document.getElementById('archVideoModal');
+      if (archModal) {
+        archModal.addEventListener('click', function(e) {
+          if (e.target === this) {
+            this.style.display = 'none';
+            var modalVideo = document.getElementById('modalArchVideo');
+            modalVideo.pause();
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

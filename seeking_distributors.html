@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8">
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        var xhr = new XMLHttpRequest();
+        var pageTitle = document.title;
+        xhr.open("GET", "data_collection.php?title=" + encodeURIComponent(pageTitle), true);
+        xhr.send();
+      });
+    </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>誠徵經銷商 | 瑞紅科技 雲基礎設備經銷夥伴招募</title>
+  <meta name="description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇。">
+  <meta name="keywords" content="代替,replace,alternative,VMware,vSphere,vSAN,叢集儲存,軟體定義儲存,SDS,Software Defined Storage,超融合,HCI,Hyper-Converged Infrastructure,非聚合式,Disaggregated,dHCI,虛擬機器,VM,Virtual Machine,虛擬桌面,Virtual Desktop,vdi,idv,3D繪圖,渲染,GPU,vGPU,計算主機,混合主機,儲存主機,computing node,hybrid node,storage node,雲基礎設備,cloud,雲主機,雲桌面,快照,snapshot,備份,backup,避風港,Air Gap,離線式備份,停電防護,邊緣運算,edge computing,人工智慧,AI,精簡型電腦,Thin Client,工控,儲存器,Storage,iSCSI,NAS,samba,HA,高可用性,不可變快照,immutable snapshot,USB passthrough,Keypro">
+  <meta property="og:title" content="瑞紅科技誠徵經銷商">
+  <meta property="og:description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇。">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com/"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'acrored-blue': '#1e3a8a',
+            'acrored-light-blue': '#3b82f6',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .hero-gradient {
+      background: #416ACE;
+    }
+    .section-bg {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    }
+    /* 下拉選單加上scroll bar，避免超過螢幕高度 */
+    #dropdown,
+    #solutions-dropdown {
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <header class="hero-gradient text-white p-4 shadow-lg sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="flex flex-col">
+          <h1 class="text-4xl font-bold leading-tight text-red-500" style="letter-spacing: 0.15em; margin-bottom: -0.25rem;">瑞紅科技</h1>
+          <div class="text-xs font-medium text-white leading-tight" style="width: fit-content;">AcroRed Technologies, Inc.</div>
+        </div>      
+      </div>
+      <nav class="flex items-center space-x-6">
+        <a href="index.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-home"></i> 首頁</a>
+        <a href="news.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-newspaper"></i> 最新消息</a>
+        <div class="relative">
+          <button onclick="toggleDropdown()" class="hover:text-blue-200 transition-colors font-medium flex items-center"><i class="fas fa-box"></i>&nbsp;產品 <i class="fas fa-chevron-down ml-1"></i></button>
+          <div id="dropdown" class="absolute top-full left-0 mt-2 w-64 bg-white rounded-md shadow-lg z-20 hidden">
+            <a href="cloud_computing.html" onclick="closeDropdown()" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50"> 雲計算</a>
+            <a href="cloud_computing.html#host-cloud" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 超融合主機雲</a>
+            <a href="cloud_computing.html#smart-desktop-cloud" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 超融合智慧桌面雲</a>
+            <a href="cloud_computing.html#desktop-cloud" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 超融合桌面雲</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="cloud_storage.html" onclick="closeDropdown()" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50">雲儲存</a>
+            <a href="cloud_storage.html#iscsi" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ iSCSI儲存器</a>
+            <a href="cloud_storage.html#nas" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ NAS儲存器</a>
+            <a href="cloud_storage.html#airgap" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 避風港儲存器</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="edge_computing.html" onclick="closeDropdown()" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50">邊計算</a>
+            <a href="edge_computing.html#smart-office-workstation" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 智慧文書工作站</a>
+            <a href="edge_computing.html#smart-graphics-workstation" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 智慧3D繪圖工作站</a>
+            <a href="edge_computing.html#smart-industrial-workstation" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 智慧工控工作站</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="client.html" onclick="closeDropdown()" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50">端裝置</a>
+            <a href="client.html#acroviewer" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 虛擬桌面連線軟體(免費)</a>
+            <a href="client.html#office-thin-client" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 文書型精簡型電腦</a>
+            <a href="client.html#professional-thin-client" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 3D繪圖型精簡型電腦</a>
+            <a href="client.html#industrial-thin-client" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 工控型精簡型電腦</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="backup.html" onclick="closeDropdown()" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50">資料保全</a>
+            <a href="backup.html#snapshot" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 快照和排程快照</a>
+            <a href="backup.html#backup" onclick="closeDropdown()" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800">－ 備份和排程備份</a>
+          </div>
+        </div>
+        <div class="relative">
+          <button onclick="toggleSolutionsDropdown()" class="hover:text-blue-200 transition-colors font-medium flex items-center">
+            <i class="fas fa-cogs"></i>&nbsp;解決方案 <i class="fas fa-chevron-down ml-1"></i>
+          </button>
+          <div id="solutions-dropdown" class="absolute top-full left-0 mt-2 w-48 bg-white rounded-md shadow-lg z-20 hidden">
+            <a href="coming_soon.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100" style="display:none;"><i class="fas fa-server"></i> 虛擬機器解決方案</a>
+            <a href="coming_soon.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100" style="display:none;"><i class="fas fa-desktop"></i> 虛擬桌面解決方案</a>
+            <a href="info_security.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 font-bold text-acrored-blue"><i class="fas fa-shield-alt"></i> 資安解決方案</a>
+          </div>
+        </div>
+        <a href="seeking_distributors.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-handshake"></i> 徵經銷商</a>
+        <a href="about_acrored.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-info-circle"></i> 關於我們</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-10 pb-20 px-4 bg-white">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-5xl font-bold mb-8" style="color: #416ACE;">誠徵經銷商</h2>
+        <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-8 rounded-2xl shadow-xl mb-8">
+          <p class="text-xl text-gray-700 leading-relaxed mb-6">
+            瑞紅科技 正在尋找「雲基礎設備」產品之合作夥伴，誠摯的歡迎 您提供任何創新之行銷計畫來行銷我司「雲基礎設備」產品，尤其是「桌主機 VM」、「桌面雲 VDI」、「智慧桌面雲 IDV」、「避風港儲存器」、「精簡型電腦」品項(包含租賃合作)。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 px-4 section-bg">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-bold text-acrored-blue mb-6">請聯繫我們</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-12">
+          <div class="bg-white p-8 rounded-2xl shadow-xl">
+            <h3 class="text-2xl font-bold text-acrored-blue mb-6">瑞紅科技股份有限公司</h3>
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <i class="fas fa-map-marker-alt text-acrored-blue mt-1 mr-3"></i>
+                <div>
+                  <p class="font-semibold text-gray-800">地址</p>
+                  <p class="text-gray-600">桃園市蘆竹區南崁路一段99號11樓之3</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <i class="fas fa-phone text-acrored-blue mt-1 mr-3"></i>
+                <div>
+                  <p class="font-semibold text-gray-800">電話</p>
+                  <p class="text-gray-600">886-3-3527678</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <i class="fas fa-headset text-acrored-blue mt-1 mr-3"></i>
+                <div>
+                  <p class="font-semibold text-gray-800">服務專線</p>
+                  <p class="text-gray-600">886-3-3526659</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <i class="fas fa-fax text-acrored-blue mt-1 mr-3"></i>
+                <div>
+                  <p class="font-semibold text-gray-800">傳真</p>
+                  <p class="text-gray-600">886-3-3527378</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <i class="fas fa-envelope text-acrored-blue mt-1 mr-3"></i>
+                <div>
+                  <p class="font-semibold text-gray-800">E-mail</p>
+                  <p class="text-gray-600">sales@acrored.com</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white p-8 rounded-2xl shadow-xl">
+            <h3 class="text-2xl font-bold text-acrored-blue mb-6">合作優勢</h3>
+            <ul class="space-y-4">
+              <li class="flex items-start">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                <span class="text-gray-700">完整的雲基礎設備產品線</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                <span class="text-gray-700">技術支援與售後服務</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                <span class="text-gray-700">行銷材料與訓練支援</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                <span class="text-gray-700">競爭力的經銷價格</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                <span class="text-gray-700">創新產品與技術合作機會</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 px-4 bg-white">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-bold text-acrored-blue mb-6">請填寫以下資料，並寄出電子郵件</h2>
+          <p class="text-xl text-gray-600 leading-relaxed">瑞紅科技會盡快和您聯絡。所有郵件統一寄到：sales@acrored.com</p>
+        </div>
+        <form id="distributorForm" class="bg-gray-50 p-8 rounded-2xl shadow-xl">
+          <div class="mb-8">
+            <h3 class="text-xl font-semibold text-acrored-blue mb-4">經銷商基本資料 <span class="text-red-500">*</span></h3>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <label for="company" class="block text-sm font-medium text-gray-700 mb-2">公司名稱 <span class="text-red-500">*</span></label>
+                <input type="text" id="company" name="company" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+              </div>
+              <div>
+                <label for="contact" class="block text-sm font-medium text-gray-700 mb-2">聯絡人 <span class="text-red-500">*</span></label>
+                <input type="text" id="contact" name="contact" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+              </div>
+              <div>
+                <label for="department" class="block text-sm font-medium text-gray-700 mb-2">部門 <span class="text-red-500">*</span></label>
+                <input type="text" id="department" name="department" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+              </div>
+              <div>
+                <label for="position" class="block text-sm font-medium text-gray-700 mb-2">職位 <span class="text-red-500">*</span></label>
+                <input type="text" id="position" name="position" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+              </div>
+              <div>
+                <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">電話 <span class="text-red-500">*</span></label>
+                <input type="tel" id="phone" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+              </div>
+              <div>
+                <label for="mobile" class="block text-sm font-medium text-gray-700 mb-2">手機 <span class="text-red-500">*</span></label>
+                <input type="tel" id="mobile" name="mobile" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+              </div>
+            </div>
+            <div class="mt-6">
+              <label for="email" class="block text-sm font-medium text-gray-700 mb-2">電子郵件 <span class="text-red-500">*</span></label>
+              <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+            </div>
+            <div class="mt-6">
+              <label for="address" class="block text-sm font-medium text-gray-700 mb-2">公司地址 <span class="text-red-500">*</span></label>
+              <input type="text" id="address" name="address" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+            </div>
+          </div>
+
+          <div class="mb-8">
+            <h3 class="text-xl font-semibold text-acrored-blue mb-4">經銷商需求資料</h3>
+            <label class="block text-sm font-medium text-gray-700 mb-4">請勾選您感興趣的產品和服務 (可多選)</label>
+            <div class="grid md:grid-cols-2 gap-4">
+              <label class="flex items-center p-3 bg-white rounded-lg border border-gray-200 hover:border-acrored-blue transition-colors">
+                <input type="checkbox" name="requirements" value="主機雲(虛擬機器)" class="mr-3 text-acrored-blue focus:ring-acrored-blue">
+                <span class="text-gray-700">主機雲(虛擬機器)</span>
+              </label>
+              <label class="flex items-center p-3 bg-white rounded-lg border border-gray-200 hover:border-acrored-blue transition-colors">
+                <input type="checkbox" name="requirements" value="桌面雲(虛擬桌面)" class="mr-3 text-acrored-blue focus:ring-acrored-blue">
+                <span class="text-gray-700">桌面雲(虛擬桌面)</span>
+              </label>
+              <label class="flex items-center p-3 bg-white rounded-lg border border-gray-200 hover:border-acrored-blue transition-colors">
+                <input type="checkbox" name="requirements" value="智慧桌面雲(3D繪圖虛擬桌面，可離線作業)" class="mr-3 text-acrored-blue focus:ring-acrored-blue">
+                <span class="text-gray-700">智慧桌面雲(3D繪圖虛擬桌面，可離線作業)</span>
+              </label>
+              <label class="flex items-center p-3 bg-white rounded-lg border border-gray-200 hover:border-acrored-blue transition-colors">
+                <input type="checkbox" name="requirements" value="虛擬機器等級備份" class="mr-3 text-acrored-blue focus:ring-acrored-blue">
+                <span class="text-gray-700">虛擬機器等級備份</span>
+              </label>
+              <label class="flex items-center p-3 bg-white rounded-lg border border-gray-200 hover:border-acrored-blue transition-colors">
+                <input type="checkbox" name="requirements" value="iSCSI儲存器" class="mr-3 text-acrored-blue focus:ring-acrored-blue">
+                <span class="text-gray-700">iSCSI儲存器</span>
+              </label>
+              <label class="flex items-center p-3 bg-white rounded-lg border border-gray-200 hover:border-acrored-blue transition-colors">
+                <input type="checkbox" name="requirements" value="NAS儲存器" class="mr-3 text-acrored-blue focus:ring-acrored-blue">
+                <span class="text-gray-700">NAS儲存器</span>
+              </label>
+              <label class="flex items-center p-3 bg-white rounded-lg border border-gray-200 hover:border-acrored-blue transition-colors">
+                <input type="checkbox" name="requirements" value="避風港儲存器" class="mr-3 text-acrored-blue focus:ring-acrored-blue">
+                <span class="text-gray-700">避風港儲存器</span>
+              </label>
+              <label class="flex items-center p-3 bg-white rounded-lg border border-gray-200 hover:border-acrored-blue transition-colors">
+                <input type="checkbox" name="requirements" value="其他服務" class="mr-3 text-acrored-blue focus:ring-acrored-blue">
+                <span class="text-gray-700">其他服務</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mb-8">
+            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">請留下諮詢訊息</label>
+            <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent resize-vertical" placeholder="除了以上固定資料外，請留下一些額外的要求或行銷計畫建議..."></textarea>
+          </div>
+
+          <div class="text-center">
+            <button type="submit" class="bg-acrored-blue text-white font-bold px-8 py-4 rounded-lg hover:bg-acrored-light-blue transition-colors text-lg">
+              <i class="fas fa-paper-plane mr-2"></i>發送經銷商申請
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="hero-gradient text-white py-20">
+      <div class="max-w-4xl mx-auto text-center px-4">
+        <h2 class="text-4xl font-bold mb-6">加入瑞紅科技經銷夥伴行列</h2>
+        <p class="text-xl mb-12 leading-relaxed">與我們一起開創雲端技術的新時代，提供客戶最先進的解決方案。</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#distributorForm" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
+            <i class="fas fa-handshake mr-3"></i>
+            立即申請經銷
+          </a>
+          <a href="mailto:sales@acrored.com" class="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white hover:text-acrored-blue transition-colors text-lg inline-flex items-center justify-center">
+            <i class="fas fa-envelope mr-3"></i>
+            直接聯絡我們
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-gray-800 text-white p-6">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="text-left">
+        <p>公司地址：桃園市蘆竹區南崁路一段99號11樓之3</p>
+        <p>公司電話：886-3-3527678</p>
+      </div>
+      <div class="text-right">
+        <p>&copy; 2007-2025 瑞紅科技 | 版權所有</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleDropdown() {
+      const dropdown = document.getElementById('dropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    function closeDropdown() {
+      const dropdown = document.getElementById('dropdown');
+      dropdown.classList.add('hidden');
+    }
+
+    function toggleSolutionsDropdown() {
+      const dropdown = document.getElementById('solutions-dropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', function(event) {
+      const dropdown = document.getElementById('dropdown');
+      const solutionsDropdown = document.getElementById('solutions-dropdown');
+      const button = document.querySelector('button[onclick="toggleDropdown()"]');
+      const solutionsButton = document.querySelector('button[onclick="toggleSolutionsDropdown()"]');
+
+      if (!button.contains(event.target) && !dropdown.contains(event.target)) {
+        dropdown.classList.add('hidden');
+      }
+
+      if (!solutionsButton.contains(event.target) && !solutionsDropdown.contains(event.target)) {
+        solutionsDropdown.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('distributorForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const company = document.getElementById('company').value;
+      const contact = document.getElementById('contact').value;
+      const department = document.getElementById('department').value;
+      const position = document.getElementById('position').value;
+      const phone = document.getElementById('phone').value;
+      const mobile = document.getElementById('mobile').value;
+      const email = document.getElementById('email').value;
+      const address = document.getElementById('address').value;
+      const message = document.getElementById('message').value;
+
+      const requirements = Array.from(document.querySelectorAll('input[name="requirements"]:checked')).map(cb => cb.value);
+
+      const subject = `經銷商要求：${company}, ${contact}`;
+
+      let body = `=== 經銷商申請資料 ===\n\n`;
+      body += `公司名稱: ${company}\n`;
+      body += `聯絡人: ${contact}\n`;
+      body += `部門: ${department}\n`;
+      body += `職位: ${position}\n`;
+      body += `電話: ${phone}\n`;
+      body += `手機: ${mobile}\n`;
+      body += `電子郵件: ${email}\n`;
+      body += `公司地址: ${address}\n\n`;
+
+      body += `=== 感興趣的產品和服務 ===\n`;
+      if (requirements.length > 0) {
+        requirements.forEach(req => {
+          body += `- ${req}\n`;
+        });
+      } else {
+        body += `- 無特別指定\n`;
+      }
+
+      if (message.trim()) {
+        body += `\n=== 額外訊息 ===\n${message}`;
+      }
+
+      const mailtoLink = `mailto:sales@acrored.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+      window.location.href = mailtoLink;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        var xhr = new XMLHttpRequest();
+        var pageTitle = document.title;
+        xhr.open("GET", "data_collection.php?title=" + encodeURIComponent(pageTitle), true);
+        xhr.send();
+      });
+    </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邊計算 | 瑞紅科技 | 邊緣運算、AI、精簡型電腦、工控</title>
+  <meta name="description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇。">
+  <meta name="keywords" content="代替,replace,alternative,VMware,vSphere,vSAN,叢集儲存,軟體定義儲存,SDS,Software Defined Storage,超融合,HCI,Hyper-Converged Infrastructure,非聚合式,Disaggregated,dHCI,虛擬機器,VM,Virtual Machine,虛擬桌面,Virtual Desktop,vdi,idv,3D繪圖,渲染,GPU,vGPU,計算主機,混合主機,儲存主機,computing node,hybrid node,storage node,雲基礎設備,cloud,雲主機,雲桌面,快照,snapshot,備份,backup,避風港,Air Gap,離線式備份,停電防護,邊緣運算,edge computing,人工智慧,AI,精簡型電腦,Thin Client,工控,儲存器,Storage,iSCSI,NAS,samba,HA,高可用性,不可變快照,immutable snapshot,USB passthrough,Keypro">
+  <meta property="og:title" content="邊計算解決方案 | 瑞紅科技">
+  <meta property="og:description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com/"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'acrored-blue': '#1e3a8a',
+            'acrored-light-blue': '#3b82f6',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .feature-card:hover {
+      transform: translateY(-5px);
+      transition: transform 0.3s ease;
+    }
+    .comparison-table th, .comparison-table td {
+      border: 1px solid #e5e7eb;
+      padding: 1rem;
+      text-align: center;
+    }
+    .comparison-table .highlight {
+      background-color: #eff6ff;
+      font-weight: 600;
+    }
+    .comparison-table .fa-check-circle {
+      color: #10b981;
+    }
+    .comparison-table .fa-times-circle {
+      color: #ef4444;
+    }
+    .hero-gradient {
+      background: #416ACE;
+    }
+    .section-bg {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    }
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .step-number {
+      background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+      box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+    }
+    .download-btn {
+      background: linear-gradient(135deg, #10b981, #059669);
+      transition: all 0.3s ease;
+    }
+    .download-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+    }
+    /* 下拉選單加上scroll bar，避免超過螢幕高度 */
+    #dropdown,
+    #solutions-dropdown {
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <header class="hero-gradient text-white p-4 shadow-lg sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="flex flex-col">
+          <h1 class="text-4xl font-bold leading-tight text-red-500" style="letter-spacing: 0.15em; margin-bottom: -0.25rem;">瑞紅科技</h1>
+          <div class="text-xs font-medium text-white leading-tight" style="width: fit-content;">AcroRed Technologies, Inc.</div>
+        </div>
+      </div>
+      <nav class="flex space-x-6 relative">
+        <a href="index.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-home"></i> 首頁</a>
+        <a href="news.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-newspaper"></i> 最新消息</a>
+        <div class="relative">
+          <button onclick="toggleDropdown()" class="hover:text-blue-200 transition-colors font-medium flex items-center"><i class="fas fa-box"></i>&nbsp;產品 <i class="fas fa-chevron-down ml-1"></i></button>
+          <div id="dropdown" class="absolute left-0 mt-2 w-64 bg-white text-gray-800 rounded-md shadow-lg hidden z-20">
+            <a href="cloud_computing.html" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50" onclick="closeDropdown()">雲計算</a>
+            <a href="cloud_computing.html#host-cloud" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 超融合主機雲</a>
+            <a href="cloud_computing.html#smart-desktop-cloud" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 超融合智慧桌面雲</a>
+            <a href="cloud_computing.html#desktop-cloud" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 超融合桌面雲</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="cloud_storage.html" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50" onclick="closeDropdown()">雲儲存</a>
+            <a href="cloud_storage.html#iscsi" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ iSCSI儲存器</a>
+            <a href="cloud_storage.html#nas" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ NAS儲存器</a>
+            <a href="cloud_storage.html#airgap" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 避風港儲存器</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="edge_computing.html" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50" onclick="closeDropdown()">邊計算</a>
+            <a href="#smart-office-workstation" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 智慧文書工作站</a>
+            <a href="#smart-graphics-workstation" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 智慧3D繪圖工作站</a>
+            <a href="#smart-industrial-workstation" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 智慧工控工作站</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="client.html" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50" onclick="closeDropdown()">端裝置</a>
+            <a href="client.html#acroviewer" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 虛擬桌面連線軟體(免費)</a>
+            <a href="client.html#office-thin-client" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 文書型精簡型電腦</a>
+            <a href="client.html#professional-thin-client" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 3D繪圖型精簡型電腦</a>
+            <a href="client.html#industrial-thin-client" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 工控型精簡型電腦</a>
+            <div class="border-t border-gray-200"></div>
+            <a href="backup.html" class="block px-4 py-2 font-semibold text-acrored-blue border-b border-gray-200 hover:bg-gray-50" onclick="closeDropdown()">資料保全</a>
+            <a href="backup.html#snapshot" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 快照和排程快照</a>
+            <a href="backup.html#backup" class="block px-6 py-2 hover:bg-gray-100 text-sm text-gray-800" onclick="closeDropdown()">－ 備份和排程備份</a>
+          </div>
+        </div>
+        <div class="relative">
+          <button onclick="toggleSolutionsDropdown()" class="hover:text-blue-200 transition-colors font-medium flex items-center">
+            <i class="fas fa-cogs"></i>&nbsp;解決方案 <i class="fas fa-chevron-down ml-1"></i>
+          </button>
+          <div id="solutions-dropdown" class="absolute top-full left-0 mt-2 w-48 bg-white rounded-md shadow-lg z-20 hidden">
+            <a href="coming_soon.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100" style="display:none;"><i class="fas fa-server"></i> 虛擬機器解決方案</a>
+            <a href="coming_soon.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100" style="display:none;"><i class="fas fa-desktop"></i> 虛擬桌面解決方案</a>
+            <a href="info_security.html" class="block px-4 py-2 text-gray-800 hover:bg-gray-100 font-bold text-acrored-blue"><i class="fas fa-shield-alt"></i> 資安解決方案</a>
+          </div>
+        </div>
+        <a href="seeking_distributors.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-handshake"></i> 徵經銷商</a>
+        <a href="about_acrored.html" class="hover:text-blue-200 transition-colors font-medium"><i class="fas fa-info-circle"></i> 關於我們</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-10 pb-20 px-4 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-5xl font-bold mb-6 leading-tight" style="color: #416ACE;">邊計算</h2>
+          <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">邊計算是將資料處理和儲存從中央雲端移至網路邊緣的運算架構。瑞紅科技的邊計算解決方案結合了高效能運算、智慧管理與資安防護，為企業提供更快速、更安全的資料處理服務。</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <a href="#smart-office-workstation" class="block h-full">
+            <div class="feature-card bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
+              <div class="animate-float">
+                <i class="fas fa-file-alt text-4xl text-blue-600 mb-6"></i>
+              </div>
+              <h3 class="text-xl font-semibold mb-3 text-acrored-blue">智慧文書工作站</h3>
+              <p class="text-gray-700 flex-grow">專為文書處理優化的邊計算工作站，提供高效能運算和智慧管理功能。</p>
+            </div>
+          </a>
+          <a href="#smart-graphics-workstation" class="block h-full">
+            <div class="feature-card bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
+              <div class="animate-float">
+                <i class="fas fa-palette text-4xl text-green-600 mb-6"></i>
+              </div>
+              <h3 class="text-xl font-semibold mb-3 text-acrored-blue">智慧3D繪圖工作站</h3>
+              <p class="text-gray-700 flex-grow">搭載獨立顯示卡的邊計算工作站，專為3D繪圖、渲染和AI運算設計。</p>
+            </div>
+          </a>
+          <a href="#smart-industrial-workstation" class="block h-full">
+            <div class="feature-card bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
+              <div class="animate-float">
+                <i class="fas fa-cogs text-4xl text-purple-600 mb-6"></i>
+              </div>
+              <h3 class="text-xl font-semibold mb-3 text-acrored-blue">智慧工控工作站</h3>
+              <p class="text-gray-700 flex-grow">支援各式控制卡的邊計算工作站，可直接驅動工業控制設備。</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="smart-office-workstation" class="py-20 px-4 section-bg">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">智慧文書工作站</h2>
+          <p class="text-lg mb-8 text-gray-700 leading-relaxed">智慧文書工作站是專為文書處理優化的邊計算解決方案，結合高效能運算與智慧管理功能，讓文書工作者能夠在邊緣環境中獲得如同雲端般的運算體驗。</p>
+          <ul class="space-y-6">
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">資訊安全</h4>
+                <p class="text-gray-700">採用多層次資安防護機制，確保資料在邊緣運算環境中的安全性。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">簡單管理</h4>
+                <p class="text-gray-700">直觀的管理介面，讓系統管理員能夠輕鬆部署和維護邊計算環境。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">有效備份</h4>
+                <p class="text-gray-700">自動化備份機制，確保重要資料不會因意外事件而遺失。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">急速復原</h4>
+                <p class="text-gray-700">當系統發生故障時，能夠在最短時間內恢復運作，減少業務中斷時間。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
+          <div style="aspect-ratio: 16/9; width: 100%; max-width: 480px; background: #fff; display: flex; align-items: center; justify-content: center; border-radius: 1rem; overflow: hidden;">
+            <img src="pic/idv_type1.png" alt="智慧文書工作站架構圖" style="width: 100%; height: 100%; object-fit: contain; object-position: center; cursor: pointer;" onclick="openModal('pic/idv_type1.png', '智慧文書工作站架構圖')" />
+          </div>
+          <p class="text-sm text-gray-500 mt-4">點選圖片可放大查看</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="smart-graphics-workstation" class="py-20 px-4 bg-white">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">智慧3D繪圖工作站</h2>
+          <p class="text-lg mb-8 text-gray-700 leading-relaxed">智慧3D繪圖工作站搭載高階獨立顯示卡，專為需要大量圖形運算的應用程式設計。無論是3D建模、視覺特效製作、AI運算還是影音編輯，都能提供卓越的運算效能。</p>
+          <ul class="space-y-6">
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">高效能GPU</h4>
+                <p class="text-gray-700">搭載專業級獨立顯示卡，提供強大的圖形運算和渲染能力。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">3D渲染加速</h4>
+                <p class="text-gray-700">專門優化3D渲染流程，大幅提升創作效率和品質。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AI運算支援</h4>
+                <p class="text-gray-700">支援AI模型訓練和推理運算，適用於機器學習和深度學習應用。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">影音編輯優化</h4>
+                <p class="text-gray-700">針對影音編輯軟體進行優化，提供流暢的編輯體驗和快速的預覽效果。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
+          <div style="aspect-ratio: 16/9; width: 100%; max-width: 480px; background: #fff; display: flex; align-items: center; justify-content: center; border-radius: 1rem; overflow: hidden;">
+            <img src="pic/idv_type2.png" alt="智慧繪圖工作站架構圖" style="width: 100%; height: 100%; object-fit: contain; object-position: center; cursor: pointer;" onclick="openModal('pic/idv_type2.png', '智慧繪圖工作站架構圖')" />
+          </div>
+          <p class="text-sm text-gray-500 mt-4">點選圖片可放大查看</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="smart-industrial-workstation" class="py-20 px-4 section-bg">
+      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">智慧工控工作站</h2>
+          <p class="text-lg mb-8 text-gray-700 leading-relaxed">智慧工控工作站專為工業控制應用設計，可安裝各式控制卡（如RS232、影像擷取卡等），讓虛擬桌面能夠直接驅動工業設備。這種設計不僅延長了控制軟體的壽命，也提升了整體生產系統的可靠性。</p>
+          <ul class="space-y-6">
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">多樣控制卡支援</h4>
+                <p class="text-gray-700">支援RS232、影像擷取卡等各種工業控制介面卡。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">直接設備驅動</h4>
+                <p class="text-gray-700">虛擬桌面可直接驅動工業控制設備，無需額外的轉接層。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">軟體壽命延長</h4>
+                <p class="text-gray-700">相容舊版工業控制軟體，延長既有投資的價值和使用壽命。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                <i class="fas fa-check text-white text-sm"></i>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">系統可靠性提升</h4>
+                <p class="text-gray-700">整合式設計減少系統故障點，提升整體生產系統的穩定性。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
+          <div style="aspect-ratio: 16/9; width: 100%; max-width: 480px; background: #fff; display: flex; align-items: center; justify-content: center; border-radius: 1rem; overflow: hidden;">
+            <img src="pic/idv_type3.png" alt="智慧工控工作站架構圖" style="width: 100%; height: 100%; object-fit: contain; object-position: center; cursor: pointer;" onclick="openModal('pic/idv_type3.png', '智慧工控工作站架構圖')" />
+          </div>
+          <p class="text-sm text-gray-500 mt-4">點選圖片可放大查看</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="hero-gradient text-white py-20">
+    <div class="max-w-4xl mx-auto text-center px-4">
+      <h2 class="text-4xl font-bold mb-6">您需要高效能的邊計算解決方案嗎？</h2>
+      <p class="text-xl mb-12 leading-relaxed">立即聯絡瑞紅科技，我們將為您提供專業的邊計算諮詢與導入服務。</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#contact" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
+          <i class="fas fa-envelope mr-3"></i>
+          聯絡我們
+        </a>
+        <a href="get_spec.html" class="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white hover:text-acrored-blue transition-colors text-lg inline-flex items-center justify-center">
+          <i class="fas fa-file-alt mr-3"></i>
+          索取技術資料
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-20 px-4 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-acrored-blue mb-6">聯絡我們</h2>
+        <p class="text-xl text-gray-600 leading-relaxed">請填寫以下表單，我們將盡快回覆您的邊計算需求。</p>
+      </div>
+      <form id="contactForm" class="bg-gray-50 p-8 rounded-2xl shadow-xl">
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label for="company" class="block text-sm font-medium text-gray-700 mb-2">客戶名稱</label>
+            <input type="text" id="company" name="company" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="contact" class="block text-sm font-medium text-gray-700 mb-2">聯絡人</label>
+            <input type="text" id="contact" name="contact" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">連絡電話</label>
+            <input type="tel" id="phone" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="mobile" class="block text-sm font-medium text-gray-700 mb-2">手機</label>
+            <input type="tel" id="mobile" name="mobile" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="email" class="block text-sm font-medium text-gray-700 mb-2">電子郵件</label>
+          <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 mb-2">客戶需求 (可多選)</label>
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="智慧文書工作站" class="mr-2">
+              智慧文書工作站
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="智慧繪圖工作站" class="mr-2">
+              智慧繪圖工作站
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="智慧工控工作站" class="mr-2">
+              智慧工控工作站
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="邊計算環境建置" class="mr-2">
+              邊計算環境建置
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="系統整合服務" class="mr-2">
+              系統整合服務
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="技術支援與維護" class="mr-2">
+              技術支援與維護
+            </label>
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="message" class="block text-sm font-medium text-gray-700 mb-2">請留下訊息</label>
+          <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent resize-vertical" placeholder="除了以上固定資料外，請留下一些額外的邊計算需求..."></textarea>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="bg-acrored-blue text-white font-bold px-8 py-4 rounded-lg hover:bg-acrored-light-blue transition-colors">發送郵件</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-gray-800 text-white p-6">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="text-left">
+        <p>公司地址：桃園市蘆竹區南崁路一段99號11樓之3</p>
+        <p>公司電話：886-3-3527678</p>
+      </div>
+      <div class="text-right">
+        <p>&copy; 2007-2025 瑞紅科技 | 版權所有</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 圖片放大 Modal -->
+  <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+    <div class="relative max-w-4xl max-h-full p-4">
+      <img id="modalImage" src="" alt="" class="max-w-full max-h-full rounded-lg">
+      <button onclick="closeModal()" class="absolute top-2 right-2 text-white text-2xl bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-75">&times;</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleDropdown() {
+      const dropdown = document.getElementById('dropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    function closeDropdown() {
+      const dropdown = document.getElementById('dropdown');
+      dropdown.classList.add('hidden');
+    }
+
+    function toggleSolutionsDropdown() {
+      const dropdown = document.getElementById('solutions-dropdown');
+      dropdown.classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', function(event) {
+      const dropdown = document.getElementById('dropdown');
+      const solutionsDropdown = document.getElementById('solutions-dropdown');
+      const button = document.querySelector('button[onclick="toggleDropdown()"]');
+      const solutionsButton = document.querySelector('button[onclick="toggleSolutionsDropdown()"]');
+      
+      if (!button.contains(event.target) && !dropdown.contains(event.target)) {
+        dropdown.classList.add('hidden');
+      }
+      
+      if (!solutionsButton.contains(event.target) && !solutionsDropdown.contains(event.target)) {
+        solutionsDropdown.classList.add('hidden');
+      }
+    });
+
+    function openModal(src, alt) {
+      const modalImage = document.getElementById('modalImage');
+      modalImage.src = src;
+      modalImage.alt = alt;
+      document.getElementById('imageModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('imageModal').classList.add('hidden');
+    }
+
+    // Modal backdrop click to close
+    document.addEventListener('DOMContentLoaded', function() {
+      const imageModal = document.getElementById('imageModal');
+      if (imageModal) {
+        imageModal.addEventListener('click', function(e) {
+          if (e.target === this) {
+            closeModal();
+          }
+        });
+      }
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const company = document.getElementById('company').value;
+      const contact = document.getElementById('contact').value;
+      const phone = document.getElementById('phone').value;
+      const mobile = document.getElementById('mobile').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      
+      // 收集勾選的需求
+      const requirements = Array.from(document.querySelectorAll('input[name="requirements"]:checked'))
+        .map(checkbox => checkbox.value);
+      
+      // 建立郵件標題
+      const subject = `${company}的邊計算需求`;
+      
+      // 建立郵件內容
+      let body = `客戶名稱: ${company}\n`;
+      body += `聯絡人: ${contact}\n`;
+      body += `連絡電話: ${phone}\n`;
+      body += `手機: ${mobile}\n`;
+      body += `電子郵件: ${email}\n\n`;
+      
+      body += `客戶需求:\n`;
+      requirements.forEach(req => {
+        body += `- ${req}\n`;
+      });
+      
+      if (message.trim()) {
+        body += `\n額外訊息:\n${message}`;
+      }
+      
+      // 建立 mailto 連結
+      const mailtoLink = `mailto:sales@acrored.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      
+      // 開啟郵件客戶端
+      window.location.href = mailtoLink;
+    });
+  </script>
+</body>
+</html>
