@@ -1,0 +1,45 @@
+const navToggle = document.getElementById('nav-toggle');
+const navigation = document.getElementById('site-nav');
+const compactLayout = window.matchMedia('(width < 64rem)');
+const disclosures = [...navigation.querySelectorAll('details')];
+
+function setMobileNavigation(open) {
+  navToggle.setAttribute('aria-expanded', String(open));
+  if (!open) disclosures.forEach(disclosure => { disclosure.open = false; });
+}
+
+navToggle.hidden = false;
+navToggle.addEventListener('click', () => {
+  setMobileNavigation(navToggle.getAttribute('aria-expanded') === 'false');
+});
+
+document.addEventListener('click', event => {
+  for (const disclosure of disclosures) {
+    if (!disclosure.contains(event.target)) disclosure.open = false;
+  }
+  if (!navigation.contains(event.target) && !navToggle.contains(event.target)) {
+    setMobileNavigation(false);
+  } else if (compactLayout.matches && event.target.closest('a[href]')) {
+    setMobileNavigation(false);
+  }
+});
+
+navToggle.parentElement.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const expanded = disclosures.find(disclosure => disclosure.open);
+  if (expanded) {
+    event.preventDefault();
+    expanded.open = false;
+    expanded.querySelector('summary').focus();
+  } else if (compactLayout.matches && navToggle.getAttribute('aria-expanded') === 'true') {
+    event.preventDefault();
+    setMobileNavigation(false);
+    navToggle.focus();
+  }
+});
+
+compactLayout.addEventListener('change', () => {
+  const restoreFocus = compactLayout.matches && navigation.contains(document.activeElement);
+  setMobileNavigation(false);
+  if (restoreFocus) navToggle.focus();
+});

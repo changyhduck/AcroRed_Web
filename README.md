@@ -1,15 +1,60 @@
-## 動畫/影片互動設計標竿
+# AcroRed 網站
 
-本專案推薦動畫/影片互動設計標竿：
-- 以 index.html 的 `pic/expansion.mp4` 區塊為範例，支援：
-  - 預設靜音自動播放、循環
-  - 點選影片可放大（彈出 modal 視窗，支援控制列）
-  - 點擊黑色區域可關閉放大播放
-- 未來如需於其他頁面導入動畫/影片，建議複製 index.html 之相關 HTML、CSS、JS 結構與互動邏輯。
-# AcroRed_Website
-This project is working for acrored website
+瑞紅科技的公開網站，包含產品、解決方案、最新消息、聯絡表單與訪問紀錄功能。HTML、CSS、JavaScript 與 PHP 可直接執行，開發時無需安裝網站套件或進行編譯。
 
-## 專案內的網頁上的導航欄，請參考nav.md的描述
+## 本機開發
+
+先安裝 Git 與含 DOM、`pdo_sqlite` 擴充的 PHP 8.4，並將 `php` 加入 `PATH`。瀏覽器回歸檢查另需 Node.js 24 與 Chrome，網站本身由 PHP 提供服務。
+
+```sh
+git clone https://github.com/changyhduck/AcroRed_Web.git
+cd AcroRed_Web
+php scripts/serve.php
+```
+
+在瀏覽器開啟 [本機首頁](http://127.0.0.1:8000/)。若未指定資料目錄，啟動器會在系統暫存目錄建立 SQLite 資料庫。若連接埠已被占用，可用 `php scripts/serve.php 8001` 改用其他埠。按 `Ctrl+C` 停止伺服器。[PHP 本機伺服器說明](https://www.php.net/manual/en/features.commandline.webserver.php)
+
+## 檢查與驗收
+
+```sh
+php scripts/render-site.php --check
+php scripts/check.php
+node scripts/browser-check.mjs
+git diff --check
+```
+
+檢查涵蓋產生的頁面版型、PHP 語法、本機資源、錨點、重複 ID、手機導覽、雙語表單與管理端點。GitHub Actions 會在推送到 `main` 或提出、更新合併請求時執行這些檢查。完整項目見 [驗收文件](ACCEPTANCE.md)。
+
+## 專案結構與維護
+
+| 路徑 | 用途 |
+| --- | --- |
+| 根目錄的 `.html`、`.php` | 網站入口、產品頁及 PHP 端點。 |
+| `en/` | 英文首頁、五類產品頁與技術資料申請頁。 |
+| `templates/` | 共用頁首、頁尾、語系對應與英文頁面內容。執行 `php scripts/render-site.php` 更新靜態 HTML。 |
+| `app/` | 訪問紀錄、管理授權及 IP 查詢的 PHP 共用程式。 |
+| `assets/css/`、`assets/js/` | 首頁樣式、首頁互動與公開頁面共用程式。 |
+| `pic/`、`download/` | 網站圖片、影片和公開下載檔。 |
+| `scripts/` | 本機開發伺服器啟動與專案檢查。 |
+| `ACRORED_DATA_DIR` | 網站目錄外的 SQLite 資料目錄，由環境變數指定。 |
+| [DEVELOPMENT.md](DEVELOPMENT.md) | 網站架構、資料流、部署方式與審查結果。 |
+| [AGENTS.md](AGENTS.md) | 維護本儲存庫的工作約定。 |
+
+正式部署使用支援 PHP 的 HTTPS 主機。管理登入、舊紀錄匯入、IP 查詢與發布清單見 [部署與資料遷移](DEVELOPMENT.md#部署與資料遷移)。
+
+## 網站語言
+
+繁體中文是預設語言，既有網址繼續使用。展開主導覽「關於我們」右側的選單即可切換。除[英文首頁](http://127.0.0.1:8000/en/)，產品類別及[技術資料申請](en/get_spec.html)也已有英文對應頁。尚無譯文的頁面可前往英文首頁。新增譯文的步驟見 [多語系架構](DEVELOPMENT.md#多語系架構)。
+
+## 動畫與影片互動
+
+首頁先顯示 AcroFlex 架構封面，使用者啟動播放後才載入影片。播放視窗提供控制列，可用關閉按鈕、`Esc` 或點擊背景關閉，關閉後會暫停播放。
+
+新增影片時，參考 [首頁](index.html)、[首頁樣式](assets/css/home.css)與[首頁互動程式](assets/js/home.js)。每個播放器與播放視窗需使用唯一 ID。
+
+## 導航欄
+
+共用導航的項目、頁面及互動規格見 [nav.md](nav.md)。
 
 ## SEO優化規則
 

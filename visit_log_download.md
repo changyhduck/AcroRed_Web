@@ -1,25 +1,8 @@
-# 這個markdown檔案定義一支php，稱為visit_log_download.php的規格和功能
+# 訪問紀錄 CSV 匯出規格
 
-## visit_log_download.php會被本專案中的visit.html呼叫，並且沒有輸入值
+管理頁提供 CSV 下載。匯出端點為 `visit_log_download.php`，每次請求都驗證管理者身分。
 
-## visit_log_download.php會回傳一個下載的url，讓visit.html下載
+- GET 不帶參數時回傳包含 `downloadUrl` 的 JSON。
+- GET 帶 `download=1` 時送出帶 UTF-8 BOM 的 CSV 附件。CSV 直接從資料庫輸出，並依紀錄寫入順序排列。空紀錄仍保留表頭。
 
-## visit_log_download.php被呼叫後會執行以下步驟
-
-1. 讀出visit.json裡面的內容
-2. 將內容建立成一個excel檔案
-3. 提供這個excel檔案的url
-4. 回傳給visit.html
-
-## 定義excel檔案內的內容
-
-### 共有４個columes
-
-1. 訪問時間
-2. IP位址
-3. Domain Name
-4. 訪問網頁的Title<
-
-以上4個columes對應到json檔案每一個記錄的4個欄位
-
-## visit.html收到回傳的url，自動下載剛剛產生的excel檔案。
+CSV 包含四欄，依序為訪問時間、IP 位址、網域名稱、訪問網頁標題。

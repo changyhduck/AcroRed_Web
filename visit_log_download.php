@@ -1,62 +1,36 @@
 <?php
-header('Content-Type: application/json');
 
-// 檢查 JSON 函數是否可用
-if (!function_exists('json_decode')) {
-    echo '{"error": "JSON functions not available"}';
+declare(strict_types=1);
+
+require_once __DIR__ . '/app/visit-admin.php';
+
+requireVisitAdmin();
+if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+    header('Allow: GET');
+    http_response_code(405);
     exit;
 }
 
-// 讀取 visit.json 檔案
-$jsonFile = 'log/visit.json';
-
-if (!file_exists($jsonFile)) {
-    echo '{"error": "Log file not found"}';
+if (($_GET['download'] ?? '') !== '1') {
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode(['downloadUrl' => 'visit_log_download.php?download=1']);
     exit;
 }
 
-$jsonData = file_get_contents($jsonFile);
-$visitLogs = json_decode($jsonData, true);
-
-if (!$visitLogs) {
-    echo '{"error": "Invalid JSON data"}';
-    exit;
+try {
+    $rows = openVisitStore()->query('SELECT time, ip, domain, title FROM visits ORDER BY id');
+} catch (Throwable $error) {
+    visitStoreError($error);
 }
 
-// 生成唯一檔案名稱
-$timestamp = date('Y-m-d_H-i-s');
-$filename = "visit_logs_" . $timestamp . ".csv";
-$filepath = "log/" . $filename;
-
-// 創建 CSV 檔案 (PHP 5.2 相容)
-$csvFile = fopen($filepath, 'w');
-
-if (!$csvFile) {
-    echo '{"error": "Cannot create file"}';
-    exit;
+header('Content-Type: text/csv; charset=utf-8');
+header('Content-Disposition: attachment; filename="visit_logs.csv"');
+$output = fopen('php://output', 'wb');
+fwrite($output, "\xEF\xBB\xBF");
+fputcsv($output, ['訪問時間', 'IP位址', 'Domain Name', '訪問網頁的Title'], escape: '');
+foreach ($rows as $row) {
+    // 試算表可能將以運算符號開頭的文字解讀為公式。
+    $values = array_map(static fn (string $value): string => preg_match('/^\s*[=+@-]/u', $value) === 1 ? "'" . $value : $value, $row);
+    fputcsv($output, $values, escape: '');
 }
-
-// 寫入 BOM 以支援中文
-fwrite($csvFile, "\xEF\xBB\xBF");
-
-// 寫入表頭
-$headers = array('訪問時間', 'IP位址', 'Domain Name', '訪問網頁的Title');
-fputcsv($csvFile, $headers);
-
-// 寫入資料
-foreach ($visitLogs as $log) {
-    $values = array(
-        isset($log['time']) ? $log['time'] : '',
-        isset($log['ip']) ? $log['ip'] : '',
-        isset($log['domain']) ? $log['domain'] : '',
-        isset($log['title']) ? $log['title'] : ''
-    );
-    fputcsv($csvFile, $values);
-}
-
-fclose($csvFile);
-
-// 回傳檔案下載 URL
-$downloadUrl = $filepath;
-echo '{"downloadUrl": "' . $downloadUrl . '"}';
-?>
+fclose($output);

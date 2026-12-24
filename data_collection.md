@@ -1,22 +1,9 @@
-# 撰寫一支php程式，稱為data_collection.php。
+# 訪問紀錄收集規格
 
-# 它接受javascript呼叫，但是不回傳任何值。
+公開頁面載入後，由共用腳本對 `data_collection.php` 發出 GET 請求，並以 `title` 參數傳入頁面標題。成功回應的正文為空。
 
-# javascript會帶網頁的tittle字串給本php。
+每個請求將時間、呼叫端 IP、反查網域及頁面標題寫入 SQLite 的一筆資料。時間採用 `Asia/Taipei`。網域無法取得時留空。資料庫存放在網站目錄外的 `ACRORED_DATA_DIR`。
 
-# 它會收集呼叫端的IP位址，並用該IP位址查詢該IP位址的Domain Name。如果沒有查到也沒關係。
+訪問紀錄目前維持四欄。地理位置由獨立的 IP 查詢端點提供。是否在收集流程加入地理位置，須先確認保留政策和第三方查詢需求。
 
-# 利用收集到的IP位址，查詢該IP位址的地理位置(國家、省市)。
-1. 請用免費的API來做這件事，例如ipinfo.io或ipapi.co等。
-2. 請注意免費API的使用限制，避免超過限制而無法查詢。
-3. 如果查詢失敗，請將地理位置設為"未知"。
-4. 若該IP已經存在log/visit.json檔案中，則不需要重複查詢地理位置，直接使用已存在的資料。
-
-# 完成以上查詢後，請將呼叫時間、IP位址、該IP位址的Domain Name(Optional)、訪問網頁的tittle、該IP位址的地理位置這5個資訊寫到一個叫log/visit.json的檔案
-地理位置請包涵國家與省市兩個欄位。
-
-# log/visit.json檔案可以記錄複數的訪問資料。
-
-# 撰寫一個網頁，稱為visit.html，它可以顯示log/visit.json的內容。
-
-# 最後撰寫一個test.html來測試data_collection.php
+管理入口為 [visit.php](visit.php)。舊 JSON 的私有備份可透過匯入指令保留，詳見 [部署與資料遷移](DEVELOPMENT.md#部署與資料遷移)。

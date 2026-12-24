@@ -1,33 +1,32 @@
 <?php
-// data_collection.php
-// 收集訪問者IP、Domain Name，寫入visit.json
 
-date_default_timezone_set('Asia/Taipei');
-$ip = $_SERVER['REMOTE_ADDR'];
+declare(strict_types=1);
+
+require_once __DIR__ . '/app/visit-store.php';
+
+header('Cache-Control: no-store');
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
+    header('Allow: GET');
+    http_response_code(405);
+    exit;
+}
+
+$title = $_GET['title'] ?? '';
+$ip = $_SERVER['REMOTE_ADDR'] ?? '';
+if (!is_string($title) || strlen($title) > 1024 || preg_match('//u', $title) !== 1 || !filter_var($ip, FILTER_VALIDATE_IP)) {
+    http_response_code(400);
+    exit;
+}
+
 $domain = gethostbyaddr($ip);
-$time = date('Y-m-d H:i:s');
-$title = isset($_GET['title']) ? $_GET['title'] : '';
-
-// 如果查不到domain就直接用IP
-if ($domain === $ip) {
-    $domain = '';
+$time = new DateTimeImmutable('now', new DateTimeZone('Asia/Taipei'));
+try {
+    visitInsert(openVisitStore())->execute([
+        'time' => $time->format('Y-m-d H:i:s'),
+        'ip' => $ip,
+        'domain' => $domain === false || $domain === $ip ? '' : $domain,
+        'title' => $title,
+    ]);
+} catch (Throwable $error) {
+    visitStoreError($error);
 }
-
-$record = array(
-    'time' => $time,
-    'ip' => $ip,
-    'domain' => $domain,
-    'title' => $title
-);
-
-$file = 'log/visit.json';
-if (file_exists($file)) {
-    $data = json_decode(file_get_contents($file), true);
-    if (!is_array($data)) $data = array();
-} else {
-    $data = array();
-}
-$data[] = $record;
-file_put_contents($file, json_encode($data));
-// 不回傳任何值
-?>

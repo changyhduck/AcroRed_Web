@@ -1,82 +1,94 @@
-# AGENTS.md
+# AcroRed 網站維護指引
 
-This file gives future coding agents project-specific guidance for maintaining the AcroRed website.
+本文件說明在此儲存庫開發與維護 AcroRed 網站時應遵循的工作約定。
 
-## Project Overview
+## 專案概況
 
-This repository is the AcroRed public website. It is primarily static HTML with a few PHP endpoints for visitor logs and IP lookup.
+本儲存庫是 AcroRed 公開網站，主要由靜態 HTML 組成，另以 PHP 提供訪問紀錄與 IP 查詢功能。
 
-- Main site pages are top-level `.html` files.
-- Markdown files document page specs and content requirements.
-- Images and videos are stored in `pic/`.
-- Downloadable public files are stored in `download/`.
-- Runtime visitor logs are written under `log/` and must not be committed.
+- 網站主要頁面是專案根目錄的 `.html` 檔。
+- 頁面規格及內容需求記錄在 Markdown 文件中。
+- 圖片與影片放在 `pic/`。
+- 公開下載檔放在 `download/`。
+- 訪問紀錄儲存在網站目錄外的 `ACRORED_DATA_DIR`，禁止提交至 Git。
 
-There is currently no Node, Composer, or build pipeline. Pages are intended to be deployed directly to a PHP-capable web host.
+產生的 HTML 可直接部署至支援 PHP 的網頁主機。修改 `templates/` 中的共用版型或語系資料後，執行 `php scripts/render-site.php` 更新公開頁面。GitHub Actions 使用 Node.js 與 Chrome 執行瀏覽器回歸檢查。
 
-## Important Constraints
+## 本機開發
 
-- Do not modify `data_collection.php` unless the user explicitly asks for it.
-- Do not commit runtime visitor logs, generated CSV exports, `.DS_Store`, diagnostics, or test-only pages.
-- Do not hard-code API keys, passwords, tokens, or secrets in PHP, HTML, Markdown, or JavaScript.
-- Keep changes scoped. This site has repeated HTML blocks, so avoid broad refactors unless the user asks.
-- Preserve Traditional Chinese copy unless asked to rewrite content.
+- 使用 Git 及已啟用 DOM、`pdo_sqlite` 擴充的 PHP 8.4。持續整合使用相同的 PHP 版本。
+- 在專案根目錄執行 `php scripts/serve.php`，再開啟 `http://127.0.0.1:8000/`。如需使用其他連接埠，可把連接埠號碼作為第一個引數。
+- 啟動器預設將 SQLite 資料庫放在系統暫存目錄。測試寫入、匯出或刪除時，使用隔離的資料目錄與合成資料。
+- 安裝與啟動步驟見 [README.md](README.md)，架構與審查結果見 [開發文件](DEVELOPMENT.md)，驗收條件與測試紀錄見 [驗收文件](ACCEPTANCE.md)。
 
-## Security Notes
+## 修改約定
 
-- `ip_location.php` and `ipl.php` should read the IP2Location key from the `IP2LOCATION_API_KEY` environment variable.
-- `visit.html`, `visit_log_download.php`, and `clear_logs.php` are admin-like functions and should be protected before production use.
-- `php_info.php`, network diagnostics, and test pages are intentionally ignored by Git and should not be deployed publicly.
-- Avoid disabling SSL certificate verification in outbound PHP requests.
+- 只有在使用者明確要求時，才可修改 `data_collection.php`。
+- 禁止將執行時的訪問紀錄、產生的 CSV、`.DS_Store`、診斷檔案或測試專用頁面提交至 Git。
+- 禁止在 PHP、HTML、Markdown 或 JavaScript 中寫死 API 金鑰、密碼、權杖或其他機密。
+- 將變更限於需求範圍。網站有多處重複的 HTML 區塊，大範圍重構須由使用者提出。
+- 保留既有繁體中文文案，除非使用者要求改寫。
+- 變更既有行為時，同步更新相關 Markdown 規格及驗收條件。
 
-## Git Hygiene
+## 安全與部署
 
-Before committing, check:
+- `ip_location.php` 與 `ipl.php` 應從環境變數 `IP2LOCATION_API_KEY` 讀取 IP2Location 金鑰。
+- `visit.html`、`visit_log_download.php` 與 `clear_logs.php` 屬於管理功能，正式啟用前應設置存取控制。
+- `php_info.php`、網路診斷與測試頁面已列入 Git 忽略規則，應排除於公開部署清單。
+- PHP 對外請求應維持 SSL 憑證驗證。
+
+## 提交前檢查
+
+提交前執行以下檢查。
 
 ```bash
 git status --short
-rg -n "api[_-]?key|password|secret|token|phpinfo\\(|EFCE701468CC1A1F56A40CF80486E24C" -S .
-find . -name ".DS_Store" -o -name "visit.json" -o -name "visit*.csv"
+git diff --check
+rg -il 'api[_-]?key|password|secret|token|phpinfo\(' --glob '*.php' --glob '*.html' --glob '*.js' .
+git ls-files -- .DS_Store ':(glob)**/.DS_Store' log
 ```
 
-Expected:
+確認下列結果。
 
-- No `.DS_Store` files.
-- No real API keys or secrets.
-- No `log/visit.json` or generated visit CSV files.
-- Test and diagnostic pages should appear as ignored files, not tracked files.
+- 逐一檢視憑證關鍵字搜尋列出的檔案。透過環境變數讀取設定是預期用法。
+- Git 未追蹤 `.DS_Store` 檔案。
+- 儲存庫中沒有真實的 API 金鑰或其他機密。
+- Git 未追蹤 `log/visit.json` 及訪問紀錄匯出的 CSV。
+- 測試與診斷頁面符合 Git 忽略規則。
 
-## HTML Maintenance
+## HTML 維護
 
-- Most pages duplicate header navigation, dropdown logic, SEO metadata, and shared styles.
-- When editing navigation, compare against `nav.md` and update all public pages consistently.
-- Keep local asset references valid. Run a link/resource scan after changing image, video, PDF, or page paths.
-- Chinese pages should preferably use `lang="zh-Hant"` or `lang="zh-TW"` instead of `lang="en"`.
-- Keep SEO tags present on public pages: `title`, `description`, `keywords`, `og:title`, `og:description`, and `og:type`.
+- 共用頁首、語言對應與頁尾由 `templates/` 管理。
+- 修改導覽時對照 `nav.md`，用 `php scripts/render-site.php` 同步更新相關公開頁面。
+- 修改圖片、影片、PDF 或頁面路徑後，檢查連結與本機資源參照是否有效。
+- 繁體中文頁面優先使用 `lang="zh-Hant"` 或 `lang="zh-TW"`。
+- 公開頁面應保留 `title`、`description`、`keywords`、`og:title`、`og:description` 和 `og:type`。
 
-## Assets
+## 媒體資產
 
-- Large assets live in `pic/`; many are MP4 product demos.
-- Prefer existing assets over adding duplicates.
-- If replacing videos, preserve poster images where practical.
-- For performance, use `preload="metadata"` for videos unless immediate playback is required.
+- 大型資產放在 `pic/`，多數是 MP4 產品展示影片。
+- 優先重用既有資產，避免增加重複檔案。
+- 更換影片時，盡可能保留原有封面圖片。
+- 若影片無須立即播放，使用 `preload="metadata"` 減少初始載入量。
 
-## Recommended Improvement Roadmap
+## 建議改善規劃
 
-1. Protect admin/log pages with authentication, token checks, or IP allowlists.
-2. Restore SSL verification in outbound IP lookup requests.
-3. Change HTML language attributes to Traditional Chinese.
-4. Extract shared CSS and JavaScript into reusable files.
-5. Consolidate repeated navigation/header markup through PHP includes or a simple static generation workflow.
-6. Add per-page SEO descriptions instead of using the same description everywhere.
-7. Optimize large images and videos for production delivery.
+1. 以身分驗證、權杖驗證或 IP 允許清單保護管理及訪問紀錄頁面。
+2. 恢復對外 IP 查詢的 SSL 憑證驗證。
+3. 將繁體中文頁面的 HTML 語言屬性調整為繁體中文。
+4. 將共用 CSS 與 JavaScript 抽出為可重用的檔案。
+5. 以 PHP `include` 或簡易的靜態網站產生流程整合重複的導覽與頁首標記。
+6. 依各頁內容撰寫各自的 SEO 描述。
+7. 改善正式環境中大型圖片與影片的傳輸效率。
 
-## Verification Notes
+## 驗證方式
 
-This workspace may not have `php` or `node` installed. If available, run:
+在專案根目錄執行檢查。
 
 ```bash
-for f in *.php; do php -l "$f"; done
+php scripts/check.php
 ```
 
-If PHP is unavailable, report that limitation and perform static scans instead.
+- 此指令檢查 PHP 語法，以及 HTML `href`、`src` 和 `poster` 屬性指向的本機檔案。推送至 `main` 或提出合併請求時，GitHub Actions 也會執行此指令。
+- 瀏覽器行為、頁內錨點、郵件草稿與部署後的存取控制，依適用的驗收案例檢查。
+- 記錄實際執行的檢查，並註明因工具或環境權限而無法執行的項目。

@@ -1,0 +1,76 @@
+.comparison-toggle { display: none; }
+#contact {
+  scroll-margin-top: 7rem;
+}
+#videoModal {
+  margin: auto;
+  width: min(92vw, 64rem);
+  max-height: 90vh;
+  overflow: auto;
+}
+#videoModal::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+#modalVideo {
+  width: 100%;
+  max-height: 70vh;
+}
+@media (width < 64rem) {
+  .comparison-toggle:not([hidden]) { display: inline-flex; }
+  #comparison-details[data-collapsed] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-float {
+    animation: none;
+  }
+}
+.feature-card:hover {
+  transform: translateY(-5px);
+  transition: transform 0.3s ease;
+}
+.product-card-icon {
+  display: block;
+  width: clamp(4.75rem, 8vw, 6rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: -.35rem 0 1rem;
+}
+.comparison-table th, .comparison-table td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5rem; /* 原本是1rem，改為0.5rem以縮小間距 */
+  text-align: center;
+}
+.comparison-table .highlight {
+  background-color: #eff6ff;
+  font-weight: 600;
+}
+.comparison-table .fa-check-circle {
+  color: #10b981;
+}
+.comparison-table .fa-times-circle {
+  color: #ef4444;
+}
+.hero-gradient {
+  background: #416ACE;
+}
+.section-bg {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.step-number {
+  background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+  box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
+}
+/* 下拉選單加上scroll bar，避免超過螢幕高度 */
+#dropdown,
+#solutions-dropdown {
+  max-height: 60vh;
+  overflow-y: auto;
+}
