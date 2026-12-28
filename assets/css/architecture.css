@@ -1,0 +1,254 @@
+.architecture-card {
+  --architecture-ink: var(--site-text);
+  --architecture-muted: var(--site-secondary);
+  --architecture-compute: var(--site-link);
+  --architecture-storage: #83e2b9;
+  container-type: inline-size;
+  min-width: 0;
+  text-align: center;
+  color: var(--architecture-ink);
+}
+
+.architecture-card h3 {
+  margin: 0 0 .5rem;
+  color: var(--site-link);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.architecture-diagram {
+  --architecture-duration: 550ms;
+  display: grid;
+  gap: .75rem;
+  padding-block: .75rem;
+  background: radial-gradient(ellipse closest-side, rgb(64 141 222 / 12%), transparent);
+}
+
+.architecture-workloads, .architecture-hosts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .45rem;
+}
+
+.architecture-layer-title {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: .9rem;
+  color: var(--architecture-muted);
+}
+
+.architecture-vms {
+  display: flex;
+  justify-content: center;
+  gap: .3rem;
+}
+
+.architecture-vms-base { grid-column: 2; }
+.architecture-vms-extra {
+  grid-column: 3;
+}
+
+.architecture-host-group,
+.architecture-compute-first,
+.architecture-compute-second,
+.architecture-storage-unit {
+  transition: opacity 260ms ease, transform 380ms ease, visibility 260ms;
+}
+
+[data-compute-hosts="0"] :is(.architecture-host-compute, .architecture-compute-first),
+:is([data-compute-hosts="0"], [data-compute-hosts="1"]) .architecture-compute-second,
+[data-storage-hosts="0"] :is(.architecture-host-storage, .architecture-storage-unit) {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(.45rem);
+}
+
+.architecture-vms-extra .architecture-vm { transition-delay: 120ms; }
+.architecture-storage-unit + .architecture-storage-unit { transition-delay: 100ms; }
+
+.architecture-vm {
+  position: relative;
+  display: grid;
+  place-items: start center;
+  width: 3.1rem;
+  height: 3.55rem;
+  padding-top: .2rem;
+  border: 1px solid #83e4ff;
+  border-radius: .48rem;
+  background: linear-gradient(155deg, #81d9ff 0%, #246a99 26%, #123963 55%, #187dae);
+  box-shadow: inset 0 1px 3px #c3f8ff, 0 3px #085389, 0 4px #40dffe, 0 5px 12px #009eff55;
+  text-shadow: 0 1px 3px #032745;
+  color: var(--architecture-ink);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.architecture-disk {
+  position: absolute;
+  bottom: .24rem;
+  width: 1.5rem;
+  filter: drop-shadow(0 1px 3px #35f8ce88);
+}
+
+.architecture-disk use {
+  transition: transform var(--architecture-duration) ease;
+}
+
+[data-storage-hosts="2"] .architecture-disk use:nth-child(2) { transform: translateY(-12px); }
+[data-storage-hosts="2"] .architecture-disk use:last-child { transform: translateY(-24px); }
+
+.architecture-layer {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 2.25rem;
+  color: var(--architecture-color);
+  font-size: clamp(.78rem, 3cqi, .95rem);
+  font-weight: 700;
+}
+
+.architecture-layer::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 33.333%;
+  border: 1px solid color-mix(in srgb, currentColor 80%, transparent);
+  border-radius: .5rem;
+  background: linear-gradient(175deg, #ffffff30, transparent 48%),
+    linear-gradient(var(--architecture-layer-fill), #0c2139 90%);
+  box-shadow: inset 0 2px 3px #ffffff36, 0 3px #071728, 0 4px var(--architecture-color),
+    0 6px 12px var(--architecture-layer-fill);
+  transition: transform var(--architecture-duration) cubic-bezier(.3, .75, .35, 1);
+}
+
+.architecture-layer-compute {
+  --architecture-color: #a2edff;
+  --architecture-layer-fill: #105789;
+}
+
+.architecture-layer-storage {
+  --architecture-color: #9bffdb;
+  --architecture-layer-fill: #105752;
+}
+
+.architecture-layer-compute::before { transform-origin: left; }
+.architecture-layer-storage::before { transform-origin: right; }
+[data-compute-hosts="1"] .architecture-layer-compute::before { transform: scaleX(1.5); }
+[data-compute-hosts="2"] .architecture-layer-compute::before,
+[data-storage-hosts="2"] .architecture-layer-storage::before { transform: scaleX(2); }
+
+.architecture-host {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: .4rem;
+  padding: .35rem;
+  color: var(--host-color);
+  text-align: center;
+  font-size: .72rem;
+  overflow-wrap: anywhere;
+}
+
+.architecture-host strong { font-size: .9rem; }
+.architecture-host-units { display: flex; justify-content: center; gap: .25rem; }
+.architecture-host-icon {
+  width: min(14cqi, 5.75rem);
+  height: auto;
+  filter: drop-shadow(0 4px 4px #03091799);
+}
+:is(#af-cpu, #af-stack) { filter: drop-shadow(0 2px 4px currentColor); }
+
+.architecture-host-storage { --host-color: var(--architecture-storage); grid-column: 1; }
+.architecture-host-compute { --host-color: var(--architecture-compute); grid-column: 3; }
+.architecture-host-hybrid { --host-color: var(--site-text); grid-column: 2; }
+.architecture-host-group { grid-row: 1; }
+
+.architecture-feedback { margin: .75rem auto; max-width: 38rem; }
+.architecture-counts { color: var(--architecture-ink); font-size: .95rem; font-weight: 700; }
+.architecture-status {
+  min-height: 3em;
+  margin-top: .3rem;
+  color: var(--architecture-muted);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.architecture-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: .85rem;
+}
+
+.architecture-controls[hidden] { display: none; }
+.architecture-rule {
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+  color: var(--site-muted);
+  font-size: .86rem;
+}
+.architecture-controls button {
+  min-height: 2.75rem;
+  padding: .5rem .85rem;
+  border: 1px solid var(--site-border);
+  border-radius: .55rem;
+  background: transparent;
+  color: var(--architecture-ink);
+  cursor: pointer;
+  text-align: center;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.architecture-primary { --action-color: var(--architecture-compute); }
+[data-architecture-action="storage"] { --action-color: var(--architecture-storage); }
+.architecture-controls .architecture-primary {
+  color: var(--action-color);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+.architecture-controls button:hover { background: color-mix(in srgb, currentColor 18%, transparent); }
+.architecture-controls button[aria-disabled="true"] { color: var(--site-muted); background: transparent; border-color: var(--site-border); cursor: default; }
+.architecture-video { color: var(--architecture-compute); font-size: .84rem; text-decoration: underline; text-underline-offset: .2em; }
+
+@container (width < 27rem) {
+  .architecture-controls button { padding-inline: .35rem; }
+  .architecture-counts { font-size: .85rem; }
+  .architecture-workloads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .architecture-vms-base {
+    grid-column: 1;
+    justify-self: end;
+    transition: transform 380ms ease;
+  }
+  [data-compute-hosts="0"] .architecture-vms-base { transform: translateX(calc(50% + .225rem)); }
+  .architecture-vms-extra { grid-column: 2; justify-content: start; }
+  .architecture-hosts { grid-template-columns: minmax(0, 1fr); }
+  .architecture-host-icon { width: min(20cqi, 4.5rem); }
+  .architecture-host {
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-items: start;
+    align-items: center;
+    column-gap: .5rem;
+    text-align: start;
+  }
+  .architecture-host-group {
+    grid-column: 1;
+    max-height: 5rem;
+    overflow: hidden;
+    transition: opacity 260ms ease, transform 380ms ease, visibility 260ms, max-height 380ms ease;
+  }
+  .architecture-host-hybrid { grid-row: 1; }
+  .architecture-host-compute { grid-row: 2; }
+  .architecture-host-storage { grid-row: 3; }
+  [data-compute-hosts="0"] .architecture-host-compute,
+  [data-storage-hosts="0"] .architecture-host-storage { max-height: 0; }
+  .architecture-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-architecture-action="reset"] { grid-column: 1 / -1; }
+  .architecture-controls[hidden] { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .architecture-diagram *, .architecture-diagram *::before { transition: none !important; }
+}

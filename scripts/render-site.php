@@ -35,6 +35,18 @@ foreach (siteRoutes() as $page => [, $translation]) {
         if (str_contains($html, 'data-subject-template=')) {
             $assets[] = '  <script type="module" src="' . $prefix . 'assets/js/inquiry.js"></script>';
         }
+        if ($page === 'index.html') {
+            $assets[] = '  <link rel="stylesheet" href="' . $prefix . 'assets/css/architecture.css">';
+            $assets[] = '  <script src="' . $prefix . 'assets/js/architecture.js" defer></script>';
+            $html = preg_replace_callback('~^        <!-- site:architecture -->\R.*?^        <!-- /site:architecture -->~ms',
+                static fn (): string => "        <!-- site:architecture -->\n" . renderSitePartial('architecture', $page, $english) . "\n        <!-- /site:architecture -->",
+                $html, 1, $architectureCount);
+            if ($architectureCount !== 1) {
+                fwrite(STDERR, "Missing architecture section: {$path}\n");
+                $failed = true;
+                continue;
+            }
+        }
 
         $html = preg_replace('~(?ms)^  <!-- site:assets -->\R.*?^  <!-- /site:assets -->\R~', '', $html);
         $html = preg_replace('~(?m)^[ \t]*(?:<link rel="(?:canonical|alternate)"[^>]*>|<(?:link|script) [^\n>]*(?:languages\.(?:js|css)|visit-tracking\.js)[^\n>]*>(?:</script>)?)\R~', '', $html);

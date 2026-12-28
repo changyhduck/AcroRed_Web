@@ -50,13 +50,6 @@
     .section-bg {
       background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
     }
-    .animate-float {
-      animation: float 6s ease-in-out infinite;
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
     .step-number {
       background: linear-gradient(135deg, #3b82f6, #1e3a8a);
       box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
@@ -90,7 +83,10 @@
 <body class="site-theme bg-gray-50 text-gray-800">
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="index.html">瑞紅科技</a>
+      <a class="site-brand" href="index.html" aria-label="瑞紅科技首頁">
+        <span class="site-brand-zh" lang="zh-Hant">瑞紅科技</span>
+        <span class="site-brand-en" lang="en">AcroRed Technologies, Inc.</span>
+      </a>
       <button id="nav-toggle" class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>選單</button>
       <nav id="site-nav" class="site-nav" aria-label="主要導覽">
         <a href="index.html">首頁</a>
@@ -193,32 +189,32 @@
             <h3 class="text-3xl font-bold mb-12 text-acrored-blue text-center">經營理念</h3>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl shadow-lg">
-                <i class="fas fa-handshake text-3xl text-blue-600 mb-4"></i>
+                <i class="animate-float fas fa-handshake text-3xl text-blue-600 mb-4"></i>
                 <h4 class="text-xl font-semibold mb-2 text-acrored-blue">誠勤樸實</h4>
                 <p class="text-gray-700">以誠信、勤奮、樸素、實在的態度面對每一位客戶</p>
               </div>
               <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl shadow-lg">
-                <i class="fas fa-lightbulb text-3xl text-green-600 mb-4"></i>
+                <i class="animate-float fas fa-lightbulb text-3xl text-green-600 mb-4"></i>
                 <h4 class="text-xl font-semibold mb-2 text-acrored-blue">前瞻創新</h4>
                 <p class="text-gray-700">不斷創新，引領雲端技術的前瞻發展</p>
               </div>
               <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl shadow-lg">
-                <i class="fas fa-trophy text-3xl text-purple-600 mb-4"></i>
+                <i class="animate-float fas fa-trophy text-3xl text-purple-600 mb-4"></i>
                 <h4 class="text-xl font-semibold mb-2 text-acrored-blue">追求卓越</h4>
                 <p class="text-gray-700">追求卓越品質，提供最佳的解決方案</p>
               </div>
               <div class="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-xl shadow-lg">
-                <i class="fas fa-smile text-3xl text-red-600 mb-4"></i>
+                <i class="animate-float fas fa-smile text-3xl text-red-600 mb-4"></i>
                 <h4 class="text-xl font-semibold mb-2 text-acrored-blue">客戶滿意</h4>
                 <p class="text-gray-700">以客戶滿意為最高目標，提供優質服務</p>
               </div>
               <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-xl shadow-lg">
-                <i class="fas fa-users text-3xl text-yellow-600 mb-4"></i>
+                <i class="animate-float fas fa-users text-3xl text-yellow-600 mb-4"></i>
                 <h4 class="text-xl font-semibold mb-2 text-acrored-blue">員工滿意</h4>
                 <p class="text-gray-700">關心員工福祉，創造良好的工作環境</p>
               </div>
               <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-xl shadow-lg">
-                <i class="fas fa-heart text-3xl text-indigo-600 mb-4"></i>
+                <i class="animate-float fas fa-heart text-3xl text-indigo-600 mb-4"></i>
                 <h4 class="text-xl font-semibold mb-2 text-acrored-blue">社會責任</h4>
                 <p class="text-gray-700">積極履行社會責任，貢獻社會發展</p>
               </div>

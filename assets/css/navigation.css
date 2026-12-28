@@ -21,7 +21,34 @@
   padding: .65rem 1rem;
 }
 
-.site-brand { color: #173b6a; font-weight: 700; font-size: 1.55rem; text-decoration: none; }
+.site-brand {
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .16rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.site-brand-zh {
+  color: #c82229;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  font-weight: 750;
+  letter-spacing: .12em;
+  line-height: 1.08;
+}
+
+.site-brand-en {
+  color: #000;
+  font-family: Arial, sans-serif;
+  font-size: clamp(.68rem, 1.17vw, .89rem);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.site-brand:focus-visible { outline: 2px solid #1e54a3; outline-offset: 4px; }
 .site-nav { display: flex; align-items: center; gap: 1rem; }
 .site-nav a { color: inherit; }
 .site-nav a[aria-current="page"] { color: #1e54a3; text-decoration: underline; text-underline-offset: .2em; }

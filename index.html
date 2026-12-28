@@ -40,12 +40,17 @@
   <script src="assets/js/visit-tracking.js" defer></script>
   <script src="assets/js/navigation.js" defer></script>
   <script type="module" src="assets/js/inquiry.js"></script>
+  <link rel="stylesheet" href="assets/css/architecture.css">
+  <script src="assets/js/architecture.js" defer></script>
   <!-- /site:assets -->
 </head>
 <body class="site-theme bg-gray-50 text-gray-800">
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="index.html">瑞紅科技</a>
+      <a class="site-brand" href="index.html" aria-label="瑞紅科技首頁">
+        <span class="site-brand-zh" lang="zh-Hant">瑞紅科技</span>
+        <span class="site-brand-en" lang="en">AcroRed Technologies, Inc.</span>
+      </a>
       <button id="nav-toggle" class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>選單</button>
       <nav id="site-nav" class="site-nav" aria-label="主要導覽">
         <a href="index.html" aria-current="page">首頁</a>
@@ -110,38 +115,48 @@
     <section class="pt-10 pb-20 px-4 bg-white">
       <div class="max-w-7xl mx-auto">
         <div class="text-center mb-10">
-          <h1 class="text-3xl sm:text-5xl font-bold mb-5 leading-tight text-acrored-blue">AcroFlex｜企業 VMware 遷移方案</h1>
-          <p class="mx-auto max-w-2xl text-lg sm:text-xl text-gray-700 leading-relaxed">為評估 VMware 替代方案的企業提供虛擬化平台，讓運算與儲存可分開擴充，並由瑞紅科技協助評估與導入。</p>
+          <h1 class="text-3xl sm:text-5xl font-bold mb-5 leading-tight text-acrored-blue">替代VMware的新選擇</h1>
+          <p class="mx-auto max-w-2xl text-lg sm:text-xl text-gray-700 leading-relaxed">面對 VMware 授權與計價方式改變，企業如何兼顧成本與營運穩定？瑞紅科技自研的 AcroFlex 採買斷制，讓運算與儲存可依需求分別擴充。原廠在地團隊協助遷移與部署，並提供資料復原支援，幫助企業降低維運成本與營運中斷風險。<button id="migration-info" type="button" aria-label="詳細說明" title="詳細說明" aria-haspopup="dialog" aria-controls="migration-dialog" hidden>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M11 11h1v6m-1.5 0h3"/><circle cx="12" cy="7" r="1.25" fill="currentColor" stroke="none"/>
+              </svg>
+            </button></p>
           <div class="mt-6 flex flex-col sm:flex-row justify-center gap-3">
             <a href="#contact" class="inline-flex justify-center items-center rounded-lg bg-acrored-blue px-6 py-3 font-bold text-white hover:bg-blue-800">洽詢遷移方案</a>
             <a href="download/瑞紅科技_替代 VMware 的新選擇.pdf" download class="inline-flex justify-center items-center rounded-lg border border-acrored-blue px-6 py-3 font-bold text-acrored-blue hover:bg-blue-50">下載產品簡介（PDF）</a>
           </div>
-          <details class="mx-auto mt-8 max-w-4xl rounded-lg border border-gray-200 px-4 py-3 text-left">
-          <summary class="cursor-pointer font-semibold text-acrored-blue">了解 VMware 遷移背景與 AcroFlex 特色</summary>
-          <div class="mt-4">
-          <div class="max-w-4xl mx-auto">
-            <p class="text-xl text-gray-600 text-left leading-relaxed">隨著<span class="font-bold text-blue-600">博通(Broadcom)併購 VMware 後</span>的一系列<span class="font-bold text-blue-600">政策變動，引發企業市場廣泛關注</span>，主要變動包括：</p>
-            <ul class="list-decimal list-inside text-xl text-blue-600 font-bold text-left" style="margin-left:0; padding-left:1em;">
-              <li>永久授權<span class="font-normal text-gray-600">軟體支援服務</span>到期。</li>
-              <li><span class="font-normal text-gray-600">改為</span>訂閱制授權。</li>
-              <li><span class="font-normal text-gray-600">虛擬化平台改依</span>CPU核數<span class="font-normal text-gray-600">計價。</span></li>
-              <li><span class="font-normal text-gray-600">叢集儲存(SAN)改依</span>容量<span class="font-normal text-gray-600">計價。</span></li>
-            </ul>
-            <p class="text-xl text-gray-600 text-left leading-tight mb-1">這些政策調整導致企業面臨<span class="font-bold text-blue-600">成本上升、授權受限</span>的挑戰。特別是<span class="font-bold text-blue-600">永久授權用戶</span>，在支援服務<span class="font-bold text-blue-600">到期後無法再更新</span>，造成<span class="font-bold text-blue-600">營運風險。</span>因此，越來越多企業正積極尋找可行的 <span class="font-bold text-blue-600">VMware 替代方案</span>，以確保<span class="font-bold text-blue-600">營運穩定</span>並<span class="font-bold text-blue-600">降低 IT 成本。</span></p>
-            <p class="text-xl text-gray-600 text-left leading-relaxed mt-4 font-bold"><span class="font-bold text-blue-600">為何選擇瑞紅科技？</span></p>
-            <p class="text-xl text-gray-600 text-left leading-tight mb-1">瑞紅科技的 <span class="font-bold text-blue-600">AcroFlex 平台</span>可<span class="font-bold text-blue-600">降低授權與維運成本、順利替代 VMware、</span>實現<span class="font-bold text-blue-600">無痛遷移與快速部署</span>、結合<span class="font-bold text-blue-600">原廠技術支援與本地即時服務、確保資料安全與營運不中斷</span>，是 您<span class="font-bold text-blue-600">值得信賴的 VMware 替代方案</span>。具備下面五大核心特色：</p>
-          </div>
-          <div class="max-w-4xl mx-auto">
-          <ul class="list-decimal list-inside text-xl text-blue-600 font-bold mb-1 text-left" style="margin-left:0; padding-left:1em;">
-            <li>市場取代優勢：<span class="font-normal text-gray-600">提供高</span>效能<span class="font-normal text-gray-600">、具競爭力</span>價格、無痛遷移<span class="font-normal text-gray-600">與</span>快速部署<span class="font-normal text-gray-600">能力的</span>VMware替代方案。</li>
-            <li>核心技術突破：<span class="font-normal text-gray-600">自主研發</span>AcroFlex<span class="font-normal text-gray-600">，以靈活、高效的</span>非聚合式超融合架構(dHCI)<span class="font-normal text-gray-600">打破傳統限制。</span></li>
-            <li>平台特色完整：<span class="font-normal text-gray-600">專注</span>資安、管理、效能、方便<span class="font-normal text-gray-600">和</span>離線作業<span class="font-normal text-gray-600">，全面滿足企業多元需求。</span></li>
-            <li>產品全面佈局：<span class="font-normal text-gray-600">涵蓋</span>雲端、邊緣、端點<span class="font-normal text-gray-600">三大應用場景，完整推出</span>五大類、14項<span class="font-normal text-gray-600">前瞻IT產品。</span></li>
-            <li>資安解決方案：<span class="font-normal text-gray-600">以「</span>復原<span class="font-normal text-gray-600">」為基礎之全方位</span>資安解決方案<span class="font-normal text-gray-600">，確保企業營運穩定不中斷。</span></li>
-          </ul>
-          </div>
-          </div>
+          <details id="migration-fallback" class="mt-6 text-left">
+            <summary>了解 VMware 遷移背景與 AcroFlex 特色</summary>
+            <div class="migration-copy">
+              <p>隨著博通(Broadcom)併購 VMware 後的一系列政策變動，引發企業市場廣泛關注，主要變動包括：</p>
+              <ol>
+                <li>永久授權軟體支援服務到期。</li>
+                <li>改為訂閱制授權。</li>
+                <li>虛擬化平台改依CPU核數計價。</li>
+                <li>叢集儲存(SAN)改依容量計價。</li>
+              </ol>
+              <p>這些政策調整導致企業面臨成本上升、授權受限的挑戰。特別是永久授權用戶，在支援服務到期後無法再更新，造成營運風險。因此，越來越多企業正積極尋找可行的 VMware 替代方案，以確保營運穩定並降低 IT 成本。</p>
+              <h3>為何選擇瑞紅科技？</h3>
+              <p>瑞紅科技的 AcroFlex 平台可降低授權與維運成本、順利替代 VMware、實現無痛遷移與快速部署、結合原廠技術支援與本地即時服務、確保資料安全與營運不中斷，是 您值得信賴的 VMware 替代方案。具備下面五大核心特色：</p>
+              <ol>
+                <li><strong>市場取代優勢：</strong>提供高效能、具競爭力價格、無痛遷移與快速部署能力的VMware替代方案。</li>
+                <li><strong>核心技術突破：</strong>自主研發AcroFlex，以靈活、高效的非聚合式超融合架構(dHCI)打破傳統限制。</li>
+                <li><strong>平台特色完整：</strong>專注資安、管理、效能、方便和離線作業，全面滿足企業多元需求。</li>
+                <li><strong>產品全面佈局：</strong>涵蓋雲端、邊緣、端點三大應用場景，完整推出五大類、14項前瞻IT產品。</li>
+                <li><strong>資安解決方案：</strong>以「復原」為基礎之全方位資安解決方案，確保企業營運穩定不中斷。</li>
+              </ol>
+            </div>
           </details>
+          <dialog id="migration-dialog" aria-labelledby="migration-title">
+            <div class="migration-heading">
+              <h2 id="migration-title">替代VMware的新選擇</h2>
+              <form method="dialog">
+                <button type="submit" aria-label="關閉詳細說明" autofocus>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+                </button>
+              </form>
+            </div>
+          </dialog>
         </div>
         <!-- 產品種類 開始 -->
         <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-8">
@@ -196,35 +211,35 @@
     </section>
 <!-- 非聚合式超融合架構 開始 -->
     <section class="py-20 px-4 section-bg">
-      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] gap-10 items-center">
         <div>
           <h2 class="text-4xl font-bold mb-8 text-acrored-blue">AcroFlex非聚合式超融合架構(dHCI)</h2>
           <p class="text-lg mb-8 text-gray-700 leading-relaxed">瑞紅科技的AcroFlex實現非聚合式超融合架構(Disaggregated HCI，dHCI)，這是一種新世代的資料中心設計理念。不同於傳統超融合(HCI)將運算、儲存與網路強制綁定在同一節點，非聚合式超融合可將運算資源與儲存資源拆開，再透過高速網路與軟體定義技術整合，形成「邏輯一致、物理分離」的彈性架構。</p>
           <ul class="space-y-6">
             <h3 class="text-2xl font-bold mb-6 text-acrored-blue">核心特色</h3>
             <li class="flex items-start">
-              <div class="step-number flex-shrink-0 w-12 h-12 text-white rounded-full flex items-center justify-center font-bold mr-6 text-lg">1</div>
+              <div class="step-number mr-6">1</div>
               <div>
                 <h4 class="text-xl font-semibold mb-2 text-acrored-blue">資源可獨立伸縮</h4>
                 <p class="text-gray-700">運算與儲存可分別擴充，需要什麼就加什麼，避免浪費並提升效益。</p>
               </div>
             </li>
             <li class="flex items-start">
-              <div class="step-number flex-shrink-0 w-12 h-12 text-white rounded-full flex items-center justify-center font-bold mr-6 text-lg">2</div>
+              <div class="step-number mr-6">2</div>
               <div>
                 <h4 class="text-xl font-semibold mb-2 text-acrored-blue">效能最佳化</h4>
                 <p class="text-gray-700">高速網路搭配軟體定義儲存，讓VM存取效能媲美本地磁碟，同時保有分散式儲存的穩定性與可擴展性。</p>
               </div>
             </li>
             <li class="flex items-start">
-              <div class="step-number flex-shrink-0 w-12 h-12 text-white rounded-full flex items-center justify-center font-bold mr-6 text-lg">3</div>
+              <div class="step-number mr-6">3</div>
               <div>
                 <h4 class="text-xl font-semibold mb-2 text-acrored-blue">高可用與容錯能力</h4>
                 <p class="text-gray-700">儲存採分散式冗餘機制，並支援跨節點自動故障轉移，即使單一硬體發生故障，也能持續提供不中斷的服務。</p>
               </div>
             </li>
             <li class="flex items-start">
-              <div class="step-number flex-shrink-0 w-12 h-12 text-white rounded-full flex items-center justify-center font-bold mr-6 text-lg">4</div>
+              <div class="step-number mr-6">4</div>
               <div>
                 <h4 class="text-xl font-semibold mb-2 text-acrored-blue">更高的TCO效益</h4>
                 <p class="text-gray-700">透過「按需擴充」降低過度投資，顯著減少採購與維運成本，整體TCO優於傳統HCI。</p>
@@ -232,12 +247,135 @@
             </li>
           </ul>
         </div>
-        <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
-          <button id="open-video" type="button" aria-haspopup="dialog" aria-controls="videoModal" class="block w-full rounded-2xl overflow-hidden bg-slate-900 text-white hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acrored-blue">
-            <img src="pic/expansion.png" width="1920" height="1080" loading="lazy" class="w-full h-auto" alt="">
-            <span class="block px-4 py-3 font-semibold">播放 AcroFlex 架構影片</span>
-          </button>
-        </div>
+        <!-- site:architecture -->
+        <section class="architecture-card" data-architecture data-compute-hosts="0" data-storage-hosts="0" aria-labelledby="architecture-title"
+          data-counts="混合主機 2 台 · 計算主機 {compute} 台 · 儲存主機 {storage} 台"
+          data-initial="初始配置由兩台混合主機共同提供運算與儲存。" data-compute-state="已加入計算主機。AcroServer 擴充後可支援更多虛擬機器，AcroSAN 儲存容量維持原狀。"
+          data-storage-state="已加入儲存主機。AcroSAN 擴充後可提供更多虛擬機器磁碟容量，AcroServer 運算資源維持原狀。" data-both="運算與儲存已分別擴充。AcroServer 可支援更多虛擬機器，AcroSAN 可提供更多磁碟容量。">
+          <h3 id="architecture-title">AcroFlex互動架構圖</h3>
+
+          <div class="architecture-diagram" aria-hidden="true">
+            <svg width="0" height="0" style="position:absolute" focusable="false">
+              <defs>
+                <linearGradient id="af-metal">
+                  <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
+                  <stop offset=".19" stop-color="#445973"/><stop offset=".8" stop-color="#172537"/>
+                  <stop offset=".85" stop-color="#546984"/><stop offset="1" stop-color="#091323"/>
+                </linearGradient>
+                <linearGradient id="af-lid" x2=".3" y2="1">
+                  <stop stop-color="#a7c3de"/><stop offset=".3" stop-color="#435c77"/>
+                  <stop offset=".7" stop-color="#192e46"/><stop offset="1" stop-color="#66829c"/>
+                </linearGradient>
+                <linearGradient id="af-glass" x2=".2" y2="1">
+                  <stop stop-color="#d6fcff"/><stop offset=".33" stop-color="#4cacfa"/>
+                  <stop offset=".65" stop-color="#097dd6"/><stop offset="1" stop-color="#47faff"/>
+                </linearGradient>
+                <linearGradient id="af-drive">
+                  <stop stop-color="#a2ffeb"/><stop offset=".24" stop-color="#38d3ac"/>
+                  <stop offset=".7" stop-color="#08665e"/><stop offset="1" stop-color="#48f9bf"/>
+                </linearGradient>
+                <g id="af-bay">
+                  <rect width="68" height="15" rx="4" fill="#061322" stroke="#8498ab"/>
+                  <rect x="2" y="2" width="64" height="11" rx="3" fill="url(#af-lid)"/>
+                  <path d="M9 7.5h16" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
+                  <circle cx="51" cy="7.5" r="2" fill="currentColor"/>
+                  <circle cx="59" cy="7.5" r="2" fill="currentColor"/>
+                </g>
+                <g id="af-server">
+                  <path d="M7 48L22 36H99Q106 36 106 44V78Q106 82 102 85L89 94H12Q5 94 5 87V55Z" fill="url(#af-metal)" stroke="#69849e"/>
+                  <path d="M6 52L21 37Q23 35 29 35H99Q106 35 103 40L91 52Z" fill="url(#af-lid)" stroke="#c0dbed"/>
+                  <path d="M13 50L25 38H99L88 50Z" fill="#102535" stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="5" y="51" width="86" height="43" rx="7" fill="url(#af-metal)" stroke="#94abc4"/>
+                  <use href="#af-bay" x="13" y="56"/><use href="#af-bay" x="13" y="74"/>
+                  <path d="M95 61l8-7m-8 15 8-7m-8 15 8-7" stroke="#061222" stroke-width="3"/>
+                </g>
+                <g id="af-cpu">
+                  <path d="M10 0v44M17 0v44M24 0v44M31 0v44M-2 11h45M-2 18h45M-2 25h45M-2 32h45"
+                    stroke="#b6f8ff" stroke-width="3.5" stroke-linecap="round"/>
+                  <rect x="3" y="7" width="35" height="33" rx="4" fill="#094980" stroke="#36dfff"/>
+                  <rect x="3" y="4" width="35" height="33" rx="4" fill="url(#af-glass)" stroke="#c8feff"/>
+                  <rect x="7" y="8" width="27" height="25" rx="3" fill="#082d56" stroke="#81faff"/>
+                  <text x="20.5" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#e7ffff">CPU</text>
+                </g>
+                <g id="af-platter" stroke="#9bffde" stroke-width="1.5">
+                  <path d="M1 8V22a23 7 0 0 0 46 0V8" fill="url(#af-drive)"/>
+                  <ellipse cx="24" cy="8" rx="23" ry="7" fill="url(#af-lid)"/>
+                </g>
+                <g id="af-stack" stroke="#8dffdb">
+                  <path d="M0 8V36a23 7 0 0 0 46 0V8" fill="url(#af-drive)"/>
+                  <path d="M0 17a23 7 0 0 0 46 0M0 26a23 7 0 0 0 46 0" fill="none" stroke-width="2"/>
+                  <ellipse cx="23" cy="8" rx="23" ry="7" fill="url(#af-lid)" stroke="#caffef"/>
+                </g>
+                <g id="af-compute" color="#32edff">
+                  <use href="#af-server"/><use href="#af-cpu" x="36" y="3"/>
+                </g>
+                <g id="af-storage" color="#47ffbf">
+                  <use href="#af-server"/><use href="#af-stack" x="33" y="3"/>
+                </g>
+                <g id="af-hybrid" color="#65faff">
+                  <use href="#af-server"/>
+                  <use href="#af-cpu" transform="translate(18 9) scale(.84)"/>
+                  <use href="#af-stack" transform="translate(57 9) scale(.84)"/>
+                </g>
+              </defs>
+            </svg>
+            <div class="architecture-workloads">
+              <span class="architecture-layer-title">虛擬機器</span>
+              <div class="architecture-vms architecture-vms-base">
+                <span class="architecture-vm">VM<svg class="architecture-disk" viewBox="0 0 48 54"><use href="#af-platter" y="24"/><use href="#af-platter" y="24"/><use href="#af-platter" y="24"/></svg></span>
+                <span class="architecture-vm">VM<svg class="architecture-disk" viewBox="0 0 48 54"><use href="#af-platter" y="24"/><use href="#af-platter" y="24"/><use href="#af-platter" y="24"/></svg></span>
+              </div>
+              <div class="architecture-vms architecture-vms-extra">
+                <span class="architecture-vm architecture-compute-first">VM<svg class="architecture-disk" viewBox="0 0 48 54"><use href="#af-platter" y="24"/><use href="#af-platter" y="24"/><use href="#af-platter" y="24"/></svg></span>
+                <span class="architecture-vm architecture-compute-second">VM<svg class="architecture-disk" viewBox="0 0 48 54"><use href="#af-platter" y="24"/><use href="#af-platter" y="24"/><use href="#af-platter" y="24"/></svg></span>
+              </div>
+            </div>
+            <div class="architecture-layer architecture-layer-compute"><span>AcroServer</span></div>
+            <div class="architecture-layer architecture-layer-storage"><span>AcroSAN</span></div>
+            <div class="architecture-hosts">
+              <div class="architecture-host-group architecture-host-storage">
+                <div class="architecture-host">
+                  <strong>儲存主機</strong>
+                  <div class="architecture-host-units">
+                    <svg class="architecture-host-icon architecture-storage-unit" viewBox="0 0 112 100"><use href="#af-storage"/></svg>
+                    <svg class="architecture-host-icon architecture-storage-unit" viewBox="0 0 112 100"><use href="#af-storage"/></svg>
+                  </div>
+                </div>
+              </div>
+              <div class="architecture-host-group architecture-host-hybrid">
+                <div class="architecture-host">
+                  <strong>混合主機</strong>
+                  <div class="architecture-host-units">
+                    <svg class="architecture-host-icon" viewBox="0 0 112 100"><use href="#af-hybrid"/></svg>
+                    <svg class="architecture-host-icon" viewBox="0 0 112 100"><use href="#af-hybrid"/></svg>
+                  </div>
+                </div>
+              </div>
+              <div class="architecture-host-group architecture-host-compute">
+                <div class="architecture-host">
+                  <strong>計算主機</strong>
+                  <div class="architecture-host-units">
+                    <svg class="architecture-host-icon architecture-compute-first" viewBox="0 0 112 100"><use href="#af-compute"/></svg>
+                    <svg class="architecture-host-icon architecture-compute-second" viewBox="0 0 112 100"><use href="#af-compute"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="architecture-feedback" role="status" aria-atomic="true">
+            <p class="architecture-counts" data-architecture-counts>混合主機 2 台 · 計算主機 0 台 · 儲存主機 0 台</p>
+            <p class="architecture-status" data-architecture-status>初始配置由兩台混合主機共同提供運算與儲存。</p>
+          </div>
+          <div class="architecture-controls" data-architecture-controls hidden>
+            <p class="architecture-rule">計算主機每次加入 1 台，最多 2 台。儲存主機一次加入 2 台。</p>
+            <button type="button" data-architecture-action="compute" class="architecture-primary">增加計算主機</button>
+            <button type="button" data-architecture-action="storage" class="architecture-primary">增加儲存主機</button>
+            <button type="button" data-architecture-action="reset">回初始狀態</button>
+          </div>
+          <a href="pic/expansion.mp4" id="open-video" aria-haspopup="dialog" aria-controls="videoModal" class="architecture-video">觀看原版架構影片</a>
+        </section>
+        <!-- /site:architecture -->
       </div>
     </section>
     <!-- 非聚合式超融合架構 結束 -->
@@ -379,9 +517,7 @@
           <p class="text-lg mb-8 text-gray-700 leading-relaxed text-left">從運算、儲存到備份防護，瑞紅科技不僅確保資料的高效能與高可用，更透過零停機擴充、一鍵復原、差異備份、不可變快照、AirGap 隔離防護等技術，協助企業有效降低成本、強化資安防禦，並大幅提升營運韌性。瑞紅科技讓IT基礎架構更快、更穩、更安全、更靈活。</p>
           <ul class="space-y-6">
             <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-sm">1</span>
-              </div>
+              <div class="step-number mr-4">1</div>
               <div>
                 <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AcroFlex非聚合式超融合架構(dHCI)：彈性靈活</h4>
                 <ul class="space-y-2 mt-2">
@@ -401,9 +537,7 @@
               </div>
             </li>
             <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-sm">2</span>
-              </div>
+              <div class="step-number mr-4">2</div>
               <div>
                 <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AcroSAN軟體定義儲存之特色：高速效能 + 高韌性</h4>
                 <ul class="space-y-2 mt-2">
@@ -423,9 +557,7 @@
               </div>
             </li>
             <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-sm">3</span>
-              </div>
+              <div class="step-number mr-4">3</div>
               <div>
                 <h4 class="text-lg font-semibold mb-1 text-acrored-blue">零停機擴充：不中斷服務</h4>
                 <ul class="space-y-2 mt-2">
@@ -437,9 +569,7 @@
               </div>
             </li>
             <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-sm">4</span>
-              </div>
+              <div class="step-number mr-4">4</div>
               <div>
                 <h4 class="text-lg font-semibold mb-1 text-acrored-blue">零信任安全防護：提升資訊安全</h4>
                 <ul class="space-y-2 mt-2">
@@ -459,9 +589,7 @@
               </div>
             </li>
             <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-sm">5</span>
-              </div>
+              <div class="step-number mr-4">5</div>
               <div>
                 <h4 class="text-lg font-semibold mb-1 text-acrored-blue">硬體鎖(KeyPro/USB Key)支援：方便動態移轉和容錯移轉</h4>
                 <ul class="space-y-2 mt-2">
@@ -477,9 +605,7 @@
               </div>
             </li>
             <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-sm">6</span>
-              </div>
+              <div class="step-number mr-4">6</div>
               <div>
                 <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AcroBK(虛擬機器等級之備份軟體)之安全離線備份：不會中毒</h4>
                 <ul class="space-y-2 mt-2">
@@ -499,9 +625,7 @@
               </div>
             </li>
             <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-sm">7</span>
-              </div>
+              <div class="step-number mr-4">7</div>
               <div>
                 <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AcroBK之一鍵復原+二種備份模式：復原快速、簡單</h4>
                 <ul class="space-y-2 mt-2">
@@ -521,9 +645,7 @@
               </div>
             </li>
             <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-sm">8</span>
-              </div>
+              <div class="step-number mr-4">8</div>
               <div>
                 <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AcroBK之差異備份：節省網路資源和延長磁碟壽命</h4>
                 <ul class="space-y-2 mt-2">
@@ -539,9 +661,7 @@
               </div>
             </li>
             <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-sm">9</span>
-              </div>
+              <div class="step-number mr-4">9</div>
               <div>
                 <h4 class="text-lg font-semibold mb-1 text-acrored-blue">備份儲存器之核心優勢</h4>
                 <ul class="space-y-2 mt-2">
@@ -565,9 +685,7 @@
               </div>
             </li>
             <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
-                <span class="text-white font-bold text-sm">10</span>
-              </div>
+              <div class="step-number mr-4">10</div>
               <div>
                 <h4 class="text-lg font-semibold mb-1 text-acrored-blue">避風港儲存器之核心優勢</h4>
                 <ul class="space-y-2 mt-2">
@@ -614,23 +732,17 @@
         </div>
         <div class="grid md:grid-cols-3 gap-8 text-center">
           <div class="bg-white p-8 rounded-2xl shadow-xl feature-card">
-            <div class="animate-float">
-              <i class="fas fa-calculator text-5xl text-acrored-light-blue mb-6"></i>
-            </div>
+            <img src="pic/card-pricing.webp" alt="" width="256" height="256" loading="lazy" class="product-card-icon mx-auto">
             <h3 class="text-xl font-semibold mb-4 text-acrored-blue">具競爭力的計價原則</h3>
             <p class="text-gray-700 leading-relaxed">以中央處理器數量為計價原則，並且不限制使用者儲存使用量。</p>
           </div>
           <div class="bg-white p-8 rounded-2xl shadow-xl feature-card">
-            <div class="animate-float">
-              <i class="fas fa-arrow-up text-5xl text-acrored-light-blue mb-6"></i>
-            </div>
+            <img src="pic/card-upgrade.webp" alt="" width="256" height="256" loading="lazy" class="product-card-icon mx-auto">
             <h3 class="text-xl font-semibold mb-4 text-acrored-blue">簡易的授權升級</h3>
             <p class="text-gray-700 leading-relaxed">使用者告知新的授權需求後，直接遠端升級授權。</p>
           </div>
           <div class="bg-white p-8 rounded-2xl shadow-xl feature-card">
-            <div class="animate-float">
-              <i class="fas fa-shopping-cart text-5xl text-acrored-light-blue mb-6"></i>
-            </div>
+            <img src="pic/card-procurement.webp" alt="" width="256" height="256" loading="lazy" class="product-card-icon mx-auto">
             <h3 class="text-xl font-semibold mb-4 text-acrored-blue">一站式採購</h3>
             <p class="text-gray-700 leading-relaxed">瑞紅科技提供完整的超融合解決方案，一次完成所有採購。</p>
           </div>
@@ -644,17 +756,17 @@
         <h2 class="text-3xl font-bold text-center mb-10">瑞紅科技適用場景</h2>
         <div class="grid md:grid-cols-3 gap-8">
           <div class="bg-white shadow-lg rounded-lg p-8 feature-card">
-            <i class="fas fa-building text-3xl text-acrored-light-blue mb-4"></i>
+            <img src="pic/card-public-health.webp" alt="" width="256" height="256" loading="lazy" class="product-card-icon">
             <h4 class="text-xl font-semibold mb-2">政府/醫療</h4>
             <p>提供符合 HIPAA、FISMA 等法規的解決方案，並支援 Zero Trust 安全架構。內建的災難復原與不可變快照功能，確保敏感資料的安全與業務連續性。</p>
           </div>
           <div class="bg-white shadow-lg rounded-lg p-8 feature-card">
-            <i class="fas fa-flask text-3xl text-acrored-light-blue mb-4"></i>
+            <img src="pic/card-education.webp" alt="" width="256" height="256" loading="lazy" class="product-card-icon">
             <h4 class="text-xl font-semibold mb-2">研究/教育</h4>
             <p>支援建立獨立的虛擬資料中心並能彈性回收資源。強大的 GPU 虛擬化功能，可將昂貴的 GPU 資源分享給多個研究項目，滿足 AI/ML 等高效能運算需求。</p>
           </div>
           <div class="bg-white shadow-lg rounded-lg p-8 feature-card">
-            <i class="fas fa-cloud text-3xl text-acrored-light-blue mb-4"></i>
+            <img src="pic/card-msp.webp" alt="" width="256" height="256" loading="lazy" class="product-card-icon">
             <h4 class="text-xl font-semibold mb-2">企業/雲服務商 (MSP)</h4>
             <p>強大的多租戶功能，可透過 API 進行自動化部署與管理。支援白牌客製化，協助 MSP 打造自有品牌的雲端服務，並提供基於使用量的計費基礎。</p>
           </div>

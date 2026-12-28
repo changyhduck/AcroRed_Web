@@ -101,6 +101,13 @@ async function checkPages(origin) {
   const { command, evaluate, close } = await browserSession(join(workspace, 'chrome'));
   const ready = path => waitFor(() => evaluate(`location.pathname === ${JSON.stringify(path)} && document.readyState === 'complete' && document.querySelector('#nav-toggle')?.hidden === false`), path);
   const click = selector => evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  const checkBrand = label => waitFor(() => evaluate(`(() => {
+    const header = document.querySelector('.site-header');
+    const chinese = document.querySelector('.site-brand-zh').getBoundingClientRect();
+    const english = document.querySelector('.site-brand-en').getBoundingClientRect();
+    return chinese.width > 0 && Math.abs(chinese.width - english.width) <= .35 &&
+      chinese.bottom <= english.top && chinese.height > english.height && header.scrollWidth === header.clientWidth;
+  })()`), label);
   try {
     await command('Network.enable');
     await command('Network.setBlockedURLs', { urls: ['https://*', '*.mp4', '*.pdf'] });
@@ -108,6 +115,7 @@ async function checkPages(origin) {
     await command('Page.navigate', { url: origin + '/cloud_computing.html' });
     await ready('/cloud_computing.html');
     assert.equal(await evaluate('document.documentElement.lang'), 'zh-Hant');
+    await checkBrand('mobile bilingual wordmark');
     assert.equal(await evaluate("getComputedStyle(document.querySelector('#site-nav')).display"), 'none');
     await click('#nav-toggle');
     await click('.site-nav-disclosure summary');
@@ -122,6 +130,7 @@ async function checkPages(origin) {
     await click('.language-picker a');
     await ready('/en/cloud_computing.html');
     assert.equal(await evaluate('document.documentElement.lang'), 'en');
+    await checkBrand('English mobile bilingual wordmark');
     await click('main a[href="get_spec.html"]');
     await ready('/en/get_spec.html');
     assert.equal(await evaluate(`(async () => {
@@ -150,6 +159,100 @@ async function checkPages(origin) {
     })()`), true);
     await command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
     assert.equal(await evaluate("getComputedStyle(document.querySelector('#site-nav')).display"), 'flex');
+    await checkBrand('desktop bilingual wordmark');
+
+    const checkCardMotion = async (count, reduced = false) => {
+      const animations = await evaluate(`Array.from(document.querySelectorAll('.product-card-icon, .animate-float'),
+        icon => getComputedStyle(icon).animationName)`);
+      assert.deepEqual(animations, Array(count).fill(reduced ? 'none' : 'card-icon-float'));
+    };
+    const architectureState = () => evaluate(`(() => {
+      const diagram = document.querySelector('[data-architecture]');
+      return [Number(diagram.dataset.computeHosts), Number(diagram.dataset.storageHosts)];
+    })()`);
+    const visibleHosts = () => evaluate(`['hybrid', 'compute', 'storage'].map(kind =>
+      [...document.querySelectorAll('.architecture-host-' + kind + ' .architecture-host-icon')]
+        .filter(icon => getComputedStyle(icon).visibility === 'visible').length)`);
+    const action = name => click(`[data-architecture-action="${name}"]`);
+    await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+    await checkCardMotion(2);
+    await command('Page.navigate', { url: origin + '/about_acrored.html' });
+    await ready('/about_acrored.html');
+    await checkCardMotion(6);
+    await command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+    await command('Page.navigate', { url: origin + '/' });
+    await ready('/');
+    await checkCardMotion(11);
+    const migrationOpen = () => evaluate("document.getElementById('migration-dialog').open");
+    await click('#migration-info');
+    assert.equal(await migrationOpen(), true);
+    assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#migration-dialog ol'), list => list.children.length)"), [4, 5]);
+    await click('#migration-dialog p');
+    assert.equal(await migrationOpen(), true);
+    await click('#migration-dialog button');
+    assert.equal(await migrationOpen(), false);
+    await click('#migration-info');
+    for (const type of ['mousePressed', 'mouseReleased']) {
+      await command('Input.dispatchMouseEvent', { type, x: 4, y: 4, button: 'left', clickCount: 1 });
+    }
+    await waitFor(async () => !(await migrationOpen()), 'migration backdrop close');
+    await click('#migration-info');
+    for (const type of ['keyDown', 'keyUp']) {
+      await command('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    }
+    await waitFor(async () => !(await migrationOpen()), 'migration Escape close');
+    assert.deepEqual(await architectureState(), [0, 0]);
+    assert.deepEqual(await visibleHosts(), [2, 0, 0]);
+    assert.equal(await evaluate("getComputedStyle(document.querySelector('.architecture-hosts')).gridTemplateColumns.split(' ').length"), 1);
+    await action('storage');
+    assert.deepEqual(await architectureState(), [0, 2]);
+    await action('storage');
+    assert.deepEqual(await architectureState(), [0, 2]);
+    await action('reset');
+    await action('compute');
+    assert.deepEqual(await architectureState(), [1, 0]);
+    await waitFor(async () => (await visibleHosts()).join() === '2,1,0', 'first compute host');
+    await waitFor(() => evaluate("new DOMMatrix(getComputedStyle(document.querySelector('.architecture-layer-compute'), '::before').transform).a === 1.5"), 'first compute expansion');
+    await action('compute');
+    assert.deepEqual(await architectureState(), [2, 0]);
+    await action('compute');
+    assert.deepEqual(await architectureState(), [2, 0]);
+    await action('storage');
+    assert.deepEqual(await architectureState(), [2, 2]);
+    await waitFor(async () => (await visibleHosts()).join() === '2,2,2', 'all six hosts');
+
+    const checkControls = async label => {
+      assert.deepEqual(await evaluate("[...document.querySelectorAll('[data-architecture-action]')].map(b => b.dataset.architectureAction)"), ['compute', 'storage', 'reset']);
+      assert.equal(await evaluate("document.querySelector('[data-architecture-action=reset]').textContent"), label);
+    };
+    await checkControls('回初始狀態');
+    await action('reset');
+    await waitFor(async () => (await visibleHosts()).join() === '2,0,0', 'return to initial hosts');
+    assert.deepEqual(await architectureState(), [0, 0]);
+    assert.deepEqual(await visibleHosts(), [2, 0, 0]);
+
+    await command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+    await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+    await command('Page.navigate', { url: origin + '/en/' });
+    await ready('/en/');
+    await checkCardMotion(5, true);
+    assert.equal(await evaluate("getComputedStyle(document.querySelector('.architecture-hosts')).gridTemplateColumns.split(' ').length"), 3);
+    assert.deepEqual(await architectureState(), [0, 0]);
+    await checkControls('Return to initial state');
+    await action('compute');
+    await action('compute');
+    await action('storage');
+    assert.deepEqual(await architectureState(), [2, 2]);
+    assert.deepEqual(await visibleHosts(), [2, 2, 2]);
+    assert.equal(await evaluate("document.querySelector('[data-architecture-counts]').textContent"), 'Hybrid: 2 · Compute: 2 · Storage: 2');
+    assert.match(await evaluate("document.querySelector('[data-architecture-status]').textContent"), /expanded independently/);
+    assert.equal(await evaluate("document.getElementById('modalVideo').hasAttribute('src')"), false);
+    await click('#open-video');
+    assert.equal(await evaluate("document.getElementById('videoModal').open"), true);
+    assert.equal(await evaluate("document.getElementById('modalVideo').getAttribute('src')"), '../pic/expansion.mp4');
+    await click('#videoModal button');
+    assert.equal(await evaluate("document.getElementById('videoModal').open"), false);
+    console.log('Browser: bilingual architecture, independent actions, reset, reduction of motion and video entry passed.');
     console.log('Browser: responsive navigation, language pairs and localized inquiry drafts passed.');
   } finally {
     close();
