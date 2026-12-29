@@ -112,8 +112,31 @@ async function checkPages(origin) {
     await command('Network.enable');
     await command('Network.setBlockedURLs', { urls: ['https://*', '*.mp4', '*.pdf'] });
     await command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+    await command('Page.navigate', { url: origin + '/seeking_distributors.html' });
+    await ready('/seeking_distributors.html');
+    await click('.partner-intro a');
+    assert.equal(await evaluate("location.hash"), '#distributorForm');
+    assert.equal(await evaluate("document.querySelectorAll('.partner-benefits img').length"), 5);
+    assert.equal(await evaluate("document.querySelectorAll('#distributorForm :required').length"), 8);
+    assert.equal(await evaluate("document.querySelectorAll('#distributorForm [name=requirements]').length"), 8);
+    await click('[name=requirements]');
+    await click('[name=requirements][value=NAS儲存器]');
+    assert.equal(await evaluate("document.querySelectorAll('#distributorForm :checked').length"), 2);
     await command('Page.navigate', { url: origin + '/cloud_computing.html' });
     await ready('/cloud_computing.html');
+    assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.cloud-card'), a => document.querySelector(a.hash).querySelectorAll('.step-number').length)"), [9, 5, 5]);
+    assert.equal(await evaluate("document.querySelector('#cloud-media video').hasAttribute('src')"), false);
+    await click('.cloud-preview');
+    assert.equal(await evaluate("document.querySelector('#cloud-media[open] img').getAttribute('alt')"), '主機雲架構圖');
+    await click('#cloud-media button');
+    const movies = await evaluate(`Array.from(document.querySelectorAll('.cloud-preview[href$=".mp4"]'), a => a.getAttribute('href'))`);
+    assert.equal(movies.length, 6);
+    for (const movie of movies) {
+      await click(`.cloud-preview[href="${movie}"]`);
+      assert.equal(await evaluate("document.querySelector('#cloud-media[open] video').src"), origin + '/' + movie);
+      await click('#cloud-media button');
+      await waitFor(() => evaluate("!document.querySelector('#cloud-media video').hasAttribute('src')"), 'cloud video released');
+    }
     assert.equal(await evaluate('document.documentElement.lang'), 'zh-Hant');
     await checkBrand('mobile bilingual wordmark');
     assert.equal(await evaluate("getComputedStyle(document.querySelector('#site-nav')).display"), 'none');
@@ -131,6 +154,37 @@ async function checkPages(origin) {
     await ready('/en/cloud_computing.html');
     assert.equal(await evaluate('document.documentElement.lang'), 'en');
     await checkBrand('English mobile bilingual wordmark');
+    const checkProductSections = async (path, sections) => {
+      await command('Page.navigate', { url: origin + path });
+      await ready(path);
+      for (const [id, count] of sections) {
+        await click(`.cloud-card[href="#${id}"]`);
+        assert.equal(await evaluate('location.hash'), '#' + id);
+        assert.equal(await evaluate(`document.querySelectorAll('#${id} .step-number').length`), count);
+        await click('#' + id + ' .cloud-preview');
+        await waitFor(() => evaluate(`document.querySelector('#cloud-media[open] img')?.naturalWidth > 0 &&
+          document.querySelector('#cloud-media img').src === document.querySelector('#${id} .cloud-preview').href`), id);
+        await click('#cloud-media button');
+        assert.equal(await evaluate("document.querySelector('#cloud-media').open"), false);
+      }
+    };
+    await checkProductSections('/cloud_storage.html', [['iscsi', 3], ['nas', 4], ['airgap', 7]]);
+    await checkProductSections('/edge_computing.html', [
+      ['smart-office-workstation', 4], ['smart-graphics-workstation', 4], ['smart-industrial-workstation', 4]
+    ]);
+    await checkProductSections('/client.html', [
+      ['office-thin-client', 3], ['professional-thin-client', 4], ['industrial-thin-client', 2]
+    ]);
+    await click('.cloud-card[href="#acroviewer"]');
+    assert.equal(await evaluate('location.hash'), '#acroviewer');
+    assert.equal(await evaluate("document.querySelectorAll('#acroviewer .step-number').length"), 4);
+    assert.equal(await evaluate("document.querySelector('#cloud-media video').hasAttribute('src')"), false);
+    await click('#acroviewer .cloud-preview');
+    assert.equal(await evaluate("document.querySelector('#cloud-media[open] video').src"), origin + '/pic/acroviewer.mp4');
+    await click('#cloud-media button');
+    await waitFor(() => evaluate("!document.querySelector('#cloud-media video').hasAttribute('src')"), 'AcroViewer video released');
+    await command('Page.navigate', { url: origin + '/en/cloud_computing.html' });
+    await ready('/en/cloud_computing.html');
     await click('main a[href="get_spec.html"]');
     await ready('/en/get_spec.html');
     assert.equal(await evaluate(`(async () => {
@@ -146,8 +200,37 @@ async function checkPages(origin) {
         draft.searchParams.get('body').includes('AcroFlex Host Cloud');
     })()`), true);
 
+    await command('Page.navigate', { url: origin + '/get_spec.html' });
+    await ready('/get_spec.html');
+    assert.equal(await evaluate(`(async () => {
+      const form = document.getElementById('specForm');
+      const error = form.querySelector('[data-choice-error]');
+      if (form.checkValidity() || form.elements.specs.length !== 8) return false;
+      form.elements.company.value = 'QA & Co';
+      form.elements.email.value = 'qa@example.test';
+      form.elements.message.value = '測試 & 確認';
+      form.requestSubmit();
+      if (error.hidden || document.activeElement !== form.elements.specs[0]) return false;
+      for (const i of [0, 2, 7, 0]) form.elements.specs[i].labels[0].click();
+      const { buildMailto } = await import('/assets/js/inquiry.js');
+      const draft = new URL(buildMailto(form));
+      const body = draft.searchParams.get('body');
+      return error.hidden && draft.pathname === 'sales@acrored.com' &&
+        draft.searchParams.get('subject') === 'QA & Co索取技術資料' &&
+        body.includes('測試 & 確認') && Array.from(form.elements.specs).every(input =>
+          body.includes('- ' + input.value) === input.checked);
+    })()`), true);
+
     await command('Page.navigate', { url: origin + '/backup.html' });
     await ready('/backup.html');
+    assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.cloud-card'), a => document.querySelector(a.hash).querySelectorAll('.step-number').length)"), [3, 5]);
+    for (const clip of ['bk_struct', 'snapshot', 'acrobk']) {
+      assert.equal(await evaluate("document.querySelector('#cloud-media video').hasAttribute('src')"), false);
+      await click(`.cloud-preview[href="pic/${clip}.mp4"]`);
+      assert.equal(await evaluate("document.querySelector('#cloud-media[open] video').src"), origin + '/pic/' + clip + '.mp4');
+      await click('#cloud-media button');
+      await waitFor(() => evaluate("!document.querySelector('#cloud-media video').hasAttribute('src')"), 'backup video released');
+    }
     assert.equal(await evaluate(`(async () => {
       const form = document.getElementById('contactForm');
       form.elements.company.value = '驗收公司';
@@ -176,13 +259,34 @@ async function checkPages(origin) {
     const action = name => click(`[data-architecture-action="${name}"]`);
     await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
     await checkCardMotion(2);
+    await command('Page.navigate', { url: origin + '/info_security.html' });
+    await ready('/info_security.html');
+    await checkCardMotion(4);
+    assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#components ul'), list => list.children.length)"), [1, 3, 2, 5]);
+    for (const clip of ['sec_solution', 'sec_5_view']) {
+      assert.equal(await evaluate("document.querySelector('#cloud-media video').hasAttribute('src')"), false);
+      await click(`.cloud-preview[href="pic/${clip}.mp4"]`);
+      assert.equal(await evaluate("document.querySelector('#cloud-media[open] video').src"), origin + '/pic/' + clip + '.mp4');
+      await click('#cloud-media button');
+      await waitFor(() => evaluate("!document.querySelector('#cloud-media video').hasAttribute('src')"), 'security video released');
+    }
     await command('Page.navigate', { url: origin + '/about_acrored.html' });
     await ready('/about_acrored.html');
-    await checkCardMotion(6);
+    await checkCardMotion(12);
+    assert.equal(await evaluate("document.querySelectorAll('.about-values .feature-card img.product-card-icon').length"), 6);
+    for (const id of ['products', 'history', 'contact', 'intro']) {
+      await click('#' + id + '-tab');
+      assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('[role=tabpanel]:not([hidden])'), p => p.id)"), [id + '-content']);
+    }
+    assert.equal(await evaluate("document.querySelectorAll('.about-history li').length"), 32);
     await command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
     await command('Page.navigate', { url: origin + '/' });
     await ready('/');
     await checkCardMotion(11);
+    const homeSections = () => evaluate(`['main > section', '.step-number', '.comparison-table tbody tr',
+      '#migration-dialog li', '#contactForm [name=requirements]'].map(selector => document.querySelectorAll(selector).length)`);
+    const chineseHome = await homeSections();
+    assert.deepEqual(chineseHome, [8, 14, 15, 9, 7]);
     const migrationOpen = () => evaluate("document.getElementById('migration-dialog').open");
     await click('#migration-info');
     assert.equal(await migrationOpen(), true);
@@ -235,7 +339,22 @@ async function checkPages(origin) {
     await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await command('Page.navigate', { url: origin + '/en/' });
     await ready('/en/');
-    await checkCardMotion(5, true);
+    await checkCardMotion(11, true);
+    assert.deepEqual(await homeSections(), chineseHome);
+    await click('#migration-info');
+    assert.equal(await migrationOpen(), true);
+    assert.equal(await evaluate("document.querySelector('#migration-title').textContent"), 'A new alternative to VMware');
+    await click('#migration-dialog button');
+    assert.equal(await migrationOpen(), false);
+    assert.equal(await evaluate(`(async () => {
+      const { buildMailto } = await import('../assets/js/inquiry.js');
+      const form = document.getElementById('contactForm');
+      form.elements.company.value = 'Example';
+      form.querySelector('[name=requirements]').checked = true;
+      const draft = new URL(buildMailto(form));
+      return draft.searchParams.get('subject') === 'AcroFlex inquiry from Example' &&
+        draft.searchParams.get('body').includes('Server virtualization (VMs)');
+    })()`), true);
     assert.equal(await evaluate("getComputedStyle(document.querySelector('.architecture-hosts')).gridTemplateColumns.split(' ').length"), 3);
     assert.deepEqual(await architectureState(), [0, 0]);
     await checkControls('Return to initial state');

@@ -11,6 +11,7 @@
   <meta property="og:type" content="website">
   <script src="../assets/js/home-entry.js"></script>
   <script src="https://cdn.tailwindcss.com/"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <script>
     tailwind.config = {
       theme: { extend: { colors: { 'acrored-blue': '#1e3a8a', 'acrored-light-blue': '#3b82f6' } } }
@@ -80,56 +81,140 @@
   </header>
 
   <main>
-    <section class="bg-white px-4 pb-16 pt-12 sm:pt-16">
-      <div class="mx-auto max-w-4xl text-center">
-        <h1 class="text-3xl font-bold leading-tight text-acrored-blue sm:text-5xl">AcroFlex for enterprise VMware migration</h1>
-        <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-700 sm:text-xl">Evaluate a virtualization platform that lets you scale compute and storage separately. AcroRed can help assess your VMware environment and plan the move.</p>
-        <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <a href="#contact" class="inline-flex items-center justify-center rounded-lg bg-acrored-blue px-6 py-3 font-bold text-white hover:bg-blue-800">Discuss your migration</a>
-          <a href="../download/瑞紅科技_替代 VMware 的新選擇.pdf" download class="inline-flex items-center justify-center rounded-lg border border-acrored-blue px-6 py-3 font-bold text-acrored-blue hover:bg-blue-50">Download brochure (PDF, Traditional Chinese)</a>
+    <section class="pt-10 pb-20 px-4 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-10">
+          <h1 class="text-3xl sm:text-5xl font-bold mb-5 leading-tight text-acrored-blue">A new alternative to VMware</h1>
+          <p class="mx-auto max-w-2xl text-lg sm:text-xl text-gray-700 leading-relaxed">As VMware licensing and pricing change, how can you control costs and keep services running? AcroRed’s AcroFlex offers perpetual licensing and lets you expand compute and storage independently. Our local team helps you migrate, deploy and recover data to reduce operating costs and the risk of downtime.<button id="migration-info" type="button" aria-label="Migration details" title="Migration details" aria-haspopup="dialog" aria-controls="migration-dialog" hidden>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M11 11h1v6m-1.5 0h3"/><circle cx="12" cy="7" r="1.25" fill="currentColor" stroke="none"/>
+              </svg>
+            </button></p>
+          <div class="mt-6 flex flex-col sm:flex-row justify-center gap-3">
+            <a href="#contact" class="inline-flex justify-center items-center rounded-lg bg-acrored-blue px-6 py-3 font-bold text-white hover:bg-blue-800">Discuss your migration</a>
+            <a href="../download/瑞紅科技_替代 VMware 的新選擇.pdf" download class="inline-flex justify-center items-center rounded-lg border border-acrored-blue px-6 py-3 font-bold text-acrored-blue hover:bg-blue-50">Download brochure (PDF, Traditional Chinese)</a>
+          </div>
+          <details id="migration-fallback" class="mt-6 text-left">
+            <summary>VMware licensing changes and AcroFlex features</summary>
+            <div class="migration-copy">
+              <p>After Broadcom acquired VMware, several changes drew attention from enterprise customers.</p>
+              <ol>
+                <li>Support contracts for perpetual licenses expire.</li>
+                <li>Licensing moves to subscriptions.</li>
+                <li>Virtualization pricing is based on CPU core count.</li>
+                <li>Storage area network (SAN) pricing is based on capacity.</li>
+              </ol>
+              <p>These changes can increase costs and limit licensing options. Customers with perpetual licenses may lose access to updates when support expires, putting operations at risk. Many businesses are evaluating alternatives to keep services running and reduce IT costs.</p>
+              <h3>Why choose AcroRed?</h3>
+              <p>AcroFlex helps businesses move from VMware, deploy quickly and reduce licensing and maintenance costs. Our local engineers provide direct support to protect data and keep services available. Five features set AcroFlex apart.</p>
+              <ol>
+                <li><strong>Competitive pricing.</strong> AcroFlex combines high performance with tools that simplify migration and speed up deployment.</li>
+                <li><strong>Independent scaling.</strong> AcroRed developed AcroFlex around disaggregated hyperconverged infrastructure (dHCI) so compute and storage can grow separately.</li>
+                <li><strong>Platform capabilities.</strong> Manage security and performance in one place and support users who need to work offline.</li>
+                <li><strong>Product range.</strong> Fourteen products across five categories cover cloud, edge and endpoint environments.</li>
+                <li><strong>Data recovery.</strong> AcroRed’s security solutions focus on restoring services after an incident.</li>
+              </ol>
+            </div>
+          </details>
+          <dialog id="migration-dialog" aria-labelledby="migration-title">
+            <div class="migration-heading">
+              <h2 id="migration-title">A new alternative to VMware</h2>
+              <form method="dialog">
+                <button type="submit" aria-label="Close details" autofocus>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+                </button>
+              </form>
+            </div>
+          </dialog>
+        </div>
+
+        <div id="products" class="grid md:grid-cols-2 lg:grid-cols-5 gap-8">
+          <a href="cloud_computing.html" class="block">
+            <div class="feature-card bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
+              <img src="../pic/product-cloud-computing.webp" alt="" width="256" height="256" class="product-card-icon">
+              <div>
+                <h3 class="text-xl font-semibold mb-3 text-blue-600">Cloud computing</h3>
+                <p class="text-gray-700">Run virtual machines (VMs) and virtual desktops (IDV and VDI) on AcroFlex.</p>
+              </div>
+            </div>
+          </a>
+          <a href="cloud_storage.html" class="block">
+            <div class="feature-card bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
+              <img src="../pic/product-cloud-storage.webp" alt="" width="256" height="256" class="product-card-icon">
+              <div>
+                <h3 class="text-xl font-semibold mb-3 text-blue-600">Cloud storage</h3>
+                <p class="text-gray-700">iSCSI storage and network-attached storage (NAS).</p>
+              </div>
+            </div>
+          </a>
+          <a href="edge_computing.html" class="block">
+            <div class="feature-card bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
+              <img src="../pic/product-edge-computing.webp" alt="" width="256" height="256" class="product-card-icon">
+              <div>
+                <h3 class="text-xl font-semibold mb-3 text-blue-600">Edge computing</h3>
+                <p class="text-gray-700">Workstations for office tasks, graphics and industrial control.</p>
+              </div>
+            </div>
+          </a>
+          <a href="client.html" class="block">
+            <div class="feature-card bg-gradient-to-br from-red-50 to-red-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
+              <img src="../pic/product-client.webp" alt="" width="256" height="256" class="product-card-icon">
+              <div>
+                <h3 class="text-xl font-semibold mb-3 text-blue-600">Endpoint devices</h3>
+                <p class="text-gray-700">Thin clients and other lightweight endpoints.</p>
+              </div>
+            </div>
+          </a>
+          <a href="backup.html" class="block">
+            <div class="feature-card bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
+              <img src="../pic/product-backup.webp" alt="" width="256" height="256" class="product-card-icon">
+              <div>
+                <h3 class="text-xl font-semibold mb-3 text-blue-600">Data protection</h3>
+                <p class="text-gray-700">Take VM snapshots and run backups on demand or on a schedule.</p>
+              </div>
+            </div>
+          </a>
+
         </div>
       </div>
     </section>
 
-    <section id="products" class="scroll-mt-24 bg-slate-50 px-4 py-12">
-      <div class="mx-auto max-w-7xl">
-        <h2 class="text-3xl font-bold text-acrored-blue">Explore AcroRed products</h2>
-        <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-          <a href="cloud_computing.html" class="rounded-xl border border-blue-100 bg-white p-5 hover:border-blue-500">
-            <img src="../pic/product-cloud-computing.webp" alt="" width="256" height="256" class="product-card-icon">
-            <h3 class="text-lg font-semibold text-acrored-blue">Cloud computing</h3>
-            <p class="mt-2 text-sm text-gray-700">Virtual machines, virtual desktops and offline-capable intelligent desktops.</p>
-          </a>
-          <a href="cloud_storage.html" class="rounded-xl border border-blue-100 bg-white p-5 hover:border-blue-500">
-            <img src="../pic/product-cloud-storage.webp" alt="" width="256" height="256" class="product-card-icon">
-            <h3 class="text-lg font-semibold text-acrored-blue">Cloud storage</h3>
-            <p class="mt-2 text-sm text-gray-700">iSCSI, NAS and isolated backup storage.</p>
-          </a>
-          <a href="edge_computing.html" class="rounded-xl border border-blue-100 bg-white p-5 hover:border-blue-500">
-            <img src="../pic/product-edge-computing.webp" alt="" width="256" height="256" class="product-card-icon">
-            <h3 class="text-lg font-semibold text-acrored-blue">Edge computing</h3>
-            <p class="mt-2 text-sm text-gray-700">Workstations for office, graphics and industrial workloads.</p>
-          </a>
-          <a href="client.html" class="rounded-xl border border-blue-100 bg-white p-5 hover:border-blue-500">
-            <img src="../pic/product-client.webp" alt="" width="256" height="256" class="product-card-icon">
-            <h3 class="text-lg font-semibold text-acrored-blue">Endpoint devices</h3>
-            <p class="mt-2 text-sm text-gray-700">Thin clients and virtual desktop connection software.</p>
-          </a>
-          <a href="backup.html" class="rounded-xl border border-blue-100 bg-white p-5 hover:border-blue-500">
-            <img src="../pic/product-backup.webp" alt="" width="256" height="256" class="product-card-icon">
-            <h3 class="text-lg font-semibold text-acrored-blue">Data protection</h3>
-            <p class="mt-2 text-sm text-gray-700">Virtual machine backup, snapshots and scheduling.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-bg px-4 py-16">
-      <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)]">
+    <section class="py-20 px-4 section-bg">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] gap-10 items-center">
         <div>
-          <h2 class="text-3xl font-bold text-acrored-blue">Scale compute and storage independently</h2>
-          <p class="mt-4 text-lg leading-relaxed text-gray-700">AcroFlex combines separately scalable compute and storage resources in a disaggregated hyperconverged architecture. This lets teams plan capacity around the workloads they run.</p>
-          <a href="../info_security.html" hreflang="zh-Hant" class="mt-4 inline-block font-semibold text-acrored-blue underline">Explore security and recovery (Traditional Chinese)</a>
+          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">AcroFlex disaggregated HCI (dHCI)</h2>
+          <p class="text-lg mb-8 text-gray-700 leading-relaxed">Traditional hyperconverged infrastructure (HCI) bundles compute, storage and networking on each node. AcroFlex separates compute from storage and connects them through a high-speed network and software-defined storage. You can manage them as one system while expanding the hardware independently.</p>
+          <ul class="space-y-6">
+            <h3 class="text-2xl font-bold mb-6 text-acrored-blue">Key features</h3>
+            <li class="flex items-start">
+              <div class="step-number mr-6">1</div>
+              <div>
+                <h4 class="text-xl font-semibold mb-2 text-acrored-blue">Scale resources independently</h4>
+                <p class="text-gray-700">Add compute or storage as needed without paying for unused capacity.</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-6">2</div>
+              <div>
+                <h4 class="text-xl font-semibold mb-2 text-acrored-blue">Optimize performance</h4>
+                <p class="text-gray-700">High-speed networking and software-defined storage give VMs access speeds comparable to local disks while retaining the resilience and scalability of distributed storage.</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-6">3</div>
+              <div>
+                <h4 class="text-xl font-semibold mb-2 text-acrored-blue">Keep services available</h4>
+                <p class="text-gray-700">Redundant storage and automatic failover between nodes keep services running if a hardware component fails.</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-6">4</div>
+              <div>
+                <h4 class="text-xl font-semibold mb-2 text-acrored-blue">Lower total cost of ownership</h4>
+                <p class="text-gray-700">Expanding on demand helps reduce upfront spending and ongoing maintenance costs compared with traditional HCI.</p>
+              </div>
+            </li>
+          </ul>
         </div>
         <!-- site:architecture -->
         <section class="architecture-card" data-architecture data-compute-hosts="0" data-storage-hosts="0" aria-labelledby="architecture-title"
@@ -263,83 +348,503 @@
       </div>
     </section>
 
-    <section id="comparison" class="scroll-mt-24 bg-white px-4 py-16">
-      <div class="mx-auto max-w-5xl">
-        <h2 id="comparison-heading" class="text-3xl font-bold text-acrored-blue">What to compare when evaluating AcroFlex</h2>
-        <p id="comparison-scope" class="mt-3 text-gray-700">Review the product version, options and contract terms with each vendor before selecting a platform.</p>
-        <div class="mt-5 overflow-x-auto" role="region" aria-labelledby="comparison-heading" tabindex="0">
-          <table aria-describedby="comparison-scope" class="comparison-table w-full bg-white">
-            <thead class="bg-blue-50">
-              <tr><th scope="col">Evaluation area</th><th scope="col">What to review</th></tr>
+    <section id="comparison" class="bg-white py-16 px-4">
+      <div class="max-w-7xl mx-auto">
+        <h2 id="comparison-heading" class="text-3xl font-bold text-center mb-4">Compare AcroFlex, VMware and other HCI platforms</h2>
+        <p id="comparison-scope" class="text-gray-700 mb-5">This comparison covers enterprise virtualization and storage. Features and licensing vary by version, package and contract. Check each vendor’s specifications and quote before making a decision.</p>
+        <div class="overflow-x-auto" role="region" aria-labelledby="comparison-heading" tabindex="0">
+          <table aria-describedby="comparison-scope" class="w-full min-w-[52rem] comparison-table bg-white shadow-lg rounded-lg">
+            <thead>
+              <tr class="bg-gray-100">
+                <th class="w-1/10">No.</th>
+                <th class="w-3/10">Feature</th>
+                <th class="w-2/10">VMware</th>
+                <th class="w-2/10">Other HCI</th>
+                <th class="w-2/10 highlight text-blue-600">AcroRed</th>
+              </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Licensing</th><td>Review AcroRed's purchase and extended warranty options.</td></tr>
-              <tr><th scope="row">VMware migration</th><td>Confirm workload compatibility and plan migration windows with AcroRed.</td></tr>
-              <tr><th scope="row">Capacity planning</th><td>Size compute and storage separately for your workloads.</td></tr>
+              <tr>
+                <td class="font-semibold text-center">1.</td>
+                <td class="font-semibold text-left">Licensing</td>
+                <td>Subscription</td>
+                <td>Subscription</td>
+                <td class="highlight text-blue-600">Perpetual license with extended warranty <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">2.</td>
+                <td class="font-semibold text-left">Migration from VMware</td>
+                <td>Not applicable</td>
+                <td>Unavailable</td>
+                <td class="highlight text-blue-600">Built in <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">3.</td>
+                <td class="font-semibold text-left">HCI architecture</td>
+                <td>Converged</td>
+                <td>Converged</td>
+                <td class="highlight text-blue-600">Disaggregated <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
             </tbody>
             <tbody id="comparison-details">
-              <tr><th scope="row">Backup and recovery</th><td>Review virtual machine backup and recovery requirements, including snapshot retention.</td></tr>
-              <tr><th scope="row">Desktop workloads</th><td>Compare virtual and intelligent desktop options, including offline use where required.</td></tr>
-              <tr><th scope="row">Support</th><td>Discuss deployment, training and ongoing support with AcroRed.</td></tr>
+              <tr>
+                <td class="font-semibold text-center">4.</td>
+                <td class="font-semibold text-left">System design</td>
+                <td>Separate software components</td>
+                <td>Separate software components</td>
+                <td class="highlight text-blue-600">One integrated OS <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">5.</td>
+                <td class="font-semibold text-left">Management</td>
+                <td>vCenter and other components</td>
+                <td>Multiple tools</td>
+                <td class="highlight text-blue-600">Single interface <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">6.</td>
+                <td class="font-semibold text-left">VM-level backup</td>
+                <td>Separate purchase</td>
+                <td>Separate purchase</td>
+                <td class="highlight text-blue-600">Integrated option <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">7.</td>
+                <td class="font-semibold text-left">Ransomware protection</td>
+                <td>Depends on backup solution</td>
+                <td>Depends on backup solution</td>
+                <td class="highlight text-blue-600">Immutable snapshots <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">8.</td>
+                <td class="font-semibold text-left">Virtual SAN architecture</td>
+                <td>Three copies</td>
+                <td>Three copies</td>
+                <td class="highlight text-blue-600">Two copies plus RAID <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">9.</td>
+                <td class="font-semibold text-left">Two-factor authentication</td>
+                <td>Separate purchase</td>
+                <td>Separate purchase</td>
+                <td class="highlight text-blue-600">Built in <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">10.</td>
+                <td class="font-semibold text-left">Secure gateway and connections</td>
+                <td>Separate purchase</td>
+                <td>Separate purchase</td>
+                <td class="highlight text-blue-600">Built in <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">11.</td>
+                <td class="font-semibold text-left">KeyPro support</td>
+                <td>Unavailable</td>
+                <td>Unavailable</td>
+                <td class="highlight text-blue-600">Built in <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">12.</td>
+                <td class="font-semibold text-left">Power failure protection</td>
+                <td>Unavailable</td>
+                <td>Unavailable</td>
+                <td class="highlight text-blue-600">Integrated option <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">13.</td>
+                <td class="font-semibold text-left">User management</td>
+                <td>Unavailable</td>
+                <td>Unavailable</td>
+                <td class="highlight text-blue-600">Built in <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">14.</td>
+                <td class="font-semibold text-left">Virtual desktops (VDI)</td>
+                <td>Separate purchase</td>
+                <td>Separate purchase</td>
+                <td class="highlight text-blue-600">Integrated option <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">15.</td>
+                <td class="font-semibold text-left">High-performance desktops (IDV)</td>
+                <td>Unavailable</td>
+                <td>Unavailable</td>
+                <td class="highlight text-blue-600">Integrated option <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
             </tbody>
           </table>
         </div>
-        <button id="comparison-toggle" type="button" aria-controls="comparison-details" aria-expanded="false" data-collapse-label="Show fewer criteria" class="comparison-toggle mt-4 rounded-lg border border-acrored-blue px-4 py-2 font-semibold text-acrored-blue" hidden>Show all evaluation criteria</button>
+        <button id="comparison-toggle" type="button" aria-controls="comparison-details" aria-expanded="false" data-collapse-label="Collapse comparison" class="comparison-toggle mt-4 rounded-lg border border-acrored-blue px-4 py-2 font-semibold text-acrored-blue" hidden>Show full comparison</button>
+      </div>
+    </section>
+    <section class="py-20 px-4 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div>
+          <h2 class="text-4xl font-bold mb-8 text-acrored-blue text-center">What sets AcroRed apart</h2>
+          <p class="text-lg mb-8 text-gray-700 leading-relaxed text-left">AcroRed develops enterprise infrastructure for high performance, resilience, zero trust and continuous operation. Our products cover disaggregated HCI, software-defined storage, offline backup and isolated recovery storage.</p>
+          <p class="text-lg mb-8 text-gray-700 leading-relaxed text-left">Add capacity without downtime and restore VMs in one step. Differential backups reduce network traffic, while immutable snapshots and air-gapped storage protect recovery data.</p>
+          <ul class="space-y-6">
+            <li class="flex items-start">
+              <div class="step-number mr-4">1</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">Flexible host roles in AcroFlex dHCI</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">Hybrid hosts provide compute and storage.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">Compute hosts add processing power.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">C.</span>
+                    <span class="text-gray-700">Storage hosts add capacity.</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">2</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AcroSAN software-defined storage</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">AcroSAN writes each data block to two hosts to reduce write overhead compared with three-copy replication.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">Integrated RAID 5, 6 and 7 improve access speed and fault tolerance.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">C.</span>
+                    <span class="text-gray-700">Depending on the configuration, the system can tolerate three to seven simultaneous disk failures, compared with two for three-copy replication.</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">3</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">Expand without downtime</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">Add any of the three host types or expand storage capacity while services continue to run.</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">4</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">Zero trust access controls</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">Verify identities with two-factor authentication.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">Control access through a secure gateway.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">C.</span>
+                    <span class="text-gray-700">Forward event logs to Syslog and SNMP servers for monitoring.</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">5</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">KeyPro and USB license keys</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">Associate applications that require hardware license keys with virtual machines.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">Keep keys connected during live migration and failover without unplugging or reconnecting them.</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">6</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AcroBK offline backup for VMs</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">AcroBK runs on Linux to reduce exposure to ransomware.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">Only the backup software can access backup data, limiting exposure to external threats.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">C.</span>
+                    <span class="text-gray-700">AcroBK runs within AcroFlex, eliminating the cost of a dedicated backup server.</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">7</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">One-click recovery and two backup modes</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">Restore a VM in a single step.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">A full system backup captures the VM state and disk data so you can return to the exact state at backup time.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">C.</span>
+                    <span class="text-gray-700">A data-only backup saves the VM’s disk contents.</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">8</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AcroBK differential backups</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">Back up only new files and changed portions of existing files to reduce resource use and shorten backup times.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">Reduce bandwidth consumption and disk wear, especially for frequent VM backups.</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">9</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">Backup storage</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">Restrict access to authorized users.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">Use read-only, block-level snapshots to preserve data integrity.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">C.</span>
+                    <span class="text-gray-700">Prevent deletion of immutable snapshots during the retention period.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">D.</span>
+                    <span class="text-gray-700">Send event logs to Syslog and SNMP servers for security audits and compliance reporting.</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">10</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">Isolated recovery storage</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">Restrict access to authorized users.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">Use read-only, block-level snapshots to preserve data integrity.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">C.</span>
+                    <span class="text-gray-700">Prevent deletion of immutable snapshots during the retention period.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">D.</span>
+                    <span class="text-gray-700">Send event logs to Syslog and SNMP servers for security audits and compliance reporting.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">E.</span>
+                    <span class="text-gray-700">The destination retrieves data directly without leaving a record on the source, helping isolate the recovery system.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">F.</span>
+                    <span class="text-gray-700">Air-gap controls block external connections even during backups and support scheduled network access.</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">G.</span>
+                    <span class="text-gray-700">Differential replication uses end-to-end encryption to protect data during off-site transfers.</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section-bg py-20 px-4">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-bold text-acrored-blue mb-6">Perpetual licensing and extended warranty</h2>
+          <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">Buy AcroRed software once and extend your warranty at a competitive rate to keep long-term costs predictable.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 text-center">
+          <div class="bg-white p-8 rounded-2xl shadow-xl feature-card">
+            <img src="../pic/card-pricing.webp" alt="" width="256" height="256" loading="lazy" class="product-card-icon mx-auto">
+            <h3 class="text-xl font-semibold mb-4 text-acrored-blue">CPU-based pricing</h3>
+            <p class="text-gray-700 leading-relaxed">Pay by CPU count with no limit on storage usage.</p>
+          </div>
+          <div class="bg-white p-8 rounded-2xl shadow-xl feature-card">
+            <img src="../pic/card-upgrade.webp" alt="" width="256" height="256" loading="lazy" class="product-card-icon mx-auto">
+            <h3 class="text-xl font-semibold mb-4 text-acrored-blue">Simple license upgrades</h3>
+            <p class="text-gray-700 leading-relaxed">Tell us what you need and we’ll upgrade your license remotely.</p>
+          </div>
+          <div class="bg-white p-8 rounded-2xl shadow-xl feature-card">
+            <img src="../pic/card-procurement.webp" alt="" width="256" height="256" loading="lazy" class="product-card-icon mx-auto">
+            <h3 class="text-xl font-semibold mb-4 text-acrored-blue">One-stop purchasing</h3>
+            <p class="text-gray-700 leading-relaxed">Purchase a complete hyperconverged solution directly from AcroRed.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="contact" class="bg-slate-50 px-4 py-16">
-      <div class="mx-auto max-w-3xl">
-        <h2 class="text-3xl font-bold text-acrored-blue">Talk to AcroRed</h2>
-        <p class="mt-3 text-gray-700">Use the form to prepare a draft in your email app, or email <a class="text-acrored-blue underline" href="mailto:sales@acrored.com">sales@acrored.com</a>.</p>
-        <form id="contactForm" data-subject-template="AcroFlex inquiry from {company}" data-requirements-label="Areas of interest" data-message-label="Message" class="mt-6 space-y-5 rounded-xl border border-gray-200 bg-white p-5 sm:p-8">
-          <div class="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label for="company" class="block font-medium">Company</label>
-              <input id="company" name="company" autocomplete="organization" required class="mt-1 w-full rounded-lg border border-gray-400 px-3 py-2">
-            </div>
-            <div>
-              <label for="contact-person" class="block font-medium">Contact name</label>
-              <input id="contact-person" name="contact" autocomplete="name" required class="mt-1 w-full rounded-lg border border-gray-400 px-3 py-2">
-            </div>
-            <div>
-              <label for="email" class="block font-medium">Email</label>
-              <input id="email" name="email" type="email" autocomplete="email" required class="mt-1 w-full rounded-lg border border-gray-400 px-3 py-2">
-            </div>
-            <div>
-              <label for="phone" class="block font-medium">Phone</label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" class="mt-1 w-full rounded-lg border border-gray-400 px-3 py-2">
-            </div>
+    <section class="py-16 px-4">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-10">Where AcroRed fits</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white shadow-lg rounded-lg p-8 feature-card">
+            <img src="../pic/card-public-health.webp" alt="" width="256" height="256" loading="lazy" class="product-card-icon">
+            <h4 class="text-xl font-semibold mb-2">Government and healthcare</h4>
+            <p>Support HIPAA and FISMA requirements with zero trust access controls. Built-in disaster recovery and immutable snapshots help protect sensitive data and keep services running.</p>
           </div>
-          <fieldset>
-            <legend class="mb-2 font-medium">Areas of interest</legend>
-            <div class="grid gap-2 sm:grid-cols-2">
-              <label><input type="checkbox" name="requirements" value="VMware migration"> VMware migration</label>
-              <label><input type="checkbox" name="requirements" value="Virtual desktops"> Virtual desktops</label>
-              <label><input type="checkbox" name="requirements" value="Cloud storage"> Cloud storage</label>
-              <label><input type="checkbox" name="requirements" value="Backup and recovery"> Backup and recovery</label>
-            </div>
-          </fieldset>
-          <div>
-            <label for="message" class="block font-medium">Message</label>
-            <textarea id="message" name="message" rows="4" class="mt-1 w-full rounded-lg border border-gray-400 px-3 py-2"></textarea>
+          <div class="bg-white shadow-lg rounded-lg p-8 feature-card">
+            <img src="../pic/card-education.webp" alt="" width="256" height="256" loading="lazy" class="product-card-icon">
+            <h4 class="text-xl font-semibold mb-2">Research and education</h4>
+            <p>Create isolated virtual data centers and reclaim resources when projects end. GPU virtualization lets research teams share costly hardware for AI, machine learning and other demanding workloads.</p>
           </div>
-          <button type="submit" class="rounded-lg bg-acrored-blue px-6 py-3 font-bold text-white hover:bg-blue-800">Open email draft</button>
-        </form>
+          <div class="bg-white shadow-lg rounded-lg p-8 feature-card">
+            <img src="../pic/card-msp.webp" alt="" width="256" height="256" loading="lazy" class="product-card-icon">
+            <h4 class="text-xl font-semibold mb-2">Enterprises and managed service providers</h4>
+            <p>Manage multiple tenants and automate deployment through APIs. Providers can brand cloud services as their own and track usage for billing.</p>
+          </div>
+        </div>
       </div>
     </section>
-  </main>
+
+    <section class="hero-gradient text-white py-20">
+      <div class="max-w-4xl mx-auto text-center px-4">
+        <h2 class="text-4xl font-bold mb-6">Ready to explore disaggregated infrastructure?</h2>
+        <p class="text-xl mb-12 leading-relaxed">Talk to our team about your infrastructure and deployment plans.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#contact" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
+            <img src="../pic/contact.svg" alt="" width="44" height="44" class="action-icon">
+            Contact us
+          </a>
+          <a href="get_spec.html" class="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white hover:text-acrored-blue transition-colors text-lg inline-flex items-center justify-center">
+            <img src="../pic/technical-info.svg" alt="" width="44" height="44" class="action-icon">
+            Request technical information
+          </a>
+        </div>
+      </div>
+    </section>
+  <section id="contact" class="py-20 px-4 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-acrored-blue mb-6">Contact us</h2>
+        <p class="text-xl text-gray-600 leading-relaxed">Complete the form to open a draft, then send it from your email app.</p>
+        <p class="mt-3 text-gray-700">You can also email <a href="mailto:sales@acrored.com" class="text-acrored-blue underline">sales@acrored.com</a>.</p>
+      </div>
+      <form id="contactForm" data-subject-template="AcroFlex inquiry from {company}" data-requirements-label="Areas of interest" data-message-label="Message" class="bg-gray-50 p-8 rounded-2xl shadow-xl">
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label for="company" class="block text-sm font-medium text-gray-700 mb-2">Company</label>
+            <input type="text" id="company" name="company" autocomplete="organization" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="contact-person" class="block text-sm font-medium text-gray-700 mb-2">Contact name</label>
+            <input type="text" id="contact-person" name="contact" autocomplete="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="mobile" class="block text-sm font-medium text-gray-700 mb-2">Mobile</label>
+            <input type="tel" id="mobile" name="mobile" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 mb-2">Areas of interest (select all that apply)</label>
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="Server virtualization (VMs)" class="mr-2">
+              Server virtualization (VMs)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="Virtual desktops (VDI)" class="mr-2">
+              Virtual desktops (VDI)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="Intelligent desktops (IDV) with 3D graphics and offline access" class="mr-2">
+              Intelligent desktops (IDV) with 3D graphics and offline access
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="VM-level backup" class="mr-2">
+              VM-level backup
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="iSCSI storage" class="mr-2">
+              iSCSI storage
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="NAS storage" class="mr-2">
+              NAS storage
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="Isolated recovery storage" class="mr-2">
+              Isolated recovery storage
+            </label>
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+          <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent resize-vertical" placeholder="Tell us about your requirements."></textarea>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="bg-acrored-blue text-white font-bold px-8 py-4 rounded-lg hover:bg-acrored-light-blue transition-colors">Open email draft</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
 
   <footer class="site-footer">
     <div>
-            <p>AcroRed Technologies, Inc.</p>
-      <p>Taoyuan, Taiwan · <a href="tel:+88633527678">+886 3 352 7678</a></p>
+            <div>
+        <p>11F-3, No. 99, Sec. 1, Nankan Rd., Luzhu Dist., Taoyuan City, Taiwan</p>
+        <p>Phone <a href="tel:+88633527678">+886 3 352 7678</a></p>
+      </div>
+      <p>&copy; 2007-2025 AcroRed Technologies, Inc. All rights reserved.</p>
           </div>
   </footer>
 
   <dialog id="videoModal" aria-labelledby="video-title" class="rounded-xl bg-slate-900 p-4 text-white">
     <div class="flex items-center justify-between gap-3 pb-3">
-      <h2 id="video-title" class="font-semibold">AcroFlex architecture</h2>
+      <h2 id="video-title" class="font-semibold">AcroFlex disaggregated HCI architecture</h2>
       <form method="dialog"><button type="submit" class="rounded border border-white px-3 py-2" autofocus>Close video</button></form>
     </div>
     <video id="modalVideo" data-src="../pic/expansion.mp4" controls preload="none" playsinline poster="../pic/expansion.png"></video>

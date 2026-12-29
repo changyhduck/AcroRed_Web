@@ -11,7 +11,6 @@
   <meta property="og:description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇">
   <meta property="og:type" content="website">
   <script src="https://cdn.tailwindcss.com/"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <script>
     tailwind.config = {
       theme: {
@@ -24,68 +23,9 @@
       }
     }
   </script>
-  <style>
-    /* 影片放大 modal 樣式 */
-    .modal-bg {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.8);
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-video {
-      max-width: 90vw;
-      max-height: 80vh;
-      border-radius: 1rem;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
-      background: #000;
-    }
-    .feature-card:hover {
-      transform: translateY(-5px);
-      transition: transform 0.3s ease;
-    }
-    .comparison-table th, .comparison-table td {
-      border: 1px solid #e5e7eb;
-      padding: 1rem;
-      text-align: center;
-    }
-    .comparison-table .highlight {
-      background-color: #eff6ff;
-      font-weight: 600;
-    }
-    .comparison-table .fa-check-circle {
-      color: #10b981;
-    }
-    .comparison-table .fa-times-circle {
-      color: #ef4444;
-    }
-    .hero-gradient {
-      background: #416ACE;
-    }
-    .section-bg {
-      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-    }
-    .step-number {
-      background: linear-gradient(135deg, #3b82f6, #1e3a8a);
-      box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
-    }
-    .download-btn {
-      background: linear-gradient(135deg, #10b981, #059669);
-      transition: all 0.3s ease;
-    }
-    .download-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
-    }
-    /* 下拉選單加上scroll bar，避免超過螢幕高度 */
-    #dropdown,
-    #solutions-dropdown {
-      max-height: 60vh;
-      overflow-y: auto;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/cloud-computing.css">
+  <script src="assets/js/cloud-computing.js" defer></script>
   <!-- site:assets -->
   <link rel="canonical" href="https://www.acrored.com/backup.html">
   <link rel="alternate" hreflang="zh-Hant" href="https://www.acrored.com/backup.html">
@@ -169,240 +109,146 @@
   <main>
     <section class="pt-10 pb-20 px-4 bg-white">
       <div class="max-w-7xl mx-auto">
-        <div class="text-center mb-16">
-          <h2 class="text-acrored-blue text-5xl font-bold mb-6 leading-tight">資料保全</h2>
-          <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">瑞紅科技之資料保全軟體：AcroBK，它完全整合於AcroFlex系統內，不需要額外的主機、虛擬機器和作業系統來執行備份工作。</p>
-          <div class="mt-8 flex justify-center">
-            <div class="flex flex-col items-center w-full">
-              <video id="mainBKVideo" src="pic/bk_struct.mp4" autoplay muted loop playsinline class="h-auto rounded-lg shadow-lg cursor-pointer" style="width: 70%;background:#000;" poster="pic/bk_struct.png" onclick="openBKVideoModal()"></video>
-              <div class="text-xs text-gray-500 mt-2 text-center w-full">影片自動播放（靜音循環）<br>點選影片可放大播放</div>
-            </div>
-            <!-- 影片放大 Modal -->
-            <div id="bkVideoModal" class="modal-bg" style="display:none;">
-              <video id="modalBKVideo" src="pic/bk_struct.mp4" controls autoplay loop class="modal-video" poster="pic/bk_struct.png"></video>
-            </div>
-  <script>
-    function openBKVideoModal() {
-      var modal = document.getElementById('bkVideoModal');
-      var modalVideo = document.getElementById('modalBKVideo');
-      modal.style.display = 'flex';
-      modalVideo.currentTime = 0;
-      modalVideo.play();
-    }
-    window.addEventListener('DOMContentLoaded', function() {
-      var modal = document.getElementById('bkVideoModal');
-      if (modal) {
-        modal.addEventListener('click', function(e) {
-          if (e.target === this) {
-            this.style.display = 'none';
-            var modalVideo = document.getElementById('modalBKVideo');
-            modalVideo.pause();
-          }
-        });
-      }
-    });
-  </script>
-          </div>
-        </div>
-        <div class="grid md:grid-cols-2 gap-8">
-          <a href="#snapshot" class="block h-full">
-            <div class="feature-card bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
-              <div class="animate-float">
-                <i class="fas fa-camera text-4xl text-blue-600 mb-6"></i>
-              </div>
-              <h3 class="text-xl font-semibold mb-3 text-acrored-blue">快照和排程快照</h3>
-              <p class="text-gray-700 flex-grow">AcroBK的快照和排程快照軟體提供虛擬機器等級的快照，並具備全系統快照、不可變快照、快照壽命管理等進階功能，讓使用者免於勒索病毒和駭客的威脅。</p>
-            </div>
+        <div class="text-center mb-10">
+          <h1 class="text-3xl sm:text-5xl font-bold mb-5 text-acrored-blue">資料保全</h1>
+          <p class="text-lg sm:text-xl text-gray-700 max-w-4xl mx-auto leading-relaxed">瑞紅科技之資料保全軟體：AcroBK，它完全整合於AcroFlex系統內，不需要額外的主機、虛擬機器和作業系統來執行備份工作。</p>
+          <a class="cloud-preview inline-block mt-6 px-6" href="pic/bk_struct.mp4" data-title="AcroBK 資料保全架構" aria-haspopup="dialog">
+            <span><b aria-hidden="true">▶</b>觀看 AcroBK 架構影片</span>
           </a>
-          <a href="#backup" class="block h-full">
-            <div class="feature-card bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
-              <div class="animate-float">
-                <i class="fas fa-save text-4xl text-green-600 mb-6"></i>
-              </div>
-              <h3 class="text-xl font-semibold mb-3 text-acrored-blue">備份和排程備份</h3>
-              <p class="text-gray-700 flex-grow">AcroBK的備份和排程備份軟體提供虛擬機器等級的備份，並具備離線備份、備份同時快照等功能，是使用者面對勒索病毒的最後一道防線。</p>
-            </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <a class="cloud-card feature-card bg-gradient-to-br" href="#snapshot">
+            <img class="product-card-icon" width="256" height="256" src="pic/backup-snapshot.webp" alt="">
+            <h2>快照和排程快照 <span>不可變快照</span></h2>
+            <p>AcroBK的快照和排程快照軟體提供虛擬機器等級的快照，並具備全系統快照、不可變快照、快照壽命管理等進階功能，讓使用者免於勒索病毒和駭客的威脅。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="cloud-card feature-card bg-gradient-to-br" href="#backup">
+            <img class="product-card-icon" width="256" height="256" src="pic/backup-offline.webp" alt="">
+            <h2>備份和排程備份 <span>離線備份</span></h2>
+            <p>AcroBK的備份和排程備份軟體提供虛擬機器等級的備份，並具備離線備份、備份同時快照等功能，是使用者面對勒索病毒的最後一道防線。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
           </a>
         </div>
       </div>
     </section>
 
-    <section id="snapshot" class="py-20 px-4 section-bg">
-      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-        <div>
-          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">快照和排程快照</h2>
-          <p class="text-lg mb-8 text-gray-700 leading-relaxed">本功能整合於AcroFlex系統上，不需要任何其他設備支援，並且操作介面也完成整合於AcroFlex的AcroFlex HCI Administrator軟體上，使用者可以直接管理，不需要跳到其他管理介面。</p>
-          <ul class="space-y-6">
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">不可變快照</h4>
-                  <p class="text-gray-700">不可變快照是防護勒索病毒和駭客的最佳解決方案。使用者可以設定快照為不可變快照，該快照再不可變期間內不可以被刪除或修改，包含AcroFlex超融合系統不能被移除(摧毀整個AcroFlex)。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">全系統快照</h4>
-                <p class="text-gray-700">AcroBK支援將虛擬機器的CPU暫存器、主記憶體、GPU記憶體和所有磁碟機同時快照的功能，讓虛擬機器可以回到快照時的執行狀態；例如、虛擬機器播放影片到50秒，透過AcroBK快照，然後復原虛擬機器到該快照，該虛擬機器可以從50秒繼續播放影片。全系統快照適合快照資料庫系統，讓資料庫系統沒有任何毀損的風險。當然、AcroBK也支援只快照虛擬磁碟機。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">快照壽命管理</h4>
-                <p class="text-gray-700">採用壽命方式自動管理快照。當快照壽命終結時，該快照會被自動移除，以維持儲存空間使用率。</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
-          <video id="mainSnapshotVideo" src="pic/snapshot.mp4" autoplay muted loop playsinline class="max-w-full h-auto rounded-lg cursor-pointer" style="background:#000;" poster="pic/snapshot.png" onclick="openSnapshotVideoModal()"></video>
-          <div class="text-xs text-gray-500 mt-2 text-center w-full">影片自動播放（靜音循環）<br>點選影片可放大播放</div>
-          <!-- 影片放大 Modal -->
-          <div id="snapshotVideoModal" class="modal-bg" style="display:none;">
-            <video id="modalSnapshotVideo" src="pic/snapshot.mp4" controls autoplay loop class="modal-video" poster="pic/snapshot.png"></video>
+    <section id="snapshot" class="cloud-solution section-bg">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2>快照和排程快照</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">本功能整合於AcroFlex系統上，不需要任何其他設備支援，並且操作介面也完成整合於AcroFlex的AcroFlex HCI Administrator軟體上，使用者可以直接管理，不需要跳到其他管理介面。</p>
           </div>
-  <script>
-    function openSnapshotVideoModal() {
-      var modal = document.getElementById('snapshotVideoModal');
-      var modalVideo = document.getElementById('modalSnapshotVideo');
-      modal.style.display = 'flex';
-      modalVideo.currentTime = 0;
-      modalVideo.play();
-    }
-    window.addEventListener('DOMContentLoaded', function() {
-      var modal = document.getElementById('snapshotVideoModal');
-      if (modal) {
-        modal.addEventListener('click', function(e) {
-          if (e.target === this) {
-            this.style.display = 'none';
-            var modalVideo = document.getElementById('modalSnapshotVideo');
-            modalVideo.pause();
-          }
-        });
-      }
-    });
-  </script>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/snapshot.mp4" data-title="快照和排程快照示範" aria-haspopup="dialog">
+              <img src="pic/snapshot.png" alt="" loading="lazy">
+              <span><b aria-hidden="true">▶</b>播放快照和排程快照示範</span>
+            </a>
+          </div>
         </div>
+        <ol class="cloud-features">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">不可變快照</h3>
+                <p class="text-gray-700">不可變快照是防護勒索病毒和駭客的最佳解決方案。使用者可以設定快照為不可變快照，該快照再不可變期間內不可以被刪除或修改，包含AcroFlex超融合系統不能被移除(摧毀整個AcroFlex)。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">全系統快照</h3>
+              <p class="text-gray-700">AcroBK支援將虛擬機器的CPU暫存器、主記憶體、GPU記憶體和所有磁碟機同時快照的功能，讓虛擬機器可以回到快照時的執行狀態；例如、虛擬機器播放影片到50秒，透過AcroBK快照，然後復原虛擬機器到該快照，該虛擬機器可以從50秒繼續播放影片。全系統快照適合快照資料庫系統，讓資料庫系統沒有任何毀損的風險。當然、AcroBK也支援只快照虛擬磁碟機。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">快照壽命管理</h3>
+              <p class="text-gray-700">採用壽命方式自動管理快照。當快照壽命終結時，該快照會被自動移除，以維持儲存空間使用率。</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section id="backup" class="py-20 px-4 bg-white">
-      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-        <div>
-          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">備份和排程備份</h2>
-          <p class="text-lg mb-8 text-gray-700 leading-relaxed">本功能整合於AcroFlex系統上，不需要任何其他設備支援，並且操作介面也完成整合於AcroFlex的AcroFlex HCI Administrator軟體上，使用者可以直接管理，不需要跳到其他管理介面。</p>
-          <ul class="space-y-6">
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">虛擬機器等級之備份軟體</h4>
-                <p class="text-gray-700">AcroBK針對虛擬機器大檔案，並且每日修改小部分的特性設計之虛擬機器等級備份，提供快速節省空間的備份。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">安全離線備份</h4>
-                <p class="text-gray-700">AcroBK是離線備份軟體，提供以下兩項特性：</p>
-                <div class="ml-6">
-                  <ol class="list-decimal list-outside mt-2 space-y-1 text-gray-700 pl-0">
-                    <li>備份軟體執行在AcroFlex的作業系統下，不安裝於另一個作業系統上，直接隔離於網路環境之外。</li>
-                    <li>備份資料只能透過AcroFlex HCI Administrator遠端操作，不能直接存取備份資料，避免被勒索病毒加密。</li>
-                  </ol>
-                </div>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">一鍵復原，簡單快速</h4>
-                <p class="text-gray-700">AcroBK完全備份虛擬機器的任何資料，備份資料可以被一鍵復原為虛擬機器。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">二種備份模式</h4>
-                <p class="text-gray-700">AcroBK提供2種備份模式：</p>
-                <div class="ml-6">
-                  <ol class="list-decimal list-outside mt-2 space-y-1 text-gray-700 pl-0">
-                    <li>全系統模式：安全可靠，可以支援linux Database備份，保證可以復原。</li>
-                    <li>資料模式：快速省空間，可以無縫備份虛擬機器，並且節省儲存空間。</li>
-                  </ol>
-                </div>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">差異備份，節省網路資源和延長磁碟壽命</h4>
-                <p class="text-gray-700">僅備份檔案差異部份和新增檔案，大幅節省資源和縮短備份時間，同時降低頻寬使用、延長磁碟壽命：尤其適合備份虛擬機器之資料。</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
-          <video id="mainAcrobkVideo" src="pic/acrobk.mp4" autoplay muted loop playsinline class="max-w-full h-auto rounded-lg cursor-pointer" style="background:#000;" poster="pic/acrobk.png" onclick="openAcrobkVideoModal()"></video>
-          <div class="text-xs text-gray-500 mt-2 text-center w-full">影片自動播放（靜音循環）<br>點選影片可放大播放</div>
-          <!-- 影片放大 Modal -->
-          <div id="acrobkVideoModal" class="modal-bg" style="display:none;">
-            <video id="modalAcrobkVideo" src="pic/acrobk.mp4" controls autoplay loop class="modal-video" poster="pic/acrobk.png"></video>
+    <section id="backup" class="cloud-solution bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2>備份和排程備份</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">本功能整合於AcroFlex系統上，不需要任何其他設備支援，並且操作介面也完成整合於AcroFlex的AcroFlex HCI Administrator軟體上，使用者可以直接管理，不需要跳到其他管理介面。</p>
           </div>
-  <script>
-    function openAcrobkVideoModal() {
-      var modal = document.getElementById('acrobkVideoModal');
-      var modalVideo = document.getElementById('modalAcrobkVideo');
-      modal.style.display = 'flex';
-      modalVideo.currentTime = 0;
-      modalVideo.play();
-    }
-    window.addEventListener('DOMContentLoaded', function() {
-      var modal = document.getElementById('acrobkVideoModal');
-      if (modal) {
-        modal.addEventListener('click', function(e) {
-          if (e.target === this) {
-            this.style.display = 'none';
-            var modalVideo = document.getElementById('modalAcrobkVideo');
-            modalVideo.pause();
-          }
-        });
-      }
-    });
-  </script>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/acrobk.mp4" data-title="備份和排程備份示範" aria-haspopup="dialog">
+              <img src="pic/acrobk.png" alt="" loading="lazy">
+              <span><b aria-hidden="true">▶</b>播放備份和排程備份示範</span>
+            </a>
+          </div>
         </div>
+        <ol class="cloud-features">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">虛擬機器等級之備份軟體</h3>
+              <p class="text-gray-700">AcroBK針對虛擬機器大檔案，並且每日修改小部分的特性設計之虛擬機器等級備份，提供快速節省空間的備份。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">安全離線備份</h3>
+              <p class="text-gray-700">AcroBK是離線備份軟體，提供以下兩項特性：</p>
+              <div class="ml-6">
+                <ol class="list-decimal list-outside mt-2 space-y-1 text-gray-700 pl-0">
+                  <li class="!border-0 !pt-0">備份軟體執行在AcroFlex的作業系統下，不安裝於另一個作業系統上，直接隔離於網路環境之外。</li>
+                  <li class="!border-0 !pt-0">備份資料只能透過AcroFlex HCI Administrator遠端操作，不能直接存取備份資料，避免被勒索病毒加密。</li>
+                </ol>
+              </div>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">一鍵復原，簡單快速</h3>
+              <p class="text-gray-700">AcroBK完全備份虛擬機器的任何資料，備份資料可以被一鍵復原為虛擬機器。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">4</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">二種備份模式</h3>
+              <p class="text-gray-700">AcroBK提供2種備份模式：</p>
+              <div class="ml-6">
+                <ol class="list-decimal list-outside mt-2 space-y-1 text-gray-700 pl-0">
+                  <li class="!border-0 !pt-0">全系統模式：安全可靠，可以支援linux Database備份，保證可以復原。</li>
+                  <li class="!border-0 !pt-0">資料模式：快速省空間，可以無縫備份虛擬機器，並且節省儲存空間。</li>
+                </ol>
+              </div>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">5</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">差異備份，節省網路資源和延長磁碟壽命</h3>
+              <p class="text-gray-700">僅備份檔案差異部份和新增檔案，大幅節省資源和縮短備份時間，同時降低頻寬使用、延長磁碟壽命：尤其適合備份虛擬機器之資料。</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
-  </main>
-
   <section class="hero-gradient text-white py-20">
     <div class="max-w-4xl mx-auto text-center px-4">
       <h2 class="text-4xl font-bold mb-6">您需要最新的虛擬機器備份軟體嗎？</h2>
       <p class="text-xl mb-12 leading-relaxed">立即聯絡瑞紅科技，我們將為您提供專業諮詢與導入服務。</p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a href="#contact" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
-          <i class="fas fa-envelope mr-3"></i>
+          <img class="action-icon" src="pic/contact.svg" alt="" width="44" height="44">
           聯絡我們
         </a>
         <a href="get_spec.html" class="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white hover:text-acrored-blue transition-colors text-lg inline-flex items-center justify-center">
-          <i class="fas fa-file-alt mr-3"></i>
+          <img class="action-icon" src="pic/technical-info.svg" alt="" width="44" height="44">
           索取技術資料
         </a>
       </div>
@@ -415,7 +261,7 @@
         <h2 class="text-4xl font-bold text-acrored-blue mb-6">聯絡我們</h2>
         <p class="text-xl text-gray-600 leading-relaxed">請填寫以下表單，我們將盡快回覆您的資料保全需求。</p>
       </div>
-      <form id="contactForm" data-subject-template="{company}的資料保全需求" data-requirements-label="客戶需求" data-message-label="額外訊息" class="bg-gray-50 p-8 rounded-2xl shadow-xl">
+      <form id="contactForm" data-subject-template="{company}的資料保全需求" data-requirements-label="客戶需求" data-message-label="額外訊息" class="bg-gray-50 p-5 sm:p-8 rounded-2xl shadow-xl">
         <div class="grid md:grid-cols-2 gap-6 mb-6">
           <div>
             <label for="company" class="block text-sm font-medium text-gray-700 mb-2">客戶名稱</label>
@@ -481,6 +327,7 @@
       </form>
     </div>
   </section>
+  </main>
 
   <footer class="site-footer">
     <div>
@@ -489,46 +336,13 @@
           </div>
   </footer>
 
-  <!-- Modal -->
-  <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
-    <!-- 舊圖片modal已移除，改用影片modal互動 -->
-  </div>
-
-  <!-- Snapshot Modal -->
-  <div id="snapshotModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
-    <!-- 舊圖片modal已移除，改用影片modal互動 -->
-  </div>
-
-  <script>
-    function openModal() {
-      document.getElementById('imageModal').classList.remove('hidden');
-    }
-
-    function closeModal() {
-      document.getElementById('imageModal').classList.add('hidden');
-    }
-
-    function openSnapshotModal() {
-      document.getElementById('snapshotModal').classList.remove('hidden');
-    }
-
-    function closeSnapshotModal() {
-      document.getElementById('snapshotModal').classList.add('hidden');
-    }
-
-    // Modal backdrop click to close
-    document.getElementById('imageModal').addEventListener('click', function(e) {
-      if (e.target === this) {
-        closeModal();
-      }
-    });
-
-    document.getElementById('snapshotModal').addEventListener('click', function(e) {
-      if (e.target === this) {
-        closeSnapshotModal();
-      }
-    });
-
-  </script>
+  <dialog id="cloud-media" aria-labelledby="cloud-media-title">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="cloud-media-title" class="font-semibold"></h2>
+      <form method="dialog"><button aria-label="關閉視窗" autofocus>×</button></form>
+    </div>
+    <img alt="" hidden>
+    <video controls playsinline preload="none" hidden></video>
+  </dialog>
 </body>
 </html>

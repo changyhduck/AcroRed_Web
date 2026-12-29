@@ -77,6 +77,10 @@ html:has(#migration-dialog[open]) { overflow: hidden; }
   object-fit: contain;
   margin-block: -.35rem 1rem;
 }
+@media (width >= 64rem) {
+  #products .feature-card { padding-inline: clamp(1rem, 1.8vw, 1.5rem); }
+  #products h3 { min-height: 2lh; }
+}
 .comparison-table th, .comparison-table td {
   border: 1px solid #e5e7eb;
   padding: 0.5rem; /* 原本是1rem，改為0.5rem以縮小間距 */
@@ -94,6 +98,17 @@ html:has(#migration-dialog[open]) { overflow: hidden; }
 }
 .hero-gradient {
   background: #416ACE;
+}
+.hero-gradient .action-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  margin-inline-end: .8rem;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / 30%));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .action-icon { transition: transform .2s ease; }
+  .hero-gradient a:is(:hover, :focus-visible) .action-icon { transform: translateY(-2px); }
 }
 .section-bg {
   background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);

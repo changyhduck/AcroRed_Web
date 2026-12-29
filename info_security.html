@@ -10,7 +10,6 @@
   <meta property="og:description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇。">
   <meta property="og:type" content="website">
   <script src="https://cdn.tailwindcss.com/"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <script>
     tailwind.config = {
       theme: {
@@ -23,68 +22,9 @@
       }
     }
   </script>
-  <style>
-    /* 影片放大 modal 樣式 */
-    .modal-bg {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(0,0,0,0.8);
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-video {
-      max-width: 90vw;
-      max-height: 80vh;
-      border-radius: 1rem;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
-      background: #000;
-    }
-    .feature-card:hover {
-      transform: translateY(-5px);
-      transition: transform 0.3s ease;
-    }
-    .comparison-table th, .comparison-table td {
-      border: 1px solid #e5e7eb;
-      padding: 1rem;
-      text-align: center;
-    }
-    .comparison-table .highlight {
-      background-color: #eff6ff;
-      font-weight: 600;
-    }
-    .comparison-table .fa-check-circle {
-      color: #10b981;
-    }
-    .comparison-table .fa-times-circle {
-      color: #ef4444;
-    }
-    .hero-gradient {
-      background: #416ACE;
-    }
-    .section-bg {
-      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-    }
-    .step-number {
-      background: linear-gradient(135deg, #3b82f6, #1e3a8a);
-      box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
-    }
-    .download-btn {
-      background: linear-gradient(135deg, #10b981, #059669);
-      transition: all 0.3s ease;
-    }
-    .download-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
-    }
-    /* 下拉選單加上scroll bar，避免超過螢幕高度 */
-    #dropdown,
-    #solutions-dropdown {
-      max-height: 60vh;
-      overflow-y: auto;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/cloud-computing.css">
+  <script src="assets/js/cloud-computing.js" defer></script>
   <!-- site:assets -->
   <link rel="stylesheet" href="assets/css/navigation.css">
   <link rel="stylesheet" href="assets/css/languages.css">
@@ -95,10 +35,6 @@
   <!-- /site:assets -->
 </head>
 <body class="site-theme min-h-screen flex flex-col bg-gray-50 text-gray-800">
-  <!-- 影片放大 Modal -->
-  <div id="videoModal" class="modal-bg" style="display:none;">
-    <video id="modalVideo" src="pic/sec_solution.mp4" controls autoplay loop class="modal-video" poster="pic/sec_solution.png"></video>
-  </div>
   <header class="site-header">
     <div class="site-header-inner">
       <a class="site-brand" href="index.html" aria-label="瑞紅科技首頁">
@@ -164,192 +100,186 @@
       </nav>
     </div>
   </header>
-  <main class="bg-white">
-    <section class="py-16 px-4">
-      <div class="max-w-5xl mx-auto">
-        <h1 class="text-4xl font-bold text-acrored-blue mb-8 text-center">資安解決方案</h1>
-        <p class="text-xl text-gray-700 mb-8 leading-relaxed text-center">瑞紅科技推出以「復原」為核心的資安解決方案，作為企業資訊安全的最後一道防線，確保營運不中斷、資料完整可還原。</p>
-        <h2 class="text-2xl font-semibold text-acrored-blue mb-4 text-center">本解決方案整合組件</h2>
-  <ul class="space-y-3 mb-8">
-    <li class="flex items-start">
-      <div class="flex-shrink-0 w-8 h-8 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
-        <span class="text-white font-bold text-sm">1</span>
-      </div>
-      <div>
-        <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AcroFlex</h4>
-  <ul class="space-y-1 mt-2">
-          <li class="flex items-start">
-            <span class="text-acrored-blue font-semibold mr-2">(1).</span>
-            <span class="text-gray-700">非聚合式超融合主雲，提供彈性、可靠的雲基礎架構</span>
-          </li>
-        </ul>
-      </div>
-    </li>
-    <li class="flex items-start">
-      <div class="flex-shrink-0 w-8 h-8 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
-        <span class="text-white font-bold text-sm">2</span>
-      </div>
-      <div>
-        <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AcroBK</h4>
-        <ul class="space-y-2 mt-2">
-          <li class="flex items-start">
-            <span class="text-acrored-blue font-semibold mr-2">(1).</span>
-            <span class="text-gray-700">虛擬機器等級的快照、排程快照、備份與排程備份</span>
-          </li>
-          <li class="flex items-start">
-            <span class="text-acrored-blue font-semibold mr-2">(2).</span>
-            <span class="text-gray-700">內建兩種備份復原模式</span>
-          </li>
-          <li class="flex items-start">
-            <span class="text-acrored-blue font-semibold mr-2">(3).</span>
-            <span class="text-gray-700">支援一鍵復原，加速災後恢復</span>
-          </li>
-        </ul>
-      </div>
-    </li>
-    <li class="flex items-start">
-      <div class="flex-shrink-0 w-8 h-8 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
-        <span class="text-white font-bold text-sm">3</span>
-      </div>
-      <div>
-        <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AcroNAS儲存器</h4>
-        <ul class="space-y-2 mt-2">
-          <li class="flex items-start">
-            <span class="text-acrored-blue font-semibold mr-2">(1).</span>
-            <span class="text-gray-700">區塊等級快照保護</span>
-          </li>
-          <li class="flex items-start">
-            <span class="text-acrored-blue font-semibold mr-2">(2).</span>
-            <span class="text-gray-700">不可變快照，防止惡意刪改</span>
-          </li>
-        </ul>
-      </div>
-    </li>
-    <li class="flex items-start">
-      <div class="flex-shrink-0 w-8 h-8 bg-acrored-blue rounded-full flex items-center justify-center mr-4">
-        <span class="text-white font-bold text-sm">4</span>
-      </div>
-      <div>
-        <h4 class="text-lg font-semibold mb-1 text-acrored-blue">避風港儲存器</h4>
-        <ul class="space-y-2 mt-2">
-          <li class="flex items-start">
-            <span class="text-acrored-blue font-semibold mr-2">(1).</span>
-            <span class="text-gray-700">差異備份</span>
-          </li>
-          <li class="flex items-start">
-            <span class="text-acrored-blue font-semibold mr-2">(2).</span>
-            <span class="text-gray-700">加密異地備份</span>
-          </li>
-          <li class="flex items-start">
-            <span class="text-acrored-blue font-semibold mr-2">(3).</span>
-            <span class="text-gray-700">目的端讀取(B拉A)機制，建立資安斷點</span>
-          </li>
-          <li class="flex items-start">
-            <span class="text-acrored-blue font-semibold mr-2">(4).</span>
-            <span class="text-gray-700">AirGap等級隔離防護，阻斷外部攻擊路徑</span>
-          </li>
-          <li class="flex items-start">
-            <span class="text-acrored-blue font-semibold mr-2">(5).</span>
-            <span class="text-gray-700">稽核和合規性：事件紀錄回報至Syslog和SNMP伺服器，協助製作資安稽核報表，符合法規要求</span>
-          </li>
-        </ul>
-      </div>
-    </li>
-  </ul>
-        <h2 class="text-2xl font-semibold text-acrored-blue mb-4 text-center">本解決方案之價值</h2>
-        <div class="bg-white p-6 rounded-xl shadow mb-8 text-center">
-          <p class="text-lg text-gray-700">在駭客入侵與勒索病毒肆虐的環境下，瑞紅科技的資安解決方案能確保企業始終保留一份「必定可復原」的資料，成為營運持續的最後防線與保障。</p>
-        </div>
-        <h2 class="text-2xl font-semibold text-acrored-blue mb-4 text-center">資安解決方案之架構圖</h2>
-        <div class="flex flex-col md:flex-row gap-8 mb-12 justify-center items-center">
-          <div class="flex flex-col items-center">
-            <div class="bg-white rounded-2xl shadow-xl flex justify-center items-center" style="aspect-ratio: 16/9; background: #fff; border-radius: 1rem; overflow: hidden;">
-              <video src="pic/sec_solution.mp4" autoplay loop muted poster="pic/sec_solution.png" class="object-contain w-full h-full cursor-pointer" onclick="openVideoModal('pic/sec_solution.mp4', 'pic/sec_solution.png')"></video>
-            </div>
-            <div class="w-full text-center mt-4 mb-8">
-              <span class="text-gray-500 text-base">影片自動播放（靜音循環）點選影片可放大播放</span>
-            </div>
+  <main>
+    <section class="pt-10 pb-20 px-4">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-10">
+          <h1 class="text-3xl sm:text-5xl font-bold mb-5 text-acrored-blue">資安解決方案</h1>
+          <p class="text-lg sm:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">瑞紅科技推出以「復原」為核心的資安解決方案，作為企業資訊安全的最後一道防線，確保營運不中斷、資料完整可還原。</p>
+          <div class="mt-6 flex flex-col sm:flex-row justify-center gap-3">
+            <a href="#components" class="bg-acrored-blue rounded-lg px-6 py-3 font-bold hover:bg-blue-800">了解整合組件</a>
+            <a href="#security-videos" class="rounded-lg border border-acrored-blue px-6 py-3 font-bold text-acrored-blue hover:bg-blue-50">觀看方案影片</a>
           </div>
         </div>
-        <h2 class="text-2xl font-semibold text-acrored-blue mb-4 text-center">從5大構面檢視企業資安管控</h2>
-        <div class="flex flex-col md:flex-row gap-8 mb-12 justify-center items-center">
-          <div class="flex flex-col items-center">
-            <div class="bg-white rounded-2xl shadow-xl flex justify-center items-center" style="aspect-ratio: 16/9; background: #fff; border-radius: 1rem; overflow: hidden;">
-              <video src="pic/sec_5_view.mp4" autoplay loop muted poster="pic/sec_5_view.png" class="object-contain w-full h-full cursor-pointer" onclick="openVideoModal('pic/sec_5_view.mp4', 'pic/sec_5_view.png')"></video>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <a class="cloud-card feature-card bg-gradient-to-br" href="cloud_computing.html#host-cloud">
+            <img class="product-card-icon" src="pic/product-cloud-computing.webp" width="256" height="256" alt="">
+            <h2>AcroFlex</h2>
+            <p>以非聚合式超融合架構執行虛擬機器，分別擴充運算與儲存資源。</p>
+            <span class="cloud-more">查看產品 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="cloud-card feature-card bg-gradient-to-br" href="backup.html">
+            <img class="product-card-icon" src="pic/backup-offline.webp" width="256" height="256" alt="">
+            <h2>AcroBK</h2>
+            <p>排程執行虛擬機器快照與備份，需要時一鍵復原。</p>
+            <span class="cloud-more">查看產品 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="cloud-card feature-card bg-gradient-to-br" href="cloud_storage.html#nas">
+            <img class="product-card-icon" src="pic/product-cloud-storage.webp" width="256" height="256" alt="">
+            <h2>AcroNAS儲存器</h2>
+            <p>透過區塊級快照保留資料版本，防止快照遭惡意刪改。</p>
+            <span class="cloud-more">查看產品 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="cloud-card feature-card bg-gradient-to-br" href="cloud_storage.html#airgap">
+            <img class="product-card-icon" src="pic/product-backup.webp" width="256" height="256" alt="">
+            <h2>避風港儲存器</h2>
+            <p>結合異地加密備份與 AirGap 隔離，保護異地備份資料。</p>
+            <span class="cloud-more">查看產品 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="components" class="cloud-solution section-bg">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-acrored-blue mb-10">本解決方案整合組件</h2>
+        <ol class="cloud-features">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-xl font-semibold text-acrored-blue mb-3">AcroFlex</h3>
+              <ul class="list-disc pl-5 space-y-2 text-gray-700 marker:text-acrored-light-blue">
+                <li>非聚合式超融合主雲，提供彈性、可靠的雲基礎架構</li>
+              </ul>
             </div>
-            <div class="w-full text-center mt-4 mb-8">
-              <span class="text-gray-500 text-base">影片自動播放（靜音循環）點選影片可放大播放</span>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-xl font-semibold text-acrored-blue mb-3">AcroBK</h3>
+              <ul class="list-disc pl-5 space-y-2 text-gray-700 marker:text-acrored-light-blue">
+                <li>虛擬機器等級的快照、排程快照、備份與排程備份</li>
+                <li>內建兩種備份復原模式</li>
+                <li>支援一鍵復原，加速災後恢復</li>
+              </ul>
             </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-xl font-semibold text-acrored-blue mb-3">AcroNAS儲存器</h3>
+              <ul class="list-disc pl-5 space-y-2 text-gray-700 marker:text-acrored-light-blue">
+                <li>區塊等級快照保護</li>
+                <li>不可變快照，防止惡意刪改</li>
+              </ul>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">4</span>
+            <div>
+              <h3 class="text-xl font-semibold text-acrored-blue mb-3">避風港儲存器</h3>
+              <ul class="list-disc pl-5 space-y-2 text-gray-700 marker:text-acrored-light-blue">
+                <li>差異備份</li>
+                <li>加密異地備份</li>
+                <li>目的端讀取(B拉A)機制，建立資安斷點</li>
+                <li>AirGap等級隔離防護，阻斷外部攻擊路徑</li>
+                <li>稽核和合規性：事件紀錄回報至Syslog和SNMP伺服器，協助製作資安稽核報表，符合法規要求</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="security-videos" class="cloud-solution bg-white">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-3xl font-bold text-center text-acrored-blue mb-5">本解決方案之價值</h2>
+        <p class="text-lg text-gray-700 text-center max-w-3xl mx-auto mb-10">在駭客入侵與勒索病毒肆虐的環境下，瑞紅科技的資安解決方案能確保企業始終保留一份「必定可復原」的資料，成為營運持續的最後防線與保障。</p>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/sec_solution.mp4" data-title="資安解決方案之架構圖" aria-haspopup="dialog">
+              <img src="pic/sec_solution.png" alt="" loading="lazy">
+              <span><b aria-hidden="true">▶</b>資安解決方案之架構圖</span>
+            </a>
+          </div>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/sec_5_view.mp4" data-title="從5大構面檢視企業資安管控" aria-haspopup="dialog">
+              <img src="pic/sec_5_view.png" alt="" loading="lazy">
+              <span><b aria-hidden="true">▶</b>從5大構面檢視企業資安管控</span>
+            </a>
           </div>
         </div>
-        <section class="hero-gradient text-white py-20">
-          <div class="max-w-4xl mx-auto text-center px-4">
-            <h2 class="text-4xl font-bold mb-6">您需要最安全的資安解決方案嗎?</h2>
-            <p class="text-xl mb-12 leading-relaxed">立即聯絡瑞紅科技，我們將為您提供專業諮詢與導入服務。</p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-              <a href="#contact" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
-                <i class="fas fa-envelope mr-3"></i>
-                聯絡我們
-              </a>
-              <a href="get_spec.html" class="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white hover:text-acrored-blue transition-colors text-lg inline-flex items-center justify-center">
-                <i class="fas fa-file-alt mr-3"></i>
-                索取技術資料
-              </a>
+      </div>
+    </section>
+
+    <section class="hero-gradient text-white py-20">
+      <div class="max-w-4xl mx-auto text-center px-4">
+        <h2 class="text-4xl font-bold mb-6">您需要最安全的資安解決方案嗎?</h2>
+        <p class="text-xl mb-12 leading-relaxed">立即聯絡瑞紅科技，我們將為您提供專業諮詢與導入服務。</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+          <a href="#contact" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
+            <img class="action-icon" src="pic/contact.svg" alt="" width="44" height="44">
+            聯絡我們
+          </a>
+          <a href="get_spec.html" class="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white hover:text-acrored-blue transition-colors text-lg inline-flex items-center justify-center">
+            <img class="action-icon" src="pic/technical-info.svg" alt="" width="44" height="44">
+            索取技術資料
+          </a>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="py-20 px-4 bg-white">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-bold text-acrored-blue mb-6">聯絡我們</h2>
+          <p class="text-xl text-gray-600 mb-6">請填寫以下表單，我們將盡快回覆您的需求。</p>
+        </div>
+        <form id="contactForm" data-subject-template="{company}的資料和需求" data-requirements-label="客戶需求" data-message-label="額外訊息" class="bg-gray-50 p-5 sm:p-8 rounded-2xl shadow-xl">
+          <div class="grid md:grid-cols-2 gap-6 mb-6">
+            <div>
+              <label for="company" class="block text-gray-700 font-semibold mb-2">客戶名稱</label>
+              <input type="text" id="company" name="company" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue">
+            </div>
+            <div>
+              <label for="contact-person" class="block text-gray-700 font-semibold mb-2">聯絡人</label>
+              <input type="text" id="contact-person" name="contact" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue">
+            </div>
+            <div>
+              <label for="phone" class="block text-gray-700 font-semibold mb-2">連絡電話</label>
+              <input type="tel" id="phone" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue">
+            </div>
+            <div>
+              <label for="mobile" class="block text-gray-700 font-semibold mb-2">手機</label>
+              <input type="tel" id="mobile" name="mobile" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue">
             </div>
           </div>
-        </section>
+          <div class="mb-6">
+            <label for="email" class="block text-gray-700 font-semibold mb-2">電子郵件</label>
+            <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue">
+          </div>
+          <div class="mb-6">
+            <label class="block text-gray-700 font-semibold mb-2">客戶需求 (可多選)</label>
+            <div class="grid md:grid-cols-2 gap-4">
+              <label class="flex items-center"><input type="checkbox" name="requirements" value="主機雲(虛擬機器)" class="mr-2">主機雲(虛擬機器)</label>
+              <label class="flex items-center"><input type="checkbox" name="requirements" value="桌面雲(虛擬桌面)" class="mr-2">桌面雲(虛擬桌面)</label>
+              <label class="flex items-center"><input type="checkbox" name="requirements" value="智慧桌面雲(3D繪圖虛擬桌面，可離線作業)" class="mr-2">智慧桌面雲(3D繪圖虛擬桌面，可離線作業)</label>
+              <label class="flex items-center"><input type="checkbox" name="requirements" value="虛擬機器等級備份" class="mr-2">虛擬機器等級備份</label>
+              <label class="flex items-center"><input type="checkbox" name="requirements" value="iSCSI儲存器" class="mr-2">iSCSI儲存器</label>
+              <label class="flex items-center"><input type="checkbox" name="requirements" value="NAS儲存器" class="mr-2">NAS儲存器</label>
+              <label class="flex items-center"><input type="checkbox" name="requirements" value="避風港儲存器" class="mr-2">避風港儲存器</label>
+            </div>
+          </div>
+          <div class="mb-6">
+            <label for="message" class="block text-gray-700 font-semibold mb-2">請留下訊息</label>
+            <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue resize-vertical" placeholder="除了以上固定資料外，請留下一些額外的要求..."></textarea>
+          </div>
+          <div class="text-center">
+            <button type="submit" class="bg-acrored-blue text-white font-bold px-8 py-4 rounded-lg hover:bg-acrored-light-blue transition-colors">開啟郵件草稿</button>
+          </div>
+        </form>
+      </div>
+    </section>
   </main>
-  <section id="contact" class="py-20 px-4 bg-white">
-    <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-12">
-        <h2 class="text-4xl font-bold text-acrored-blue mb-6">聯絡我們</h2>
-        <p class="text-xl text-gray-600 mb-6">請填寫以下表單，我們將盡快回覆您的需求。</p>
-      </div>
-      <form id="contactForm" data-subject-template="{company}的資料和需求" data-requirements-label="客戶需求" data-message-label="額外訊息" class="bg-white p-8 rounded-2xl shadow-xl">
-        <div class="grid md:grid-cols-2 gap-6 mb-6">
-          <div>
-            <label for="company" class="block text-gray-700 font-semibold mb-2">客戶名稱</label>
-            <input type="text" id="company" name="company" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue">
-          </div>
-          <div>
-            <label for="contact-person" class="block text-gray-700 font-semibold mb-2">聯絡人</label>
-            <input type="text" id="contact-person" name="contact" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue">
-          </div>
-          <div>
-            <label for="phone" class="block text-gray-700 font-semibold mb-2">連絡電話</label>
-            <input type="tel" id="phone" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue">
-          </div>
-          <div>
-            <label for="mobile" class="block text-gray-700 font-semibold mb-2">手機</label>
-            <input type="tel" id="mobile" name="mobile" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue">
-          </div>
-        </div>
-        <div class="mb-6">
-          <label for="email" class="block text-gray-700 font-semibold mb-2">電子郵件</label>
-          <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue">
-        </div>
-        <div class="mb-6">
-          <label class="block text-gray-700 font-semibold mb-2">客戶需求 (可多選)</label>
-          <div class="grid md:grid-cols-2 gap-4">
-            <label class="flex items-center"><input type="checkbox" name="requirements" value="主機雲(虛擬機器)" class="mr-2">主機雲(虛擬機器)</label>
-            <label class="flex items-center"><input type="checkbox" name="requirements" value="桌面雲(虛擬桌面)" class="mr-2">桌面雲(虛擬桌面)</label>
-            <label class="flex items-center"><input type="checkbox" name="requirements" value="智慧桌面雲(3D繪圖虛擬桌面，可離線作業)" class="mr-2">智慧桌面雲(3D繪圖虛擬桌面，可離線作業)</label>
-            <label class="flex items-center"><input type="checkbox" name="requirements" value="虛擬機器等級備份" class="mr-2">虛擬機器等級備份</label>
-            <label class="flex items-center"><input type="checkbox" name="requirements" value="iSCSI儲存器" class="mr-2">iSCSI儲存器</label>
-            <label class="flex items-center"><input type="checkbox" name="requirements" value="NAS儲存器" class="mr-2">NAS儲存器</label>
-            <label class="flex items-center"><input type="checkbox" name="requirements" value="避風港儲存器" class="mr-2">避風港儲存器</label>
-          </div>
-        </div>
-        <div class="mb-6">
-          <label for="message" class="block text-gray-700 font-semibold mb-2">請留下訊息</label>
-          <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue resize-vertical" placeholder="除了以上固定資料外，請留下一些額外的要求..."></textarea>
-        </div>
-        <div class="text-center">
-          <button type="submit" class="bg-acrored-blue text-white font-bold px-8 py-4 rounded-lg hover:bg-acrored-light-blue transition-colors">開啟郵件草稿</button>
-        </div>
-      </form>
-    </div>
-  </section>
 
   <footer class="site-footer">
     <div>
@@ -358,23 +288,13 @@
           </div>
   </footer>
 
-  <script>
-    function openVideoModal(videoSrc, posterSrc) {
-      var modal = document.getElementById('videoModal');
-      var video = document.getElementById('modalVideo');
-      video.src = videoSrc;
-      video.poster = posterSrc;
-      modal.style.display = 'flex';
-      video.play();
-      
-      modal.onclick = function(e) {
-        if (e.target === modal) {
-          modal.style.display = 'none';
-          video.pause();
-        }
-      }
-    }
-
-  </script>
+  <dialog id="cloud-media" aria-labelledby="cloud-media-title">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="cloud-media-title" class="font-semibold"></h2>
+      <form method="dialog"><button aria-label="關閉視窗" autofocus>×</button></form>
+    </div>
+    <img alt="" hidden>
+    <video controls playsinline preload="none" hidden></video>
+  </dialog>
 </body>
 </html>

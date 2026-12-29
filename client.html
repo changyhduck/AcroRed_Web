@@ -11,7 +11,6 @@
   <meta property="og:description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇">
   <meta property="og:type" content="website">
   <script src="https://cdn.tailwindcss.com/"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <script>
     tailwind.config = {
       theme: {
@@ -24,51 +23,9 @@
       }
     }
   </script>
-  <style>
-    .feature-card:hover {
-      transform: translateY(-5px);
-      transition: transform 0.3s ease;
-    }
-    .comparison-table th, .comparison-table td {
-      border: 1px solid #e5e7eb;
-      padding: 1rem;
-      text-align: center;
-    }
-    .comparison-table .highlight {
-      background-color: #eff6ff;
-      font-weight: 600;
-    }
-    .comparison-table .fa-check-circle {
-      color: #10b981;
-    }
-    .comparison-table .fa-times-circle {
-      color: #ef4444;
-    }
-    .hero-gradient {
-      background: #416ACE;
-    }
-    .section-bg {
-      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-    }
-    .step-number {
-      background: linear-gradient(135deg, #3b82f6, #1e3a8a);
-      box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
-    }
-    .download-btn {
-      background: linear-gradient(135deg, #10b981, #059669);
-      transition: all 0.3s ease;
-    }
-    .download-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
-    }
-    /* 下拉選單加上scroll bar，避免超過螢幕高度 */
-    #dropdown,
-    #solutions-dropdown {
-      max-height: 60vh;
-      overflow-y: auto;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/cloud-computing.css">
+  <script src="assets/js/cloud-computing.js" defer></script>
   <!-- site:assets -->
   <link rel="canonical" href="https://www.acrored.com/client.html">
   <link rel="alternate" hreflang="zh-Hant" href="https://www.acrored.com/client.html">
@@ -152,266 +109,232 @@
   <main>
     <section class="pt-10 pb-20 px-4 bg-white">
       <div class="max-w-7xl mx-auto">
-        <div class="text-center mb-16">
-          <h2 class="text-acrored-blue text-5xl font-bold mb-6 leading-tight">端裝置</h2>
-          <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">瑞紅科技以精簡型電腦為端裝置，搭配超融合智慧桌面雲和邊計算工作站，提供高效能、高資安的虛擬桌面解決方案。</p>
+        <div class="text-center mb-10">
+          <h1 class="text-3xl sm:text-5xl font-bold mb-5 text-acrored-blue">端裝置</h1>
+          <p class="text-lg sm:text-xl text-gray-700 max-w-4xl mx-auto leading-relaxed">瑞紅科技以精簡型電腦為端裝置，搭配超融合智慧桌面雲和邊計算工作站，提供高效能、高資安的虛擬桌面解決方案。</p>
         </div>
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <a href="#acroviewer" class="block h-full">
-            <div class="feature-card bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
-              <div class="animate-float">
-                <i class="fas fa-desktop text-4xl text-green-600 mb-6"></i>
-              </div>
-              <h3 class="text-xl font-semibold mb-3 text-acrored-blue">AcroViewer虛擬桌面連線軟體 (免費)</h3>
-              <p class="text-gray-700 flex-grow">免費的雲端虛擬桌面軟體，支援Windows和Linux作業系統，適用於各種端裝置，包含桌上型電腦、筆記型電腦、平板電腦和智慧型手機。</p>
-            </div>
+        <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+          <a class="relative cloud-card feature-card bg-gradient-to-br" href="#acroviewer">
+            <img class="product-card-icon" width="256" height="256" src="pic/product-client.webp" alt="">
+            <h2 class="sm:min-h-[3.5em]">AcroViewer <br>虛擬桌面連線軟體 <span class="absolute top-6 right-6">免費</span></h2>
+            <p>免費的雲端虛擬桌面軟體，支援Windows和Linux作業系統，適用於各種端裝置，包含桌上型電腦、筆記型電腦、平板電腦和智慧型手機。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
           </a>
-          <a href="#professional-thin-client" class="block h-full">
-            <div class="feature-card bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
-              <div class="animate-float">
-                <i class="fas fa-palette text-4xl text-blue-600 mb-6"></i>
-              </div>
-              <h3 class="text-xl font-semibold mb-3 text-acrored-blue">3D繪圖型精簡型電腦</h3>
-              <p class="text-gray-700 flex-grow">繪圖應用的精簡型電腦，採用高性能的x86中央處理器，具備快速的操作反應和強大的顯示功能，適用圖像編輯、3D繪圖和渲染、影音編輯、Office操作、程式撰寫、ERP等應用的進階型精簡型電腦。</p>
-            </div>
+          <a class="relative cloud-card feature-card bg-gradient-to-br" href="#office-thin-client">
+            <img class="product-card-icon" width="256" height="256" src="pic/edge-office.webp" alt="">
+            <h2 class="sm:min-h-[3.5em]">文書型精簡型電腦 <span class="absolute top-6 right-6">ARM</span></h2>
+            <p>文書應用的精簡型電腦，採用省電的ARM中央處理器，具備快速的操作反應、省電和節省桌面空間優勢，適用Office操作、程式撰寫、ERP等應用的精簡型電腦。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
           </a>
-          <a href="#office-thin-client" class="block h-full">
-            <div class="feature-card bg-gradient-to-br from-orange-50 to-orange-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
-              <div class="animate-float">
-                <i class="fas fa-file-alt text-4xl text-orange-600 mb-6"></i>
-              </div>
-              <h3 class="text-xl font-semibold mb-3 text-acrored-blue">文書型精簡型電腦</h3>
-              <p class="text-gray-700 flex-grow">文書應用的精簡型電腦，採用省電的ARM中央處理器，具備快速的操作反應、省電和節省桌面空間優勢，適用Office操作、程式撰寫、ERP等應用的精簡型電腦。</p>
-            </div>
+          <a class="relative cloud-card feature-card bg-gradient-to-br" href="#professional-thin-client">
+            <img class="product-card-icon" width="256" height="256" src="pic/edge-graphics.webp" alt="">
+            <h2 class="sm:min-h-[3.5em]">3D繪圖型精簡型電腦 <span class="absolute top-6 right-6">x86</span></h2>
+            <p>繪圖應用的精簡型電腦，採用高性能的x86中央處理器，具備快速的操作反應和強大的顯示功能，適用圖像編輯、3D繪圖和渲染、影音編輯、Office操作、程式撰寫、ERP等應用的進階型精簡型電腦。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
           </a>
-          <a href="#industrial-thin-client" class="block h-full">
-            <div class="feature-card bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
-              <div class="animate-float">
-                <i class="fas fa-cogs text-4xl text-purple-600 mb-6"></i>
-              </div>
-              <h3 class="text-xl font-semibold mb-3 text-acrored-blue">工控型精簡型電腦</h3>
-              <p class="text-gray-700 flex-grow">工廠端的精簡型電腦，具備防灰塵、耐油汙、耐高溫等特性，適用工廠內的環境的進階型精簡型電腦。</p>
-            </div>
+          <a class="relative cloud-card feature-card bg-gradient-to-br" href="#industrial-thin-client">
+            <img class="product-card-icon" width="256" height="256" src="pic/edge-industrial.webp" alt="">
+            <h2 class="sm:min-h-[3.5em]">工控型精簡型電腦 <span class="absolute top-6 right-6">無風扇</span></h2>
+            <p>工廠端的精簡型電腦，具備防灰塵、耐油汙、耐高溫等特性，適用工廠內的環境的進階型精簡型電腦。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
           </a>
         </div>
       </div>
     </section>
 
-    <section id="acroviewer" class="py-20 px-4 section-bg">
-      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-        <div>
-          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">AcroViewer虛擬桌面連線軟體 (免費)</h2>
-          <p class="text-lg mb-8 text-gray-700 leading-relaxed">AcroViewer是一款免費、跨平台、支援三大平台的虛擬桌面連線軟體，支援多種作業系統與裝置平台。無論是桌上型電腦、筆記型電腦、Chromebook、平板電腦或智慧型手機，皆可輕鬆連線、快速使用。</p>
-          <ul class="space-y-6">
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">支援三大平台</h4>
-                <p class="text-gray-700 mb-3">AcroViewer同時支援Windows平台、Linux平台與瀏覽器(Browser)平台，滿足不同應用場景：</p>
-                <ol class="list-decimal list-inside space-y-2 text-gray-700 ml-4 font-bold">
-                  <li class="text-blue-600"  style="text-indent: -1.2em; padding-left: 1.5em;"><strong>Windows平台：</strong></li>
-                      <p class="text-gray-700 font-normal" style="padding-left: 1.5em;">支援Windows XP、7、10、11 等版本，提供穩定、高效的虛擬桌面體驗。</p>
-                  <li class="text-blue-600" style="text-indent: -1.2em; padding-left: 1.5em;"><strong>Linux平台：</strong></li>
-                      <p class="text-gray-700 font-normal" style="padding-left: 1.5em;">支援 Fedora、Ubuntu 等主流 Linux 發行版，讓開源環境使用者也能輕鬆連線。</p>
-                  <li class="text-blue-600" style="text-indent: -1.2em; padding-left: 1.5em;"><strong>瀏覽器 (Browser)平台：</strong>
-                    <ul class="ml-10 mt-2 space-y-1 text-gray-700 font-normal">
-                      <li style="margin-left: -1.5em; padding-left: 0.5em; text-indent: -1.7em;">(1). 可直接透過Chrome、Firefox、Safari、Edge等主流瀏覽器使用，並完全相容於iPhone、iPad、Chromebook、Android平板/手機。</li>
-                      <li style="margin-left: -1.5em; padding-left: 0.5em; text-indent: -1.7em;">(2). 免安裝、隨開即用，提供最高便利性與可攜性。</li>
-                    </ul>
-                  </li>
-                </ol>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">多種連線協定，靈活高效</h4>
-                <p class="text-gray-700 mb-3">AcroViewer支援Spice、RDP、HTTP/HTTPS協定，能依不同系統與網路環境提供最佳效能與安全性：</p>
-                <ol class="list-decimal list-inside space-y-2 text-gray-700 ml-4 font-bold">
-                  <li class="text-blue-600"  style="text-indent: -1.2em; padding-left: 1.5em;"><strong>Spice協定：</strong></li>
-                  <p class="text-gray-700 font-normal" style="padding-left: 1.5em;">提供高效能圖像傳輸與低延遲操作體驗，適合需要即時反應的應用場景。</p>
-                  <li class="text-blue-600" style="text-indent: -1.2em; padding-left: 1.5em;"><strong>RDP協定：</strong></li>
-                  <p class="text-gray-700 font-normal" style="padding-left: 1.5em;">相容性高，適用於企業、教育機構及3D繪圖應用。</p>
-                  <li class="text-blue-600" style="text-indent: -1.2em; padding-left: 1.5em;"><strong>HTTP/HTTPS協定：</strong></li>
-                  <p class="text-gray-700 font-normal" style="padding-left: 1.5em;">採用標準網頁通訊協定，支援安全加密連線，可直接透過瀏覽器快速連線虛擬桌面，最適合遠端與行動使用情境。</p>
-                </ol>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">即時、流暢的操作體驗</h4>
-                <p class="text-gray-700">AcroViewer採用高效傳輸與影像優化技術，讓使用者在虛擬桌面中操作應用程式、播放影片或進行多工作業時，皆能維持順暢穩定的效能表現，彷彿操作本機電腦般自然。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">免費下載與使用</h4>
-                <p class="text-gray-700">AcroViewer完全免費，無需任何授權或訂閱費用。立即下載，體驗靈活、安全、跨平台的雲端虛擬桌面環境！</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
-          <video id="acroViewerVideo" src="pic/acroviewer.mp4" poster="pic/acroviewer.png" autoplay muted loop playsinline class="rounded-xl shadow-lg max-w-full h-auto cursor-pointer" style="background:#000;" onclick="openAcroViewerVideoModal()"></video>
-          <div class="text-xs text-gray-500 mt-2 text-center w-full">影片自動播放（靜音循環）<br>點選影片可放大播放</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="office-thin-client" class="py-20 px-4 section-bg">
-      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-        <div>
-          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">文書型精簡型電腦</h2>
-          <p class="text-lg mb-8 text-gray-700 leading-relaxed">瑞紅科技的文書精簡型電腦是高效能的ARM精簡型電腦解決方案，適用於瑞紅科技的桌面雲環境，適合用於辦公室和教室等文書應用環境。</p>
-          <ul class="space-y-6">
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">高整合</h4>
-                <p class="text-gray-700">充分整合瑞紅科技超融合桌面雲方案，可以操作虛擬桌面的開關機、虛擬桌面快照之復原和檢視、雙因子認證、修改使用者密碼等功能。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">省電設計</h4>
-                <p class="text-gray-700">採用低功耗處理器和元件，降低精簡型電腦的能耗，節省電費支出。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">小體積</h4>
-                <p class="text-gray-700">具備小巧的體積，容易安裝，不佔空間。</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
-          <div style="aspect-ratio: 16/9; width: 100%; max-width: 480px; background: #fff; display: flex; align-items: center; justify-content: center; border-radius: 1rem; overflow: hidden;">
-            <img src="pic/arm_tc.png" alt="文書型精簡型電腦架構圖" style="width: 100%; height: 100%; object-fit: contain; object-position: center; cursor: pointer;" onclick="openModal('pic/arm_tc.png', '文書型精簡型電腦架構圖')" />
+    <section id="acroviewer" class="cloud-solution section-bg">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2 class="text-balance">AcroViewer <wbr><b class="whitespace-nowrap">虛擬桌面連線軟體</b> <span>免費</span></h2>
+            <p class="text-lg text-gray-700 leading-relaxed">AcroViewer是一款免費、跨平台、支援三大平台的虛擬桌面連線軟體，支援多種作業系統與裝置平台。無論是桌上型電腦、筆記型電腦、Chromebook、平板電腦或智慧型手機，皆可輕鬆連線、快速使用。</p>
           </div>
-          <p class="text-sm text-gray-500 mt-4">點選圖片可放大查看</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="professional-thin-client" class="py-20 px-4 bg-white">
-      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-        <div>
-          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">3D繪圖型精簡型電腦</h2>
-          <p class="text-lg mb-8 text-gray-700 leading-relaxed">瑞紅科技的3D繪圖精簡型電腦是高性能的X86精簡型電腦解決方案，適用於瑞紅科技的桌面雲環境，適合圖像編輯、3D繪圖和渲染、影音編輯等應用。</p>
-          <ul class="space-y-6">
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">高整合</h4>
-                <p class="text-gray-700">充分整合瑞紅科技超融合桌面雲方案，可以操作虛擬桌面的開關機、虛擬桌面快照之復原和檢視、雙因子認證、修改使用者密碼等功能。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">支援雙螢幕</h4>
-                <p class="text-gray-700">支援2個螢幕同時輸出畫面，提升使用者工作效率。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">高反應速度</h4>
-                  <p class="text-gray-700">採用高效能中央處理器，提升精簡型電腦操作速度，並提升顯示效能，降低畫面延遲。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">小體積</h4>
-                <p class="text-gray-700">具備小巧的體積，容易安裝，不佔空間。</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
-          <div style="aspect-ratio: 16/9; width: 100%; max-width: 480px; background: #fff; display: flex; align-items: center; justify-content: center; border-radius: 1rem; overflow: hidden;">
-            <img src="pic/tc_pro.png" alt="專業型精簡型電腦架構圖" style="width: 100%; height: 100%; object-fit: contain; object-position: center; cursor: pointer;" onclick="openModal('pic/tc_pro.png', '專業型精簡型電腦架構圖')" />
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/acroviewer.mp4" data-title="AcroViewer 操作示範" aria-haspopup="dialog">
+              <img src="pic/acroviewer.png" alt="" loading="lazy">
+              <span><b aria-hidden="true">▶</b>播放 AcroViewer 操作示範</span>
+            </a>
           </div>
-          <p class="text-sm text-gray-500 mt-4">點選圖片可放大查看</p>
         </div>
+        <ol class="cloud-features break-words">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">支援三大平台</h3>
+              <p class="text-gray-700 mb-3">AcroViewer同時支援Windows平台、Linux平台與瀏覽器(Browser)平台，滿足不同應用場景：</p>
+              <dl class="text-gray-700">
+                <dt class="mt-3 font-semibold text-blue-600">Windows平台</dt>
+                <dd>支援Windows XP、7、10、11 等版本，提供穩定、高效的虛擬桌面體驗。</dd>
+                <dt class="mt-3 font-semibold text-blue-600">Linux平台</dt>
+                <dd>支援 Fedora、Ubuntu 等主流 Linux 發行版，讓開源環境使用者也能輕鬆連線。</dd>
+                <dt class="mt-3 font-semibold text-blue-600">瀏覽器 (Browser)平台</dt>
+                <dd>可直接透過Chrome、Firefox、Safari、Edge等主流瀏覽器使用，並完全相容於iPhone、iPad、Chromebook、Android平板/手機。免安裝、隨開即用，提供最高便利性與可攜性。</dd>
+              </dl>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">多種連線協定，靈活高效</h3>
+              <p class="text-gray-700 mb-3">AcroViewer支援Spice、RDP、HTTP/HTTPS協定，能依不同系統與網路環境提供最佳效能與安全性：</p>
+              <dl class="text-gray-700">
+                <dt class="mt-3 font-semibold text-blue-600">Spice協定</dt>
+                <dd>提供高效能圖像傳輸與低延遲操作體驗，適合需要即時反應的應用場景。</dd>
+                <dt class="mt-3 font-semibold text-blue-600">RDP協定</dt>
+                <dd>相容性高，適用於企業、教育機構及3D繪圖應用。</dd>
+                <dt class="mt-3 font-semibold text-blue-600">HTTP/HTTPS協定</dt>
+                <dd>採用標準網頁通訊協定，支援安全加密連線，可直接透過瀏覽器快速連線虛擬桌面，最適合遠端與行動使用情境。</dd>
+              </dl>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">即時、流暢的操作體驗</h3>
+              <p class="text-gray-700">AcroViewer採用高效傳輸與影像優化技術，讓使用者在虛擬桌面中操作應用程式、播放影片或進行多工作業時，皆能維持順暢穩定的效能表現，彷彿操作本機電腦般自然。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">4</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">免費下載與使用</h3>
+              <p class="text-gray-700">AcroViewer完全免費，無需任何授權或訂閱費用。立即下載，體驗靈活、安全、跨平台的雲端虛擬桌面環境！</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section id="industrial-thin-client" class="py-20 px-4 section-bg">
-      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-        <div>
-          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">工控型精簡型電腦</h2>
-          <p class="text-lg mb-8 text-gray-700 leading-relaxed">瑞紅科技的工控型精簡型電腦是高耐受的精簡型電腦解決方案，適用於瑞紅科技的桌面雲環境，適合用於環境嚴苛的工廠作業環境。</p>
-          <ul class="space-y-6">
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">高整合</h4>
-                <p class="text-gray-700">充分整合瑞紅科技超融合桌面雲方案，可以操作虛擬桌面的開關機、虛擬桌面快照之復原和檢視、雙因子認證、修改使用者密碼等功能。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">高耐受性</h4>
-                <p class="text-gray-700">採用無風扇設計，避免灰塵和油污導致精簡型電腦損壞，並採用耐熱型電子元件，提升精簡型電腦之耐熱性。</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
-          <div style="aspect-ratio: 16/9; width: 100%; max-width: 480px; background: #fff; display: flex; align-items: center; justify-content: center; border-radius: 1rem; overflow: hidden;">
-            <img src="pic/tc_indu.png" alt="工控精簡型電腦架構圖" style="width: 100%; height: 100%; object-fit: contain; object-position: center; cursor: pointer;" onclick="openModal('pic/tc_indu.png', '工控精簡型電腦架構圖')" />
+    <section id="office-thin-client" class="cloud-solution bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2 class="text-balance">文書型精簡型電腦</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">瑞紅科技的文書精簡型電腦是高效能的ARM精簡型電腦解決方案，適用於瑞紅科技的桌面雲環境，適合用於辦公室和教室等文書應用環境。</p>
           </div>
-          <p class="text-sm text-gray-500 mt-4">點選圖片可放大查看</p>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/arm_tc.png" data-title="文書型精簡型電腦產品圖" aria-haspopup="dialog">
+              <img src="pic/arm_tc.png" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看文書型精簡型電腦產品圖</span>
+            </a>
+          </div>
         </div>
+        <ol class="cloud-features break-words">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">高整合</h3>
+              <p class="text-gray-700">充分整合瑞紅科技超融合桌面雲方案，可以操作虛擬桌面的開關機、虛擬桌面快照之復原和檢視、雙因子認證、修改使用者密碼等功能。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">省電設計</h3>
+              <p class="text-gray-700">採用低功耗處理器和元件，降低精簡型電腦的能耗，節省電費支出。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">小體積</h3>
+              <p class="text-gray-700">具備小巧的體積，容易安裝，不佔空間。</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
-  </main>
 
+    <section id="professional-thin-client" class="cloud-solution section-bg">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2 class="text-balance">3D繪圖型精簡型電腦</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">瑞紅科技的3D繪圖精簡型電腦是高性能的X86精簡型電腦解決方案，適用於瑞紅科技的桌面雲環境，適合圖像編輯、3D繪圖和渲染、影音編輯等應用。</p>
+          </div>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/tc_pro.png" data-title="3D繪圖型精簡型電腦產品圖" aria-haspopup="dialog">
+              <img src="pic/tc_pro.png" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看3D繪圖型精簡型電腦產品圖</span>
+            </a>
+          </div>
+        </div>
+        <ol class="cloud-features break-words">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">高整合</h3>
+              <p class="text-gray-700">充分整合瑞紅科技超融合桌面雲方案，可以操作虛擬桌面的開關機、虛擬桌面快照之復原和檢視、雙因子認證、修改使用者密碼等功能。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">支援雙螢幕</h3>
+              <p class="text-gray-700">支援2個螢幕同時輸出畫面，提升使用者工作效率。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">高反應速度</h3>
+                <p class="text-gray-700">採用高效能中央處理器，提升精簡型電腦操作速度，並提升顯示效能，降低畫面延遲。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">4</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">小體積</h3>
+              <p class="text-gray-700">具備小巧的體積，容易安裝，不佔空間。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="industrial-thin-client" class="cloud-solution bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2 class="text-balance">工控型精簡型電腦</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">瑞紅科技的工控型精簡型電腦是高耐受的精簡型電腦解決方案，適用於瑞紅科技的桌面雲環境，適合用於環境嚴苛的工廠作業環境。</p>
+          </div>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/tc_indu.png" data-title="工控型精簡型電腦產品圖" aria-haspopup="dialog">
+              <img src="pic/tc_indu.png" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看工控型精簡型電腦產品圖</span>
+            </a>
+          </div>
+        </div>
+        <ol class="cloud-features break-words">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">高整合</h3>
+              <p class="text-gray-700">充分整合瑞紅科技超融合桌面雲方案，可以操作虛擬桌面的開關機、虛擬桌面快照之復原和檢視、雙因子認證、修改使用者密碼等功能。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">高耐受性</h3>
+              <p class="text-gray-700">採用無風扇設計，避免灰塵和油污導致精簡型電腦損壞，並採用耐熱型電子元件，提升精簡型電腦之耐熱性。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
   <section class="hero-gradient text-white py-20">
     <div class="max-w-4xl mx-auto text-center px-4">
       <h2 class="text-4xl font-bold mb-6">您需要最新的端裝置產品嗎？</h2>
       <p class="text-xl mb-12 leading-relaxed">立即聯絡瑞紅科技，我們將為您提供專業諮詢與導入服務。</p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a href="#contact" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
-          <i class="fas fa-envelope mr-3"></i>
+          <img class="action-icon" src="pic/contact.svg" alt="" width="44" height="44">
           聯絡我們
         </a>
         <a href="get_spec.html" class="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white hover:text-acrored-blue transition-colors text-lg inline-flex items-center justify-center">
-          <i class="fas fa-file-alt mr-3"></i>
+          <img class="action-icon" src="pic/technical-info.svg" alt="" width="44" height="44">
           索取技術資料
         </a>
       </div>
@@ -424,7 +347,7 @@
         <h2 class="text-4xl font-bold text-acrored-blue mb-6">聯絡我們</h2>
         <p class="text-xl text-gray-600 leading-relaxed">請填寫以下表單，我們將盡快回覆您的端裝置需求。</p>
       </div>
-      <form id="contactForm" data-subject-template="{company}的端裝置需求" data-requirements-label="客戶需求" data-message-label="額外訊息" class="bg-gray-50 p-8 rounded-2xl shadow-xl">
+      <form id="contactForm" data-subject-template="{company}的端裝置需求" data-requirements-label="客戶需求" data-message-label="額外訊息" class="bg-gray-50 p-5 sm:p-8 rounded-2xl shadow-xl">
         <div class="grid md:grid-cols-2 gap-6 mb-6">
           <div>
             <label for="company" class="block text-sm font-medium text-gray-700 mb-2">客戶名稱</label>
@@ -490,6 +413,7 @@
       </form>
     </div>
   </section>
+  </main>
 
   <footer class="site-footer">
     <div>
@@ -498,70 +422,13 @@
           </div>
   </footer>
 
-  <!-- 圖片放大 Modal -->
-  <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
-    <div class="relative max-w-4xl max-h-full p-4">
-      <img id="modalImage" src="" alt="" class="max-w-full max-h-full rounded-lg">
-      <button onclick="closeModal()" class="absolute top-2 right-2 text-white text-2xl bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-75">&times;</button>
+  <dialog id="cloud-media" aria-labelledby="cloud-media-title">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="cloud-media-title" class="font-semibold"></h2>
+      <form method="dialog"><button aria-label="關閉視窗" autofocus>×</button></form>
     </div>
-  </div>
-
-  <!-- AcroViewer 影片放大 Modal -->
-  <div id="acroviewerVideoModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
-    <div class="relative max-w-5xl max-h-full p-4">
-      <video id="modalAcroViewerVideo" src="pic/acroviewer.mp4" controls autoplay loop style="max-width: 100%; max-height: 90vh; border-radius: 0.5rem;" poster="pic/acroviewer.png"></video>
-      <button onclick="closeAcroViewerVideoModal()" class="absolute top-2 right-2 text-white text-2xl bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-75">&times;</button>
-    </div>
-  </div>
-
-  <script>
-    function openModal(src, alt) {
-      const modalImage = document.getElementById('modalImage');
-      modalImage.src = src;
-      modalImage.alt = alt;
-      document.getElementById('imageModal').classList.remove('hidden');
-    }
-
-    function closeModal() {
-      document.getElementById('imageModal').classList.add('hidden');
-    }
-
-    function openAcroViewerVideoModal() {
-      var modal = document.getElementById('acroviewerVideoModal');
-      var modalVideo = document.getElementById('modalAcroViewerVideo');
-      modal.classList.remove('hidden');
-      modalVideo.currentTime = 0;
-      modalVideo.play();
-    }
-
-    function closeAcroViewerVideoModal() {
-      const modal = document.getElementById('acroviewerVideoModal');
-      const video = document.getElementById('modalAcroViewerVideo');
-      modal.classList.add('hidden');
-      video.pause();
-    }
-
-    // Modal backdrop click to close
-    document.addEventListener('DOMContentLoaded', function() {
-      const imageModal = document.getElementById('imageModal');
-      if (imageModal) {
-        imageModal.addEventListener('click', function(e) {
-          if (e.target === this) {
-            closeModal();
-          }
-        });
-      }
-
-      const acroviewerVideoModal = document.getElementById('acroviewerVideoModal');
-      if (acroviewerVideoModal) {
-        acroviewerVideoModal.addEventListener('click', function(e) {
-          if (e.target === this) {
-            closeAcroViewerVideoModal();
-          }
-        });
-      }
-    });
-
-  </script>
+    <img alt="" hidden>
+    <video controls playsinline preload="none" hidden></video>
+  </dialog>
 </body>
 </html>

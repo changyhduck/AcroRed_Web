@@ -49,7 +49,7 @@
 }
 
 .site-brand:focus-visible { outline: 2px solid #1e54a3; outline-offset: 4px; }
-.site-nav { display: flex; align-items: center; gap: 1rem; }
+.site-nav { display: flex; align-items: center; gap: 1.5rem; }
 .site-nav a { color: inherit; }
 .site-nav a[aria-current="page"] { color: #1e54a3; text-decoration: underline; text-underline-offset: .2em; }
 .site-nav :focus-visible, .site-nav-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
@@ -89,7 +89,7 @@
     color: inherit;
     background: transparent;
   }
-  .site-nav { flex-basis: 100%; flex-direction: column; align-items: stretch; gap: .75rem; max-height: 70vh; overflow-y: auto; padding: .35rem; }
+  .site-nav { flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 1.125rem; max-height: 70vh; overflow-y: auto; padding: .35rem; }
   .site-nav-toggle[aria-expanded="false"]:not([hidden]) + .site-nav { display: none; }
   .site-nav-panel { position: static; margin-block-start: .35rem; }
   .site-nav .nav-language-group { align-self: flex-start; }

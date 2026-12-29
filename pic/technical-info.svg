@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="metal" x2=".8" y2="1">
+      <stop stop-color="#defcff"/><stop offset=".23" stop-color="#719ab6"/>
+      <stop offset=".55" stop-color="#2a465f"/><stop offset="1" stop-color="#0d213a"/>
+    </linearGradient>
+    <linearGradient id="page" x2=".3" y2="1">
+      <stop stop-color="#466e8a"/><stop offset=".6" stop-color="#1b334e"/><stop offset="1" stop-color="#0c1d34"/>
+    </linearGradient>
+    <linearGradient id="mint" x2=".3" y2="1">
+      <stop stop-color="#e6fff8"/><stop offset=".35" stop-color="#57ffcb"/>
+      <stop offset=".82" stop-color="#00ac87"/><stop offset="1" stop-color="#39fdd3"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 9H35L49 23V53Q49 59 43 59H12Q6 59 6 53V15Q6 9 12 9Z" fill="url(#metal)" stroke="#72cecf"/>
+  <path d="M16 4H37L52 19V49Q52 55 46 55H16Q10 55 10 49V10Q10 4 16 4Z" fill="url(#page)" stroke="#b1e3fa" stroke-width="1.6"/>
+  <path d="M37 5V15Q37 19 41 19H51Z" fill="url(#mint)" stroke="#c6ffec" stroke-linejoin="round"/>
+  <path d="M18 16H29M18 25H42M18 33H29M18 41H25" stroke="#89ffdf" stroke-width="3" stroke-linecap="round"/>
+  <defs><path id="gear" d="M41 28H49L50 33 54 31 60 37 57 41 62 42V50L57 51 60 55 54 61 50 58 49 63H41L40 58 36 61 30 55 33 51 28 50V42L33 41 30 37 36 31 40 33Z"/></defs>
+  <use href="#gear" fill="#056559"/>
+  <use href="#gear" y="-2" style="fill:url(#mint)" stroke="#b9ffec" stroke-width="1.2" stroke-linejoin="round"/>
+  <circle cx="45" cy="44" r="9" fill="url(#mint)"/>
+  <circle cx="45" cy="44" r="6.5" fill="#112e44" stroke="#c6fff1" stroke-width="1.6"/>
+</svg>

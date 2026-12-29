@@ -11,7 +11,6 @@
   <meta property="og:description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇">
   <meta property="og:type" content="website">
   <script src="https://cdn.tailwindcss.com/"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <script>
     tailwind.config = {
       theme: {
@@ -24,51 +23,9 @@
       }
     }
   </script>
-  <style>
-    .feature-card:hover {
-      transform: translateY(-5px);
-      transition: transform 0.3s ease;
-    }
-    .comparison-table th, .comparison-table td {
-      border: 1px solid #e5e7eb;
-      padding: 1rem;
-      text-align: center;
-    }
-    .comparison-table .highlight {
-      background-color: #eff6ff;
-      font-weight: 600;
-    }
-    .comparison-table .fa-check-circle {
-      color: #10b981;
-    }
-    .comparison-table .fa-times-circle {
-      color: #ef4444;
-    }
-    .hero-gradient {
-      background: #416ACE;
-    }
-    .section-bg {
-      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-    }
-    .step-number {
-      background: linear-gradient(135deg, #3b82f6, #1e3a8a);
-      box-shadow: 0 4px 8px rgba(59, 130, 246, 0.3);
-    }
-    .download-btn {
-      background: linear-gradient(135deg, #10b981, #059669);
-      transition: all 0.3s ease;
-    }
-    .download-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
-    }
-    /* 下拉選單加上scroll bar，避免超過螢幕高度 */
-    #dropdown,
-    #solutions-dropdown {
-      max-height: 60vh;
-      overflow-y: auto;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/cloud-computing.css">
+  <script src="assets/js/cloud-computing.js" defer></script>
   <!-- site:assets -->
   <link rel="canonical" href="https://www.acrored.com/edge_computing.html">
   <link rel="alternate" hreflang="zh-Hant" href="https://www.acrored.com/edge_computing.html">
@@ -152,213 +109,184 @@
   <main>
     <section class="pt-10 pb-20 px-4 bg-white">
       <div class="max-w-7xl mx-auto">
-        <div class="text-center mb-16">
-          <h2 class="text-acrored-blue text-5xl font-bold mb-6 leading-tight">邊計算</h2>
-          <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">邊計算是將資料處理和儲存從中央雲端移至網路邊緣的運算架構。瑞紅科技的邊計算解決方案結合了高效能運算、智慧管理與資安防護，為企業提供更快速、更安全的資料處理服務。</p>
+        <div class="text-center mb-10">
+          <h1 class="text-3xl sm:text-5xl font-bold mb-5 text-acrored-blue">邊計算</h1>
+          <p class="text-lg sm:text-xl text-gray-700 max-w-4xl mx-auto leading-relaxed">邊計算是將資料處理和儲存從中央雲端移至網路邊緣的運算架構。瑞紅科技的邊計算解決方案結合了高效能運算、智慧管理與資安防護，為企業提供更快速、更安全的資料處理服務。</p>
         </div>
-        <div class="grid md:grid-cols-3 gap-8">
-          <a href="#smart-office-workstation" class="block h-full">
-            <div class="feature-card bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
-              <div class="animate-float">
-                <i class="fas fa-file-alt text-4xl text-blue-600 mb-6"></i>
-              </div>
-              <h3 class="text-xl font-semibold mb-3 text-acrored-blue">智慧文書工作站</h3>
-              <p class="text-gray-700 flex-grow">專為文書處理優化的邊計算工作站，提供高效能運算和智慧管理功能。</p>
-            </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <a class="cloud-card feature-card bg-gradient-to-br" href="#smart-office-workstation">
+            <img class="product-card-icon" width="256" height="256" src="pic/edge-office.webp" alt="">
+            <h2>智慧文書工作站 <span>文書處理</span></h2>
+            <p>專為文書處理優化的邊計算工作站，提供高效能運算和智慧管理功能。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
           </a>
-          <a href="#smart-graphics-workstation" class="block h-full">
-            <div class="feature-card bg-gradient-to-br from-green-50 to-green-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
-              <div class="animate-float">
-                <i class="fas fa-palette text-4xl text-green-600 mb-6"></i>
-              </div>
-              <h3 class="text-xl font-semibold mb-3 text-acrored-blue">智慧3D繪圖工作站</h3>
-              <p class="text-gray-700 flex-grow">搭載獨立顯示卡的邊計算工作站，專為3D繪圖、渲染和AI運算設計。</p>
-            </div>
+          <a class="cloud-card feature-card bg-gradient-to-br" href="#smart-graphics-workstation">
+            <img class="product-card-icon" width="256" height="256" src="pic/edge-graphics.webp" alt="">
+            <h2>智慧3D繪圖工作站 <span>GPU</span></h2>
+            <p>搭載獨立顯示卡的邊計算工作站，專為3D繪圖、渲染和AI運算設計。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
           </a>
-          <a href="#smart-industrial-workstation" class="block h-full">
-            <div class="feature-card bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-xl shadow-lg h-full flex flex-col">
-              <div class="animate-float">
-                <i class="fas fa-cogs text-4xl text-purple-600 mb-6"></i>
-              </div>
-              <h3 class="text-xl font-semibold mb-3 text-acrored-blue">智慧工控工作站</h3>
-              <p class="text-gray-700 flex-grow">支援各式控制卡的邊計算工作站，可直接驅動工業控制設備。</p>
-            </div>
+          <a class="cloud-card feature-card bg-gradient-to-br" href="#smart-industrial-workstation">
+            <img class="product-card-icon" width="256" height="256" src="pic/edge-industrial.webp" alt="">
+            <h2>智慧工控工作站 <span>設備控制</span></h2>
+            <p>支援各式控制卡的邊計算工作站，可直接驅動工業控制設備。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
           </a>
         </div>
       </div>
     </section>
 
-    <section id="smart-office-workstation" class="py-20 px-4 section-bg">
-      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-        <div>
-          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">智慧文書工作站</h2>
-          <p class="text-lg mb-8 text-gray-700 leading-relaxed">智慧文書工作站是專為文書處理優化的邊計算解決方案，結合高效能運算與智慧管理功能，讓文書工作者能夠在邊緣環境中獲得如同雲端般的運算體驗。</p>
-          <ul class="space-y-6">
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">資訊安全</h4>
-                <p class="text-gray-700">採用多層次資安防護機制，確保資料在邊緣運算環境中的安全性。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">簡單管理</h4>
-                <p class="text-gray-700">直觀的管理介面，讓系統管理員能夠輕鬆部署和維護邊計算環境。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">有效備份</h4>
-                <p class="text-gray-700">自動化備份機制，確保重要資料不會因意外事件而遺失。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">急速復原</h4>
-                <p class="text-gray-700">當系統發生故障時，能夠在最短時間內恢復運作，減少業務中斷時間。</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
-          <div style="aspect-ratio: 16/9; width: 100%; max-width: 480px; background: #fff; display: flex; align-items: center; justify-content: center; border-radius: 1rem; overflow: hidden;">
-            <img src="pic/idv_type1.png" alt="智慧文書工作站架構圖" style="width: 100%; height: 100%; object-fit: contain; object-position: center; cursor: pointer;" onclick="openModal('pic/idv_type1.png', '智慧文書工作站架構圖')" />
+    <section id="smart-office-workstation" class="cloud-solution section-bg">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2>智慧文書工作站</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">智慧文書工作站是專為文書處理優化的邊計算解決方案，結合高效能運算與智慧管理功能，讓文書工作者能夠在邊緣環境中獲得如同雲端般的運算體驗。</p>
           </div>
-          <p class="text-sm text-gray-500 mt-4">點選圖片可放大查看</p>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/idv_type1.png" data-title="智慧文書工作站架構圖" aria-haspopup="dialog">
+              <img src="pic/idv_type1.png" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看智慧文書工作站架構圖</span>
+            </a>
+          </div>
         </div>
+        <ol class="cloud-features">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">資訊安全</h3>
+              <p class="text-gray-700">採用多層次資安防護機制，確保資料在邊緣運算環境中的安全性。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">簡單管理</h3>
+              <p class="text-gray-700">直觀的管理介面，讓系統管理員能夠輕鬆部署和維護邊計算環境。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">有效備份</h3>
+              <p class="text-gray-700">自動化備份機制，確保重要資料不會因意外事件而遺失。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">4</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">急速復原</h3>
+              <p class="text-gray-700">當系統發生故障時，能夠在最短時間內恢復運作，減少業務中斷時間。</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section id="smart-graphics-workstation" class="py-20 px-4 bg-white">
-      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-        <div>
-          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">智慧3D繪圖工作站</h2>
-          <p class="text-lg mb-8 text-gray-700 leading-relaxed">智慧3D繪圖工作站搭載高階獨立顯示卡，專為需要大量圖形運算的應用程式設計。無論是3D建模、視覺特效製作、AI運算還是影音編輯，都能提供卓越的運算效能。</p>
-          <ul class="space-y-6">
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">高效能GPU</h4>
-                <p class="text-gray-700">搭載專業級獨立顯示卡，提供強大的圖形運算和渲染能力。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">3D渲染加速</h4>
-                <p class="text-gray-700">專門優化3D渲染流程，大幅提升創作效率和品質。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AI運算支援</h4>
-                <p class="text-gray-700">支援AI模型訓練和推理運算，適用於機器學習和深度學習應用。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">影音編輯優化</h4>
-                <p class="text-gray-700">針對影音編輯軟體進行優化，提供流暢的編輯體驗和快速的預覽效果。</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
-          <div style="aspect-ratio: 16/9; width: 100%; max-width: 480px; background: #fff; display: flex; align-items: center; justify-content: center; border-radius: 1rem; overflow: hidden;">
-            <img src="pic/idv_type2.png" alt="智慧繪圖工作站架構圖" style="width: 100%; height: 100%; object-fit: contain; object-position: center; cursor: pointer;" onclick="openModal('pic/idv_type2.png', '智慧繪圖工作站架構圖')" />
+    <section id="smart-graphics-workstation" class="cloud-solution bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2>智慧3D繪圖工作站</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">智慧3D繪圖工作站搭載高階獨立顯示卡，專為需要大量圖形運算的應用程式設計。無論是3D建模、視覺特效製作、AI運算還是影音編輯，都能提供卓越的運算效能。</p>
           </div>
-          <p class="text-sm text-gray-500 mt-4">點選圖片可放大查看</p>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/idv_type2.png" data-title="智慧3D繪圖工作站架構圖" aria-haspopup="dialog">
+              <img src="pic/idv_type2.png" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看智慧3D繪圖工作站架構圖</span>
+            </a>
+          </div>
         </div>
+        <ol class="cloud-features">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">高效能GPU</h3>
+              <p class="text-gray-700">搭載專業級獨立顯示卡，提供強大的圖形運算和渲染能力。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">3D渲染加速</h3>
+              <p class="text-gray-700">專門優化3D渲染流程，大幅提升創作效率和品質。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">AI運算支援</h3>
+              <p class="text-gray-700">支援AI模型訓練和推理運算，適用於機器學習和深度學習應用。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">4</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">影音編輯優化</h3>
+              <p class="text-gray-700">針對影音編輯軟體進行優化，提供流暢的編輯體驗和快速的預覽效果。</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section id="smart-industrial-workstation" class="py-20 px-4 section-bg">
-      <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-        <div>
-          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">智慧工控工作站</h2>
-          <p class="text-lg mb-8 text-gray-700 leading-relaxed">智慧工控工作站專為工業控制應用設計，可安裝各式控制卡（如RS232、影像擷取卡等），讓虛擬桌面能夠直接驅動工業設備。這種設計不僅延長了控制軟體的壽命，也提升了整體生產系統的可靠性。</p>
-          <ul class="space-y-6">
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">多樣控制卡支援</h4>
-                <p class="text-gray-700">支援RS232、影像擷取卡等各種工業控制介面卡。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">直接設備驅動</h4>
-                <p class="text-gray-700">虛擬桌面可直接驅動工業控制設備，無需額外的轉接層。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">軟體壽命延長</h4>
-                <p class="text-gray-700">相容舊版工業控制軟體，延長既有投資的價值和使用壽命。</p>
-              </div>
-            </li>
-            <li class="flex items-start">
-              <div class="flex-shrink-0 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center mr-4">
-                <i class="fas fa-check text-white text-sm"></i>
-              </div>
-              <div>
-                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">系統可靠性提升</h4>
-                <p class="text-gray-700">整合式設計減少系統故障點，提升整體生產系統的穩定性。</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-        <div class="bg-white p-8 rounded-2xl shadow-xl flex flex-col items-center justify-center">
-          <div style="aspect-ratio: 16/9; width: 100%; max-width: 480px; background: #fff; display: flex; align-items: center; justify-content: center; border-radius: 1rem; overflow: hidden;">
-            <img src="pic/idv_type3.png" alt="智慧工控工作站架構圖" style="width: 100%; height: 100%; object-fit: contain; object-position: center; cursor: pointer;" onclick="openModal('pic/idv_type3.png', '智慧工控工作站架構圖')" />
+    <section id="smart-industrial-workstation" class="cloud-solution section-bg">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2>智慧工控工作站</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">智慧工控工作站專為工業控制應用設計，可安裝各式控制卡（如RS232、影像擷取卡等），讓虛擬桌面能夠直接驅動工業設備。這種設計不僅延長了控制軟體的壽命，也提升了整體生產系統的可靠性。</p>
           </div>
-          <p class="text-sm text-gray-500 mt-4">點選圖片可放大查看</p>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/idv_type3.png" data-title="智慧工控工作站架構圖" aria-haspopup="dialog">
+              <img src="pic/idv_type3.png" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看智慧工控工作站架構圖</span>
+            </a>
+          </div>
         </div>
+        <ol class="cloud-features">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">多樣控制卡支援</h3>
+              <p class="text-gray-700">支援RS232、影像擷取卡等各種工業控制介面卡。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">直接設備驅動</h3>
+              <p class="text-gray-700">虛擬桌面可直接驅動工業控制設備，無需額外的轉接層。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">軟體壽命延長</h3>
+              <p class="text-gray-700">相容舊版工業控制軟體，延長既有投資的價值和使用壽命。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">4</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">系統可靠性提升</h3>
+              <p class="text-gray-700">整合式設計減少系統故障點，提升整體生產系統的穩定性。</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
-  </main>
-
   <section class="hero-gradient text-white py-20">
     <div class="max-w-4xl mx-auto text-center px-4">
       <h2 class="text-4xl font-bold mb-6">您需要高效能的邊計算解決方案嗎？</h2>
       <p class="text-xl mb-12 leading-relaxed">立即聯絡瑞紅科技，我們將為您提供專業的邊計算諮詢與導入服務。</p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a href="#contact" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
-          <i class="fas fa-envelope mr-3"></i>
+          <img class="action-icon" src="pic/contact.svg" alt="" width="44" height="44">
           聯絡我們
         </a>
         <a href="get_spec.html" class="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white hover:text-acrored-blue transition-colors text-lg inline-flex items-center justify-center">
-          <i class="fas fa-file-alt mr-3"></i>
+          <img class="action-icon" src="pic/technical-info.svg" alt="" width="44" height="44">
           索取技術資料
         </a>
       </div>
@@ -371,7 +299,7 @@
         <h2 class="text-4xl font-bold text-acrored-blue mb-6">聯絡我們</h2>
         <p class="text-xl text-gray-600 leading-relaxed">請填寫以下表單，我們將盡快回覆您的邊計算需求。</p>
       </div>
-      <form id="contactForm" data-subject-template="{company}的邊計算需求" data-requirements-label="客戶需求" data-message-label="額外訊息" class="bg-gray-50 p-8 rounded-2xl shadow-xl">
+      <form id="contactForm" data-subject-template="{company}的邊計算需求" data-requirements-label="客戶需求" data-message-label="額外訊息" class="bg-gray-50 p-5 sm:p-8 rounded-2xl shadow-xl">
         <div class="grid md:grid-cols-2 gap-6 mb-6">
           <div>
             <label for="company" class="block text-sm font-medium text-gray-700 mb-2">客戶名稱</label>
@@ -433,6 +361,7 @@
       </form>
     </div>
   </section>
+  </main>
 
   <footer class="site-footer">
     <div>
@@ -441,38 +370,12 @@
           </div>
   </footer>
 
-  <!-- 圖片放大 Modal -->
-  <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
-    <div class="relative max-w-4xl max-h-full p-4">
-      <img id="modalImage" src="" alt="" class="max-w-full max-h-full rounded-lg">
-      <button onclick="closeModal()" class="absolute top-2 right-2 text-white text-2xl bg-black bg-opacity-50 rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-75">&times;</button>
+  <dialog id="cloud-media" aria-labelledby="cloud-media-title">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="cloud-media-title" class="font-semibold"></h2>
+      <form method="dialog"><button aria-label="關閉視窗" autofocus>×</button></form>
     </div>
-  </div>
-
-  <script>
-    function openModal(src, alt) {
-      const modalImage = document.getElementById('modalImage');
-      modalImage.src = src;
-      modalImage.alt = alt;
-      document.getElementById('imageModal').classList.remove('hidden');
-    }
-
-    function closeModal() {
-      document.getElementById('imageModal').classList.add('hidden');
-    }
-
-    // Modal backdrop click to close
-    document.addEventListener('DOMContentLoaded', function() {
-      const imageModal = document.getElementById('imageModal');
-      if (imageModal) {
-        imageModal.addEventListener('click', function(e) {
-          if (e.target === this) {
-            closeModal();
-          }
-        });
-      }
-    });
-
-  </script>
+    <img alt="" hidden>
+  </dialog>
 </body>
 </html>

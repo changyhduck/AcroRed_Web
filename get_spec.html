@@ -5,10 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>索取技術資料 | 瑞紅科技 | 產品技術規格文件</title>
-  <meta name="description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇。">
+  <meta name="description" content="向瑞紅科技索取 AcroFlex 主機雲、桌面雲、儲存器、精簡型電腦與資料保全等產品技術資料。">
   <meta name="keywords" content="代替,replace,alternative,VMware,vSphere,vSAN,叢集儲存,軟體定義儲存,SDS,Software Defined Storage,超融合,HCI,Hyper-Converged Infrastructure,非聚合式,Disaggregated,dHCI,虛擬機器,VM,Virtual Machine,虛擬桌面,Virtual Desktop,vdi,idv,3D繪圖,渲染,GPU,vGPU,計算主機,混合主機,儲存主機,computing node,hybrid node,storage node,雲基礎設備,cloud,雲主機,雲桌面,快照,snapshot,備份,backup,避風港,Air Gap,離線式備份,停電防護,邊緣運算,edge computing,人工智慧,AI,精簡型電腦,Thin Client,工控,儲存器,Storage,iSCSI,NAS,samba,HA,高可用性,不可變快照,immutable snapshot,USB passthrough,Keypro">
   <meta property="og:title" content="索取技術資料 | 瑞紅科技">
-  <meta property="og:description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇。">
+  <meta property="og:description" content="向瑞紅科技索取 AcroFlex 主機雲、桌面雲、儲存器、精簡型電腦與資料保全等產品技術資料。">
   <meta property="og:type" content="website">
   <script src="https://cdn.tailwindcss.com/"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -24,36 +24,8 @@
       }
     }
   </script>
-  <style>
-    .hero-gradient {
-      background: #416ACE;
-    }
-    .section-bg {
-      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-    }
-    .form-card {
-      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-    }
-    .checkbox-item:hover {
-      background-color: #f3f4f6;
-      transition: background-color 0.2s ease;
-    }
-    .submit-btn {
-      background: linear-gradient(135deg, #10b981, #059669);
-      transition: all 0.3s ease;
-    }
-    .submit-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
-    }
-    /* 下拉選單加上scroll bar，避免超過螢幕高度 */
-    #dropdown,
-    #solutions-dropdown {
-      max-height: 60vh;
-      overflow-y: auto;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/spec.css">
   <!-- site:assets -->
   <link rel="canonical" href="https://www.acrored.com/get_spec.html">
   <link rel="alternate" hreflang="zh-Hant" href="https://www.acrored.com/get_spec.html">
@@ -134,117 +106,87 @@
     </div>
   </header>
 
-  <main>
-    <section class="pt-20 pb-32 px-4 section-bg">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-16">
-          <h2 class="text-5xl font-bold mb-6 leading-tight text-acrored-blue">索取技術資料</h2>
-          <p class="text-xl text-gray-600 leading-relaxed">請填寫以下表單，我們將盡快聯繫您。</p>
-        </div>
+  <main class="spec">
+    <section>
+      <h1><img src="pic/technical-info.svg" width="72" height="72" alt="">索取技術資料</h1>
+      <p>請填寫以下表單，我們將盡快聯繫您。</p>
+      <form id="specForm" data-subject-template="{company}索取技術資料" data-choice-name="specs" data-requirements-label="需要的技術資料" data-message-label="訊息">
+        <fieldset aria-describedby="specs-error">
+          <legend><span class="step-number">1</span>請勾選需要的技術資料 <span class="spec-required">*</span></legend>
+          <p>可複選，至少選擇一項</p>
+          <div id="specs-error" data-choice-error role="alert" hidden>請至少選擇一項技術資料</div>
+          <div class="spec-options">
+            <label>
+              <input type="checkbox" name="specs" value="AcroFlex主機雲(虛擬機器)">
+              <img class="product-card-icon" src="pic/product-cloud-computing.webp" width="256" height="256" alt="">
+              <span>AcroFlex主機雲<small>(虛擬機器)</small></span>
+            </label>
+            <label>
+              <input type="checkbox" name="specs" value="AcroFlex桌面雲(虛擬桌面)">
+              <img class="product-card-icon" src="pic/edge-office.webp" width="256" height="256" alt="">
+              <span>AcroFlex桌面雲<small>(虛擬桌面)</small></span>
+            </label>
+            <label>
+              <input type="checkbox" name="specs" value="AcroFlex智慧桌面雲(3D繪圖虛擬桌面，可離線作業)">
+              <img class="product-card-icon" src="pic/edge-graphics.webp" width="256" height="256" alt="">
+              <span>AcroFlex智慧桌面雲<small>(3D繪圖虛擬桌面，可離線作業)</small></span>
+            </label>
+            <label>
+              <input type="checkbox" name="specs" value="Acro iSCSI儲存器">
+              <img class="product-card-icon" src="pic/product-cloud-storage.webp" width="256" height="256" alt="">
+              <span>Acro iSCSI儲存器</span>
+            </label>
+            <label>
+              <input type="checkbox" name="specs" value="AcroNAS儲存器">
+              <img class="product-card-icon" src="pic/card-msp.webp" width="256" height="256" alt="">
+              <span>AcroNAS儲存器</span>
+            </label>
+            <label>
+              <input type="checkbox" name="specs" value="避風港儲存器">
+              <img class="product-card-icon" src="pic/backup-offline.webp" width="256" height="256" alt="">
+              <span>避風港儲存器</span>
+            </label>
+            <label>
+              <input type="checkbox" name="specs" value="精簡型電腦">
+              <img class="product-card-icon" src="pic/product-client.webp" width="256" height="256" alt="">
+              <span>精簡型電腦</span>
+            </label>
+            <label>
+              <input type="checkbox" name="specs" value="資料保全">
+              <img class="product-card-icon" src="pic/product-backup.webp" width="256" height="256" alt="">
+              <span>資料保全</span>
+            </label>
+          </div>
+        </fieldset>
 
-        <div class="form-card p-10 rounded-3xl border border-gray-200">
-          <form id="specForm" data-subject-template="{company}索取技術資料" data-choice-name="specs" data-requirements-label="需要的技術資料" data-message-label="訊息" class="space-y-8">
-            <!-- 必填資料 -->
-            <div class="grid md:grid-cols-2 gap-6">
-              <div>
-                <label for="company" class="block text-sm font-semibold text-gray-700 mb-3">
-                  <i class="fas fa-building text-acrored-blue mr-2"></i>客戶名稱 <span class="text-red-500">*</span>
-                </label>
-                <input type="text" id="company" name="company" required 
-                  class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-acrored-blue transition-colors">
-              </div>
-              <div>
-                <label for="email" class="block text-sm font-semibold text-gray-700 mb-3">
-                  <i class="fas fa-envelope text-acrored-blue mr-2"></i>電子郵件 <span class="text-red-500">*</span>
-                </label>
-                <input type="email" id="email" name="email" required 
-                  class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-acrored-blue transition-colors">
-              </div>
-            </div>
-
-            <!-- 非必填資料 -->
-            <div class="grid md:grid-cols-2 gap-6">
-              <div>
-                <label for="mobile" class="block text-sm font-semibold text-gray-700 mb-3">
-                  <i class="fas fa-mobile-alt text-acrored-blue mr-2"></i>手機
-                </label>
-                <input type="tel" id="mobile" name="mobile" 
-                  class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-acrored-blue transition-colors">
-              </div>
-              <div>
-                <label for="phone" class="block text-sm font-semibold text-gray-700 mb-3">
-                  <i class="fas fa-phone text-acrored-blue mr-2"></i>連絡電話
-                </label>
-                <input type="tel" id="phone" name="phone" 
-                  class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-acrored-blue transition-colors">
-              </div>
-            </div>
-
-            <!-- 技術資料選擇 -->
+        <fieldset>
+          <legend><span class="step-number">2</span>聯絡資料</legend>
+          <div class="spec-fields">
             <div>
-              <label class="block text-sm font-semibold text-gray-700 mb-4">
-                <i class="fas fa-file-alt text-acrored-blue mr-2"></i>請勾選需要的技術資料 (可複選，至少選擇一項) <span class="text-red-500">*</span>
-              </label>
-              <div class="grid md:grid-cols-2 gap-3">
-                <label class="checkbox-item flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-acrored-blue transition-colors">
-                  <input type="checkbox" name="specs" value="AcroFlex主機雲(虛擬機器)" class="mr-3 w-4 h-4 text-acrored-blue">
-                  <span class="text-gray-700 font-medium">AcroFlex主機雲(虛擬機器)</span>
-                </label>
-                <label class="checkbox-item flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-acrored-blue transition-colors">
-                  <input type="checkbox" name="specs" value="AcroFlex桌面雲(虛擬桌面)" class="mr-3 w-4 h-4 text-acrored-blue">
-                  <span class="text-gray-700 font-medium">AcroFlex桌面雲(虛擬桌面)</span>
-                </label>
-                <label class="checkbox-item flex flex-col items-start p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-acrored-blue transition-colors">
-                  <span class="flex items-center w-full mb-1">
-                    <input type="checkbox" name="specs" value="AcroFlex智慧桌面雲(3D繪圖虛擬桌面，可離線作業)" class="mr-3 w-4 h-4 text-acrored-blue">
-                    <span class="text-gray-700 font-medium">AcroFlex智慧桌面雲</span>
-                  </span>
-                  <span class="text-gray-500 text-sm ml-7">(3D繪圖虛擬桌面，可離線作業)</span>
-                </label>
-                <label class="checkbox-item flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-acrored-blue transition-colors">
-                  <input type="checkbox" name="specs" value="Acro iSCSI儲存器" class="mr-3 w-4 h-4 text-acrored-blue">
-                  <span class="text-gray-700 font-medium">Acro iSCSI儲存器</span>
-                </label>
-                <label class="checkbox-item flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-acrored-blue transition-colors">
-                  <input type="checkbox" name="specs" value="AcroNAS儲存器" class="mr-3 w-4 h-4 text-acrored-blue">
-                  <span class="text-gray-700 font-medium">AcroNAS儲存器</span>
-                </label>
-                <label class="checkbox-item flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-acrored-blue transition-colors">
-                  <input type="checkbox" name="specs" value="避風港儲存器" class="mr-3 w-4 h-4 text-acrored-blue">
-                  <span class="text-gray-700 font-medium">避風港儲存器</span>
-                </label>
-                <label class="checkbox-item flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-acrored-blue transition-colors">
-                  <input type="checkbox" name="specs" value="精簡型電腦" class="mr-3 w-4 h-4 text-acrored-blue">
-                  <span class="text-gray-700 font-medium">精簡型電腦</span>
-                </label>
-                <label class="checkbox-item flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-acrored-blue transition-colors">
-                  <input type="checkbox" name="specs" value="資料保全" class="mr-3 w-4 h-4 text-acrored-blue">
-                  <span class="text-gray-700 font-medium">資料保全</span>
-                </label>
-              </div>
-              <div id="specs-error" data-choice-error role="alert" class="text-red-500 text-sm mt-2" hidden>請至少選擇一項技術資料</div>
+              <label for="company">客戶名稱 <span class="spec-required" aria-hidden="true">*</span></label>
+              <input type="text" name="company" id="company" autocomplete="organization" required>
             </div>
-
-            <!-- 訊息 -->
             <div>
-              <label for="message" class="block text-sm font-semibold text-gray-700 mb-3">
-                <i class="fas fa-comment text-acrored-blue mr-2"></i>請留下訊息
-              </label>
-              <textarea id="message" name="message" rows="4" 
-                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-acrored-blue transition-colors resize-vertical" 
-                placeholder="請告訴我們您的具體需求或其他相關資訊..."></textarea>
+              <label for="email">電子郵件 <span class="spec-required" aria-hidden="true">*</span></label>
+              <input type="email" name="email" id="email" autocomplete="email" required>
             </div>
-
-            <!-- 提交按鈕 -->
-            <div class="text-center pt-6">
-              <button type="submit" class="submit-btn text-white font-bold px-12 py-4 rounded-lg text-lg inline-flex items-center justify-center">
-                <i class="fas fa-paper-plane mr-3"></i>
-                發送郵件
-              </button>
+            <div>
+              <label for="mobile">手機</label>
+              <input type="tel" name="mobile" id="mobile" autocomplete="mobile tel">
             </div>
-          </form>
+            <div>
+              <label for="phone">連絡電話</label>
+              <input type="tel" name="phone" id="phone" autocomplete="work tel">
+            </div>
+          </div>
+          <label for="message">請留下訊息</label>
+          <textarea id="message" name="message" rows="4" placeholder="請告訴我們您的具體需求或其他相關資訊..."></textarea>
+        </fieldset>
+        <div class="spec-send">
+          <p>點選後會開啟郵件草稿，請確認內容後寄至 <a href="mailto:sales@acrored.com">sales@acrored.com</a>。</p>
+          <button type="submit"><img src="pic/contact.svg" width="40" height="40" alt="">發送郵件</button>
         </div>
-      </div>
+      </form>
     </section>
   </main>
 
@@ -255,19 +197,5 @@
           </div>
   </footer>
 
-  <script>
-    // 表單提交處理
-    // 為 checkbox 添加視覺回饋
-    document.querySelectorAll('input[name="specs"]').forEach(checkbox => {
-      checkbox.addEventListener('change', function() {
-        const label = this.closest('label');
-        if (this.checked) {
-          label.classList.add('border-acrored-blue', 'bg-blue-50');
-        } else {
-          label.classList.remove('border-acrored-blue', 'bg-blue-50');
-        }
-      });
-    });
-  </script>
 </body>
 </html>

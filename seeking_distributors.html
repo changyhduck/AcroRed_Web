@@ -5,10 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>誠徵經銷商 | 瑞紅科技 雲基礎設備經銷夥伴招募</title>
-  <meta name="description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇。">
+  <meta name="description" content="瑞紅科技誠徵雲基礎設備經銷夥伴，了解合作優勢、產品與租賃合作機會，填寫經銷申請資料。">
   <meta name="keywords" content="代替,replace,alternative,VMware,vSphere,vSAN,叢集儲存,軟體定義儲存,SDS,Software Defined Storage,超融合,HCI,Hyper-Converged Infrastructure,非聚合式,Disaggregated,dHCI,虛擬機器,VM,Virtual Machine,虛擬桌面,Virtual Desktop,vdi,idv,3D繪圖,渲染,GPU,vGPU,計算主機,混合主機,儲存主機,computing node,hybrid node,storage node,雲基礎設備,cloud,雲主機,雲桌面,快照,snapshot,備份,backup,避風港,Air Gap,離線式備份,停電防護,邊緣運算,edge computing,人工智慧,AI,精簡型電腦,Thin Client,工控,儲存器,Storage,iSCSI,NAS,samba,HA,高可用性,不可變快照,immutable snapshot,USB passthrough,Keypro">
   <meta property="og:title" content="瑞紅科技誠徵經銷商">
-  <meta property="og:description" content="瑞紅科技 AcroFlex 非聚合式超融合虛擬化平台，代替VMware的新選擇。">
+  <meta property="og:description" content="瑞紅科技誠徵雲基礎設備經銷夥伴，了解合作優勢、產品與租賃合作機會，填寫經銷申請資料。">
   <meta property="og:type" content="website">
   <script src="https://cdn.tailwindcss.com/"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
@@ -24,20 +24,8 @@
       }
     }
   </script>
-  <style>
-    .hero-gradient {
-      background: #416ACE;
-    }
-    .section-bg {
-      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-    }
-    /* 下拉選單加上scroll bar，避免超過螢幕高度 */
-    #dropdown,
-    #solutions-dropdown {
-      max-height: 60vh;
-      overflow-y: auto;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/distributors.css">
   <!-- site:assets -->
   <link rel="stylesheet" href="assets/css/navigation.css">
   <link rel="stylesheet" href="assets/css/languages.css">
@@ -113,110 +101,49 @@
     </div>
   </header>
 
-  <main>
-    <section class="pt-10 pb-20 px-4 bg-white">
-      <div class="max-w-4xl mx-auto text-center">
-        <h2 class="text-acrored-blue text-5xl font-bold mb-8">誠徵經銷商</h2>
-        <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-8 rounded-2xl shadow-xl mb-8">
-          <p class="text-xl text-gray-700 leading-relaxed mb-6">
-            瑞紅科技 正在尋找「雲基礎設備」產品之合作夥伴，誠摯的歡迎 您提供任何創新之行銷計畫來行銷我司「雲基礎設備」產品，尤其是「桌主機 VM」、「桌面雲 VDI」、「智慧桌面雲 IDV」、「避風港儲存器」、「精簡型電腦」品項(包含租賃合作)。
-          </p>
+  <main class="partners">
+    <section class="hero-gradient">
+      <div class="partner-intro">
+        <h1>誠徵經銷商</h1>
+        <p>瑞紅科技 正在尋找「雲基礎設備」產品之合作夥伴，誠摯的歡迎 您提供任何創新之行銷計畫來行銷我司「雲基礎設備」產品，尤其是「桌主機 VM」、「桌面雲 VDI」、「智慧桌面雲 IDV」、「避風港儲存器」、「精簡型電腦」品項(包含租賃合作)。</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#distributorForm" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
+            <img class="action-icon" src="pic/technical-info.svg" alt="" width="44" height="44">
+            立即申請經銷
+          </a>
+          <a href="mailto:sales@acrored.com" class="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white hover:text-acrored-blue transition-colors text-lg inline-flex items-center justify-center">
+            <img class="action-icon" src="pic/contact.svg" alt="" width="44" height="44">
+            直接聯絡我們
+          </a>
         </div>
+      </div>
+      <div class="partner-benefits">
+        <h2>合作優勢</h2>
+        <ul>
+          <li><img class="product-card-icon" src="pic/product-cloud-computing.webp" width="256" height="256" alt="">完整的雲基礎設備產品線</li>
+          <li><img class="product-card-icon" src="pic/card-upgrade.webp" width="256" height="256" alt="">技術支援與售後服務</li>
+          <li><img class="product-card-icon" src="pic/card-education.webp" width="256" height="256" alt="">行銷材料與訓練支援</li>
+          <li><img class="product-card-icon" src="pic/card-pricing.webp" width="256" height="256" alt="">競爭力的經銷價格</li>
+          <li><img class="product-card-icon" src="pic/card-msp.webp" width="256" height="256" alt="">創新產品與技術合作機會</li>
+        </ul>
       </div>
     </section>
 
-    <section class="py-20 px-4 section-bg">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-12">
-          <h2 class="text-4xl font-bold text-acrored-blue mb-6">請聯繫我們</h2>
-        </div>
-        <div class="grid md:grid-cols-2 gap-12">
-          <div class="bg-white p-8 rounded-2xl shadow-xl">
-            <h3 class="text-2xl font-bold text-acrored-blue mb-6">瑞紅科技股份有限公司</h3>
-            <div class="space-y-4">
-              <div class="flex items-start">
-                <i class="fas fa-map-marker-alt text-acrored-blue mt-1 mr-3"></i>
-                <div>
-                  <p class="font-semibold text-gray-800">地址</p>
-                  <p class="text-gray-600">桃園市蘆竹區南崁路一段99號11樓之3</p>
-                </div>
-              </div>
-              <div class="flex items-start">
-                <i class="fas fa-phone text-acrored-blue mt-1 mr-3"></i>
-                <div>
-                  <p class="font-semibold text-gray-800">電話</p>
-                  <p class="text-gray-600">886-3-3527678</p>
-                </div>
-              </div>
-              <div class="flex items-start">
-                <i class="fas fa-headset text-acrored-blue mt-1 mr-3"></i>
-                <div>
-                  <p class="font-semibold text-gray-800">服務專線</p>
-                  <p class="text-gray-600">886-3-3526659</p>
-                </div>
-              </div>
-              <div class="flex items-start">
-                <i class="fas fa-fax text-acrored-blue mt-1 mr-3"></i>
-                <div>
-                  <p class="font-semibold text-gray-800">傳真</p>
-                  <p class="text-gray-600">886-3-3527378</p>
-                </div>
-              </div>
-              <div class="flex items-start">
-                <i class="fas fa-envelope text-acrored-blue mt-1 mr-3"></i>
-                <div>
-                  <p class="font-semibold text-gray-800">E-mail</p>
-                  <p class="text-gray-600">sales@acrored.com</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="bg-white p-8 rounded-2xl shadow-xl">
-            <h3 class="text-2xl font-bold text-acrored-blue mb-6">合作優勢</h3>
-            <ul class="space-y-4">
-              <li class="flex items-start">
-                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
-                <span class="text-gray-700">完整的雲基礎設備產品線</span>
-              </li>
-              <li class="flex items-start">
-                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
-                <span class="text-gray-700">技術支援與售後服務</span>
-              </li>
-              <li class="flex items-start">
-                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
-                <span class="text-gray-700">行銷材料與訓練支援</span>
-              </li>
-              <li class="flex items-start">
-                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
-                <span class="text-gray-700">競爭力的經銷價格</span>
-              </li>
-              <li class="flex items-start">
-                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
-                <span class="text-gray-700">創新產品與技術合作機會</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="py-20 px-4 bg-white">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-16">
-          <h2 class="text-4xl font-bold text-acrored-blue mb-6">請填寫以下資料，並寄出電子郵件</h2>
-          <p class="text-xl text-gray-600 leading-relaxed">瑞紅科技會盡快和您聯絡。所有郵件統一寄到：sales@acrored.com</p>
-        </div>
-        <form id="distributorForm" class="bg-gray-50 p-8 rounded-2xl shadow-xl">
+    <section class="partner-application">
+      <h2>請填寫以下資料，並寄出電子郵件</h2>
+      <p>瑞紅科技會盡快和您聯絡。所有郵件統一寄到：<a href="mailto:sales@acrored.com">sales@acrored.com</a></p>
+      <div>
+        <form id="distributorForm">
           <div class="mb-8">
             <h3 class="text-xl font-semibold text-acrored-blue mb-4">經銷商基本資料 <span class="text-red-500">*</span></h3>
             <div class="grid md:grid-cols-2 gap-6">
               <div>
                 <label for="company" class="block text-sm font-medium text-gray-700 mb-2">公司名稱 <span class="text-red-500">*</span></label>
-                <input type="text" id="company" name="company" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+                <input type="text" id="company" name="company" autocomplete="organization" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
               </div>
               <div>
                 <label for="contact" class="block text-sm font-medium text-gray-700 mb-2">聯絡人 <span class="text-red-500">*</span></label>
-                <input type="text" id="contact" name="contact" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+                <input type="text" id="contact" name="contact" autocomplete="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
               </div>
               <div>
                 <label for="department" class="block text-sm font-medium text-gray-700 mb-2">部門 <span class="text-red-500">*</span></label>
@@ -224,30 +151,30 @@
               </div>
               <div>
                 <label for="position" class="block text-sm font-medium text-gray-700 mb-2">職位 <span class="text-red-500">*</span></label>
-                <input type="text" id="position" name="position" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+                <input type="text" id="position" name="position" autocomplete="organization-title" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
               </div>
               <div>
                 <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">電話 <span class="text-red-500">*</span></label>
-                <input type="tel" id="phone" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+                <input type="tel" id="phone" name="phone" autocomplete="work tel" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
               </div>
               <div>
                 <label for="mobile" class="block text-sm font-medium text-gray-700 mb-2">手機 <span class="text-red-500">*</span></label>
-                <input type="tel" id="mobile" name="mobile" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+                <input type="tel" id="mobile" name="mobile" autocomplete="mobile tel" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
               </div>
             </div>
             <div class="mt-6">
               <label for="email" class="block text-sm font-medium text-gray-700 mb-2">電子郵件 <span class="text-red-500">*</span></label>
-              <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+              <input type="email" id="email" name="email" autocomplete="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
             </div>
             <div class="mt-6">
               <label for="address" class="block text-sm font-medium text-gray-700 mb-2">公司地址 <span class="text-red-500">*</span></label>
-              <input type="text" id="address" name="address" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+              <input type="text" id="address" name="address" autocomplete="street-address" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
             </div>
           </div>
 
           <div class="mb-8">
             <h3 class="text-xl font-semibold text-acrored-blue mb-4">經銷商需求資料</h3>
-            <label class="block text-sm font-medium text-gray-700 mb-4">請勾選您感興趣的產品和服務 (可多選)</label>
+            <p class="mb-4">請勾選您感興趣的產品和服務 (可多選)</p>
             <div class="grid md:grid-cols-2 gap-4">
               <label class="flex items-center p-3 bg-white rounded-lg border border-gray-200 hover:border-acrored-blue transition-colors">
                 <input type="checkbox" name="requirements" value="主機雲(虛擬機器)" class="mr-3 text-acrored-blue focus:ring-acrored-blue">
@@ -290,6 +217,7 @@
           </div>
 
           <div class="text-center">
+            <p class="mb-4">點選後會開啟電子郵件草稿，請在郵件軟體中確認並寄出。</p>
             <button type="submit" class="bg-acrored-blue text-white font-bold px-8 py-4 rounded-lg hover:bg-acrored-light-blue transition-colors text-lg">
               <i class="fas fa-paper-plane mr-2"></i>發送經銷商申請
             </button>
@@ -298,21 +226,18 @@
       </div>
     </section>
 
-    <section class="hero-gradient text-white py-20">
-      <div class="max-w-4xl mx-auto text-center px-4">
-        <h2 class="text-4xl font-bold mb-6">加入瑞紅科技經銷夥伴行列</h2>
-        <p class="text-xl mb-12 leading-relaxed">與我們一起開創雲端技術的新時代，提供客戶最先進的解決方案。</p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="#distributorForm" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
-            <i class="fas fa-handshake mr-3"></i>
-            立即申請經銷
-          </a>
-          <a href="mailto:sales@acrored.com" class="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white hover:text-acrored-blue transition-colors text-lg inline-flex items-center justify-center">
-            <i class="fas fa-envelope mr-3"></i>
-            直接聯絡我們
-          </a>
-        </div>
-      </div>
+    <section class="partner-contact hero-gradient">
+      <h2>加入瑞紅科技經銷夥伴行列</h2>
+      <p>與我們一起開創雲端技術的新時代，提供客戶最先進的解決方案。</p>
+      <h3>請聯繫我們</h3>
+      <p>瑞紅科技股份有限公司</p>
+      <dl>
+        <div><dt>電話</dt><dd><a href="tel:+88633527678">886-3-3527678</a></dd></div>
+        <div><dt>服務專線</dt><dd><a href="tel:+88633526659">886-3-3526659</a></dd></div>
+        <div><dt>傳真</dt><dd>886-3-3527378</dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:sales@acrored.com">sales@acrored.com</a></dd></div>
+        <div><dt>地址</dt><dd>桃園市蘆竹區南崁路一段99號11樓之3</dd></div>
+      </dl>
     </section>
   </main>
 
