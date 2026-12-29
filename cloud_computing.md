@@ -76,8 +76,8 @@
 ## 支援容器
 
 超融合主機雲之虛擬機器可以執行容器環境，並且提供優異的管理功能。
-<!--請在上面項目右側放上圖片，圖片來源pic/acroflex_vm.png-->
-<!--pic/acroflex_vm.png圖片的容器下方 放上影片，影片來源pic/acroflex_arch.mp4，還有pic/acroflex_arch.png作為無法播放影片時的替代。自動摸放影片，並請參考本專案其他網頁可以點選放大播放影片，例如index.html-->
+右側顯示 [主機雲架構圖](pic/acroflex_vm.svg)，縮圖與放大圖均使用透明背景，不加外框。
+<!--pic/acroflex_vm.svg圖片的容器下方 放上影片，影片來源pic/acroflex_arch.mp4，還有pic/acroflex_arch.png作為無法播放影片時的替代。自動摸放影片，並請參考本專案其他網頁可以點選放大播放影片，例如index.html-->
 
 # 超融合智慧桌面雲(IDV, Intelligent Desktop Virtualization) <!-- 這式超融合智慧桌面雲的說明，從上面超融合智慧桌面雲div跳來 -->
 
@@ -117,7 +117,9 @@ IDV 將虛擬桌面與資料集中化管理，包含桌面設定、資安控管�
 瑞紅科技智慧桌面雲(IDV)不但具備資安提升、管理容易、效能優異、方便操作和可離線作業的優勢，而且內建雙因子認證、安全閘道、安全連線、USB分類控管、硬體鎖(KeyPro/USB Key)、稽核和合規性(事件紀錄回報至Syslog和SNMP伺服器，協助製作資安稽核報表，符合法規要求)等資安管控功能。
 
 <!--以下影片都放在文字右方，共3個影片-->
-<!--請在上面項目右側放上影片，圖片來源pic/acroflex_idv.mp4，還有pic/acroflex_idv.png作為無法播放影片時的替代。自動摸放影片-->
+虛擬機器的資料集中儲存在 AcroFlex 桌面雲，虛擬機器則在智慧文書工作站、智慧繪圖工作站或智慧工控工作站上執行。
+
+右側顯示 [智慧桌面雲架構圖](pic/acroflex_idv.svg)，縮圖與放大圖皆使用透明背景，不加外框。點選放大後，手機版可滑動查看。圖下方提供獨立的示範影片入口，保留 pic/acroflex_idv.mp4 與原封面 pic/acroflex_idv.png。
 
 <!--請在上面項目右側，pic/acroflex_idv.mp4下方放上影片，圖片來源pic/idv_compare_1.mp4，還有pic/idv_compare_1.png作為無法播放影片時的替代。自動摸放影片-->
 
@@ -158,7 +160,7 @@ HCI則將運算、儲存與網路資源整合於單一平台，具備高擴充�
 <!--以下是5項後的說明-->
 瑞紅科技的桌面雲(VDI)不但具備資安提升、管理容易、方便操作的優勢，而且內建雙因子認證、安全閘道、安全連線、USB控管、硬體鎖(KeyPro/USB Key)、支援GPU、稽核和合規性(事件紀錄回報至Syslog和SNMP伺服器，協助製作資安稽核報表，符合法規要求)等資安管控功能。
 
-<!--請在上面項目右側放上影片，圖片來源pic/acroflex_vdi.mp4，還有pic/acroflex_vdi.png作為無法播放影片時的替代。自動摸放影片，並請參考本專案其他網頁可以點選放大播放影片，例如index.html-->
+右側顯示 [桌面雲架構圖](pic/acroflex_vdi.svg)，縮圖與放大圖皆使用透明背景，不加外框。點選放大後，手機版可滑動查看。圖下方提供獨立的示範影片入口，保留 pic/acroflex_vdi.mp4 與原封面 pic/acroflex_vdi.png。
 
 <!--請在文字右側、pic/acroflex_vdi.mp4下方放上影片，影片來源pic/multi_screen.mp4，還有pic/multi_screen.png作為無法播放影片時的替代。自動摸放影片，並請參考本專案其他網頁可以點選放大播放影片，例如index.html-->
 

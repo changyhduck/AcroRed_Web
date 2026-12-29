@@ -144,8 +144,8 @@
           <p class="text-lg text-gray-700 leading-relaxed">瑞紅科技採用最新的非聚合式超融合架構，超融合混合主機、超融合計算主機、超融合儲存主機三種超融合主機，用AcorServer和AcroSAN軟體統合成一套非聚合式超融合主機雲。每一個組合最少要有一對超融合混合主機，超融合計算主機和超融合儲存主機則是依據使用者需求擴增。</p>
           </div>
           <div class="cloud-gallery">
-            <a class="cloud-preview" href="pic/acroflex_vm.png" aria-haspopup="dialog">
-              <img src="pic/acroflex_vm.png" alt="" loading="lazy">
+            <a class="cloud-preview" href="pic/acroflex_vm.svg" aria-haspopup="dialog">
+              <img src="pic/acroflex_vm.svg" width="1440" height="920" alt="" loading="lazy">
               <span><b aria-hidden="true">⤢</b>主機雲架構圖</span>
             </a>
             <a class="cloud-preview" href="pic/acroflex_arch.mp4" aria-haspopup="dialog">
@@ -229,12 +229,15 @@
             <p class="cloud-subtitle">Intelligent Desktop Virtualization</p>
           <div class="text-gray-700 text-lg leading-relaxed">
             瑞紅科技的超融合智慧桌面雲(IDV)結合<span class="text-blue-600 font-bold">「集中管理」</span>與<span class="text-blue-600 font-bold">「分散運算」</span>的創新架構。<br>
-            IDV 將虛擬桌面與資料集中化管理，包含桌面設定、資安控管與版本更新；同時，運算工作則分散至邊緣的智慧桌面工作站來執行，不但提升虛擬桌面效能和反應速度，而且更提供可離線作業的特性，讓桌面雲(VDI)無法匹敵。
+            虛擬機器的資料集中儲存在 AcroFlex 桌面雲，虛擬機器則在智慧文書工作站、智慧繪圖工作站或智慧工控工作站上執行。管理者可集中管理桌面設定、資安控管與版本更新。工作站在本機運算，提升虛擬桌面效能與反應速度，並支援離線作業。
           </div>
           </div>
           <div class="cloud-gallery">
-            <a class="cloud-preview" href="pic/acroflex_idv.mp4" aria-haspopup="dialog">
-              <img src="pic/acroflex_idv.png" alt="" loading="lazy">
+            <a class="cloud-preview" href="pic/acroflex_idv.svg" aria-haspopup="dialog">
+              <img src="pic/acroflex_idv.svg" width="1440" height="920" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>智慧桌面雲架構圖</span>
+            </a>
+            <a class="cloud-preview col-span-full" href="pic/acroflex_idv.mp4" aria-haspopup="dialog">
               <span><b aria-hidden="true">▶</b>智慧桌面雲示範</span>
             </a>
             <a class="cloud-preview" href="pic/idv_compare_1.mp4" aria-haspopup="dialog">
@@ -305,8 +308,11 @@
           </div>
           </div>
           <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/acroflex_vdi.svg" aria-haspopup="dialog">
+              <img src="pic/acroflex_vdi.svg" width="1440" height="920" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>桌面雲架構圖</span>
+            </a>
             <a class="cloud-preview" href="pic/acroflex_vdi.mp4" aria-haspopup="dialog">
-              <img src="pic/acroflex_vdi.png" alt="" loading="lazy">
               <span><b aria-hidden="true">▶</b>桌面雲示範</span>
             </a>
             <a class="cloud-preview" href="pic/multi_screen.mp4" aria-haspopup="dialog">
@@ -459,7 +465,9 @@
       <h2 id="cloud-media-title" class="font-semibold"></h2>
       <form method="dialog"><button aria-label="關閉視窗" autofocus>×</button></form>
     </div>
-    <img alt="" hidden>
+    <div class="vm-viewport">
+      <img alt="" hidden>
+    </div>
     <video controls playsinline preload="none" hidden></video>
   </dialog>
 </body>

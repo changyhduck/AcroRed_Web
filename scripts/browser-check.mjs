@@ -126,9 +126,13 @@ async function checkPages(origin) {
     await ready('/cloud_computing.html');
     assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.cloud-card'), a => document.querySelector(a.hash).querySelectorAll('.step-number').length)"), [9, 5, 5]);
     assert.equal(await evaluate("document.querySelector('#cloud-media video').hasAttribute('src')"), false);
-    await click('.cloud-preview');
-    assert.equal(await evaluate("document.querySelector('#cloud-media[open] img').getAttribute('alt')"), '主機雲架構圖');
-    await click('#cloud-media button');
+    for (const [type, title] of [['vm', '主機雲'], ['idv', '智慧桌面雲'], ['vdi', '桌面雲']]) {
+      const src = 'pic/acroflex_' + type + '.svg';
+      await click('.cloud-preview[href="' + src + '"]');
+      assert.equal(await evaluate("document.querySelector('#cloud-media[open] img').alt"), title + '架構圖');
+      await waitFor(() => evaluate("document.querySelector('#cloud-media img').naturalWidth === 1440 && document.querySelector('#cloud-media img').currentSrc === location.origin + '/" + src + "'"), type + ' diagram loaded');
+      await click('#cloud-media button');
+    }
     const movies = await evaluate(`Array.from(document.querySelectorAll('.cloud-preview[href$=".mp4"]'), a => a.getAttribute('href'))`);
     assert.equal(movies.length, 6);
     for (const movie of movies) {
@@ -164,6 +168,11 @@ async function checkPages(origin) {
         await click('#' + id + ' .cloud-preview');
         await waitFor(() => evaluate(`document.querySelector('#cloud-media[open] img')?.naturalWidth > 0 &&
           document.querySelector('#cloud-media img').src === document.querySelector('#${id} .cloud-preview').href`), id);
+        if (path === '/cloud_storage.html' || path === '/edge_computing.html') {
+          assert.equal(await evaluate("document.querySelector('#cloud-media img').naturalWidth"), 1440);
+          assert.equal(await evaluate("document.querySelector('#cloud-media img').src.endsWith('.svg')"), true);
+          assert.equal(await evaluate("getComputedStyle(document.querySelector('#cloud-media')).borderWidth"), '0px');
+        }
         await click('#cloud-media button');
         assert.equal(await evaluate("document.querySelector('#cloud-media').open"), false);
       }

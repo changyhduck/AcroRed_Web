@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-weight="600" role="img" aria-labelledby="title desc">
+<title id="title">iSCSI 儲存器架構圖</title>
+<desc id="desc">各主機分別連接兩台互連的交換器，每台交換器都連至兩台配對的 iSCSI 儲存器。</desc>
+<defs>
+  <linearGradient id="af-metal">
+    <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
+    <stop offset=".19" stop-color="#445973"/><stop offset=".8" stop-color="#172537"/>
+    <stop offset=".85" stop-color="#546984"/><stop offset="1" stop-color="#091323"/>
+  </linearGradient>
+  <linearGradient id="af-lid" x2=".3" y2="1">
+    <stop stop-color="#a7c3de"/><stop offset=".3" stop-color="#435c77"/>
+    <stop offset=".7" stop-color="#192e46"/><stop offset="1" stop-color="#66829c"/>
+  </linearGradient>
+  <linearGradient id="af-glass" x2=".2" y2="1">
+    <stop stop-color="#d6fcff"/><stop offset=".33" stop-color="#4cacfa"/>
+    <stop offset=".65" stop-color="#097dd6"/><stop offset="1" stop-color="#47faff"/>
+  </linearGradient>
+  <linearGradient id="af-drive">
+    <stop stop-color="#a2ffeb"/><stop offset=".24" stop-color="#38d3ac"/>
+    <stop offset=".7" stop-color="#08665e"/><stop offset="1" stop-color="#48f9bf"/>
+  </linearGradient>
+  <g id="af-bay">
+    <rect width="68" height="15" rx="4" fill="#061322" stroke="#8498ab"/>
+    <rect x="2" y="2" width="64" height="11" rx="3" fill="url(#af-lid)"/>
+    <path d="M9 7.5h16" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
+    <circle cx="51" cy="7.5" r="2" fill="currentColor"/>
+    <circle cx="59" cy="7.5" r="2" fill="currentColor"/>
+  </g>
+  <g id="af-server">
+    <path d="M7 48L22 36H99Q106 36 106 44V78Q106 82 102 85L89 94H12Q5 94 5 87V55Z" fill="url(#af-metal)" stroke="#69849e"/>
+    <path d="M6 52L21 37Q23 35 29 35H99Q106 35 103 40L91 52Z" fill="url(#af-lid)" stroke="#c0dbed"/>
+    <path d="M13 50L25 38H99L88 50Z" fill="#102535" stroke="currentColor" stroke-width="1.6"/>
+    <rect x="5" y="51" width="86" height="43" rx="7" fill="url(#af-metal)" stroke="#94abc4"/>
+    <use href="#af-bay" x="13" y="56"/><use href="#af-bay" x="13" y="74"/>
+    <path d="M95 61l8-7m-8 15 8-7m-8 15 8-7" stroke="#061222" stroke-width="3"/>
+  </g>
+  <g id="af-cpu">
+    <path d="M10 0v44M17 0v44M24 0v44M31 0v44M-2 11h45M-2 18h45M-2 25h45M-2 32h45"
+      stroke="#b6f8ff" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="3" y="7" width="35" height="33" rx="4" fill="#094980" stroke="#36dfff"/>
+    <rect x="3" y="4" width="35" height="33" rx="4" fill="url(#af-glass)" stroke="#c8feff"/>
+    <rect x="7" y="8" width="27" height="25" rx="3" fill="#082d56" stroke="#81faff"/>
+    <text x="20.5" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#e7ffff">CPU</text>
+  </g>
+  <g id="af-stack" stroke="#8dffdb">
+    <path d="M0 8V36a23 7 0 0 0 46 0V8" fill="url(#af-drive)"/>
+    <path d="M0 17a23 7 0 0 0 46 0M0 26a23 7 0 0 0 46 0" fill="none" stroke-width="2"/>
+    <ellipse cx="23" cy="8" rx="23" ry="7" fill="url(#af-lid)" stroke="#caffef"/>
+  </g>
+  <g id="af-storage" color="#47ffbf">
+    <use href="#af-server"/><use href="#af-stack" x="33" y="3"/>
+  </g>
+  <g id="af-hybrid" color="#65faff">
+    <use href="#af-server"/>
+    <use href="#af-cpu" transform="translate(18 9) scale(.84)"/>
+    <use href="#af-stack" transform="translate(57 9) scale(.84)"/>
+  </g>
+
+  <linearGradient id="platform" x2="0" y2="1"><stop stop-color="#246aae"/><stop offset="1" stop-color="#123766"/></linearGradient>
+  <g id="switch">
+    <path d="M-101 10L-85 -3H101L88 10Z" fill="url(#af-lid)" stroke="#abc4db"/>
+    <rect x="-101" y="10" width="202" height="34" rx="6" fill="url(#af-metal)" stroke="#accde4"/>
+    <rect x="-93" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-89 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-76" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-72 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-59" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-55 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-42" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-38 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-25" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-21 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-8" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-4 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="9" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M13 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="26" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M30 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="43" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M47 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="60" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M64 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <circle cx="87" cy="26" r="5" fill="#71ffdd"/>
+  </g>
+
+
+
+
+</defs>
+<text x="720" y="56" font-size="37" fill="#edf7ff">iSCSI 儲存器架構圖</text>
+<text x="1245" y="50" font-size="19" fill="#9bd4ff">瑞紅科技股份有限公司</text>
+<rect x="65" y="96" width="1310" height="56" rx="16" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/><text x="720" y="133" font-size="26" fill="#edf7ff">主機端</text><g transform="translate(300 170)"><g color="#53dbff"><g transform="translate(0 -36) scale(1.32)"><use href="#af-server" x="-55" y="0"/></g></g><use href="#af-cpu" x="-21" y="-8"/><text x="0" y="116" font-size="25" fill="#9bd4ff">伺服器</text></g>
+<path d="M268 305L323 438" fill="none" stroke="#73baff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="268" cy="305" r="6" fill="#73baff" stroke="#0c1b2b" stroke-width="2"/><path d="M332 305L949 438" fill="none" stroke="#65e2d4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="332" cy="305" r="6" fill="#65e2d4" stroke="#0c1b2b" stroke-width="2"/><g transform="translate(720 170)"><g color="#53dbff"><g transform="translate(0 -36) scale(1.32)"><use href="#af-server" x="-55" y="0"/></g></g><use href="#af-cpu" x="-21" y="-8"/><text x="0" y="116" font-size="25" fill="#9bd4ff">伺服器</text></g>
+<path d="M688 305L407 438" fill="none" stroke="#73baff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="688" cy="305" r="6" fill="#73baff" stroke="#0c1b2b" stroke-width="2"/><path d="M752 305L1033 438" fill="none" stroke="#65e2d4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="752" cy="305" r="6" fill="#65e2d4" stroke="#0c1b2b" stroke-width="2"/><g transform="translate(1140 170)"><g color="#53dbff"><g transform="translate(0 -36) scale(1.32)"><use href="#af-server" x="-55" y="0"/></g></g><use href="#af-cpu" x="-21" y="-8"/><text x="0" y="116" font-size="25" fill="#9bd4ff">伺服器</text></g>
+<path d="M1108 305L491 438" fill="none" stroke="#73baff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="1108" cy="305" r="6" fill="#73baff" stroke="#0c1b2b" stroke-width="2"/><path d="M1172 305L1117 438" fill="none" stroke="#65e2d4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="1172" cy="305" r="6" fill="#65e2d4" stroke="#0c1b2b" stroke-width="2"/><text x="930" y="235" font-size="36" fill="#9bd4ff">…</text><path d="M530 456H910M530 465H910" fill="none" stroke="#ffcf80" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(407 438)"><g transform="scale(1.25)"><use href="#switch" x="0" y="0"/></g><text x="-230" y="38" font-size="26" fill="#73baff">交換器 A</text></g>
+<path d="M365 493L365 650" fill="none" stroke="#73baff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="365" cy="650" r="6" fill="#73baff" stroke="#0c1b2b" stroke-width="2"/><path d="M449 493L991 650" fill="none" stroke="#73baff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="991" cy="650" r="6" fill="#73baff" stroke="#0c1b2b" stroke-width="2"/><g transform="translate(1033 438)"><g transform="scale(1.25)"><use href="#switch" x="0" y="0"/></g><text x="230" y="38" font-size="26" fill="#65e2d4">交換器 B</text></g>
+<path d="M991 493L449 650" fill="none" stroke="#65e2d4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="449" cy="650" r="6" fill="#65e2d4" stroke="#0c1b2b" stroke-width="2"/><path d="M1075 493L1075 650" fill="none" stroke="#65e2d4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="1075" cy="650" r="6" fill="#65e2d4" stroke="#0c1b2b" stroke-width="2"/><path d="M475 727H965M475 737H965" fill="none" stroke="#ffcf80" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="720" y="708" font-size="28" fill="#ffcf80">HA</text><g transform="translate(407 655) scale(1.38)"><use href="#af-storage" x="-55" y="0"/></g><text x="407" y="819" font-size="26" fill="#79f3d2">iSCSI 儲存器 A</text><g transform="translate(1033 655) scale(1.38)"><use href="#af-storage" x="-55" y="0"/></g><text x="1033" y="819" font-size="26" fill="#79f3d2">iSCSI 儲存器 B</text><rect x="65" y="845" width="1310" height="56" rx="16" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/><text x="720" y="882" font-size="27" fill="#edf7ff">瑞紅科技 iSCSI 儲存器  ·  高可用性（HA）</text>
+</svg>

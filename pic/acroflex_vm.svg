@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-weight="600" role="img" aria-labelledby="title desc">
+<title id="title">超融合主機雲（VM）架構圖</title>
+<desc id="desc">九種應用運行於 AcroFlex 虛擬主機雲。超融合主機透過四台交換器連接，搭配 UPS 和備份儲存器。工廠與辦公室由區域網路連入，客戶與服務由網際網路連入。</desc>
+<defs>
+  <linearGradient id="af-metal">
+    <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
+    <stop offset=".19" stop-color="#445973"/><stop offset=".8" stop-color="#172537"/>
+    <stop offset=".85" stop-color="#546984"/><stop offset="1" stop-color="#091323"/>
+  </linearGradient>
+  <linearGradient id="af-lid" x2=".3" y2="1">
+    <stop stop-color="#a7c3de"/><stop offset=".3" stop-color="#435c77"/>
+    <stop offset=".7" stop-color="#192e46"/><stop offset="1" stop-color="#66829c"/>
+  </linearGradient>
+  <linearGradient id="af-glass" x2=".2" y2="1">
+    <stop stop-color="#d6fcff"/><stop offset=".33" stop-color="#4cacfa"/>
+    <stop offset=".65" stop-color="#097dd6"/><stop offset="1" stop-color="#47faff"/>
+  </linearGradient>
+  <linearGradient id="af-drive">
+    <stop stop-color="#a2ffeb"/><stop offset=".24" stop-color="#38d3ac"/>
+    <stop offset=".7" stop-color="#08665e"/><stop offset="1" stop-color="#48f9bf"/>
+  </linearGradient>
+  <g id="af-bay">
+    <rect width="68" height="15" rx="4" fill="#061322" stroke="#8498ab"/>
+    <rect x="2" y="2" width="64" height="11" rx="3" fill="url(#af-lid)"/>
+    <path d="M9 7.5h16" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
+    <circle cx="51" cy="7.5" r="2" fill="currentColor"/>
+    <circle cx="59" cy="7.5" r="2" fill="currentColor"/>
+  </g>
+  <g id="af-server">
+    <path d="M7 48L22 36H99Q106 36 106 44V78Q106 82 102 85L89 94H12Q5 94 5 87V55Z" fill="url(#af-metal)" stroke="#69849e"/>
+    <path d="M6 52L21 37Q23 35 29 35H99Q106 35 103 40L91 52Z" fill="url(#af-lid)" stroke="#c0dbed"/>
+    <path d="M13 50L25 38H99L88 50Z" fill="#102535" stroke="currentColor" stroke-width="1.6"/>
+    <rect x="5" y="51" width="86" height="43" rx="7" fill="url(#af-metal)" stroke="#94abc4"/>
+    <use href="#af-bay" x="13" y="56"/><use href="#af-bay" x="13" y="74"/>
+    <path d="M95 61l8-7m-8 15 8-7m-8 15 8-7" stroke="#061222" stroke-width="3"/>
+  </g>
+  <g id="af-cpu">
+    <path d="M10 0v44M17 0v44M24 0v44M31 0v44M-2 11h45M-2 18h45M-2 25h45M-2 32h45"
+      stroke="#b6f8ff" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="3" y="7" width="35" height="33" rx="4" fill="#094980" stroke="#36dfff"/>
+    <rect x="3" y="4" width="35" height="33" rx="4" fill="url(#af-glass)" stroke="#c8feff"/>
+    <rect x="7" y="8" width="27" height="25" rx="3" fill="#082d56" stroke="#81faff"/>
+    <text x="20.5" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#e7ffff">CPU</text>
+  </g>
+  <g id="af-stack" stroke="#8dffdb">
+    <path d="M0 8V36a23 7 0 0 0 46 0V8" fill="url(#af-drive)"/>
+    <path d="M0 17a23 7 0 0 0 46 0M0 26a23 7 0 0 0 46 0" fill="none" stroke-width="2"/>
+    <ellipse cx="23" cy="8" rx="23" ry="7" fill="url(#af-lid)" stroke="#caffef"/>
+  </g>
+  <g id="af-storage" color="#47ffbf">
+    <use href="#af-server"/><use href="#af-stack" x="33" y="3"/>
+  </g>
+  <g id="af-hybrid" color="#65faff">
+    <use href="#af-server"/>
+    <use href="#af-cpu" transform="translate(18 9) scale(.84)"/>
+    <use href="#af-stack" transform="translate(57 9) scale(.84)"/>
+  </g>
+
+  <linearGradient id="platform" x2="0" y2="1"><stop stop-color="#246aae"/><stop offset="1" stop-color="#123766"/></linearGradient>
+  <g id="vm">
+    <rect x="-66" y="85" width="132" height="90" rx="14" fill="#0b192e" stroke="#4e89c1" stroke-width="2"/>
+    <path d="M-42 86H42" stroke="#62dafa" stroke-width="4" stroke-linecap="round"/>
+    <path d="M0 175V201" stroke="#61cffe" stroke-width="3"/>
+  </g>
+  <g id="switch">
+    <path d="M-101 10L-85 -3H101L88 10Z" fill="url(#af-lid)" stroke="#abc4db"/>
+    <rect x="-101" y="10" width="202" height="34" rx="6" fill="url(#af-metal)" stroke="#accde4"/>
+    <rect x="-93" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-89 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-76" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-72 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-59" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-55 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-42" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-38 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-25" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-21 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-8" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-4 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="9" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M13 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="26" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M30 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="43" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M47 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="60" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M64 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <circle cx="87" cy="26" r="5" fill="#71ffdd"/>
+  </g>
+  <g id="net">
+    <path d="M-77 28C-128 28 -124 -29 -75 -28C-62 -65 -10 -63 8 -41C40 -68 81 -47 82 -21C127 -17 124 28 78 28Z" fill="url(#platform)" stroke="#60d9ff" stroke-width="3"/>
+  </g>
+</defs>
+<text x="720" y="53" font-size="36" fill="#ecf6ff">超融合主機雲（VM）架構圖</text>
+<text x="1215" y="49" font-size="19" fill="#9bcaff">瑞紅科技股份有限公司</text>
+<use href="#vm" x="120" y="0"/><text x="120" y="123" font-size="24" fill="#ecf6ff">郵件</text><text x="120" y="155" font-size="21" fill="#9bcaff">伺服器</text>
+<use href="#vm" x="270" y="0"/><text x="270" y="123" font-size="24" fill="#ecf6ff">網頁</text><text x="270" y="155" font-size="21" fill="#9bcaff">伺服器</text>
+<use href="#vm" x="420" y="0"/><text x="420" y="123" font-size="24" fill="#ecf6ff">AD</text><text x="420" y="155" font-size="21" fill="#9bcaff">伺服器</text>
+<use href="#vm" x="570" y="0"/><text x="570" y="123" font-size="24" fill="#ecf6ff">ERP</text><text x="570" y="155" font-size="21" fill="#9bcaff">DB</text>
+<use href="#vm" x="720" y="0"/><text x="720" y="123" font-size="24" fill="#ecf6ff">ERP</text><text x="720" y="155" font-size="21" fill="#9bcaff">App. 01</text>
+<use href="#vm" x="890" y="0"/><text x="890" y="123" font-size="24" fill="#ecf6ff">ERP</text><text x="890" y="155" font-size="21" fill="#9bcaff">App. X</text>
+<use href="#vm" x="1040" y="0"/><text x="1040" y="123" font-size="24" fill="#ecf6ff">智能工廠</text><text x="1040" y="155" font-size="21" fill="#9bcaff">伺服器</text>
+<use href="#vm" x="1190" y="0"/><text x="1190" y="123" font-size="24" fill="#ecf6ff">智能物流</text><text x="1190" y="155" font-size="21" fill="#9bcaff">伺服器</text>
+<use href="#vm" x="1340" y="0"/><text x="1340" y="123" font-size="24" fill="#ecf6ff">電子看板</text><text x="1340" y="155" font-size="21" fill="#9bcaff">伺服器</text>
+<text x="805" y="135" font-size="22" fill="#ecf6ff">…</text>
+<path d="M410 260V291" fill="none" stroke="#62caff" stroke-width="3" stroke-linejoin="round"/>
+<path d="M700 260V291" fill="none" stroke="#62caff" stroke-width="3" stroke-linejoin="round"/>
+<path d="M990 260V291" fill="none" stroke="#62caff" stroke-width="3" stroke-linejoin="round"/>
+<rect x="54" y="207" width="1352" height="60" rx="16" fill="#081c36"/>
+<rect x="54" y="200" width="1352" height="60" rx="16" fill="url(#platform)" stroke="#6adfff" stroke-width="2"/>
+<text x="730" y="241" font-size="32" fill="#ecf6ff">AcroFlex 虛擬主機雲</text>
+<use color="#ffc861" href="#af-server" x="94" y="280"/>
+<path d="M154 277L130 307H147L141 328L171 296H153Z" fill="#ffbf37" stroke="#ffefaa" stroke-width="2"/>
+<text x="150" y="410" font-size="23" fill="#ffda86">UPS（停電防護）</text>
+<use href="#af-hybrid" x="355" y="280"/><text x="410" y="410" font-size="23" fill="#ecf6ff">超融合主機 2U24</text>
+<use href="#af-hybrid" x="645" y="280"/><text x="700" y="410" font-size="23" fill="#ecf6ff">超融合主機 2U24</text>
+<use href="#af-hybrid" x="935" y="280"/><text x="990" y="410" font-size="23" fill="#ecf6ff">超融合主機 2U24</text>
+<text x="845" y="349" font-size="40" fill="#9bcaff">…</text>
+<use href="#af-storage" x="1235" y="280"/>
+<text x="1290" y="410" font-size="22" fill="#87ffdb">備份儲存器（資料保全）</text>
+<g opacity=".8">
+<path d="M410 424L300 505" fill="none" stroke="#629cff" stroke-width="3" stroke-linejoin="round"/><path d="M410 424L580 505" fill="none" stroke="#629cff" stroke-width="3" stroke-linejoin="round"/><path d="M410 424L860 505" fill="none" stroke="#53e2ed" stroke-width="3" stroke-linejoin="round"/><path d="M410 424L1140 505" fill="none" stroke="#53e2ed" stroke-width="3" stroke-linejoin="round"/>
+<path d="M700 424L300 505" fill="none" stroke="#629cff" stroke-width="3" stroke-linejoin="round"/><path d="M700 424L580 505" fill="none" stroke="#629cff" stroke-width="3" stroke-linejoin="round"/><path d="M700 424L860 505" fill="none" stroke="#53e2ed" stroke-width="3" stroke-linejoin="round"/><path d="M700 424L1140 505" fill="none" stroke="#53e2ed" stroke-width="3" stroke-linejoin="round"/>
+<path d="M990 424L300 505" fill="none" stroke="#629cff" stroke-width="3" stroke-linejoin="round"/><path d="M990 424L580 505" fill="none" stroke="#629cff" stroke-width="3" stroke-linejoin="round"/><path d="M990 424L860 505" fill="none" stroke="#53e2ed" stroke-width="3" stroke-linejoin="round"/><path d="M990 424L1140 505" fill="none" stroke="#53e2ed" stroke-width="3" stroke-linejoin="round"/>
+<path d="M150 424V465H785L860 505" fill="none" stroke="#ffd182" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1290 424V458H1190L1140 505M1290 458H985L860 505" fill="none" stroke="#62f5bc" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<path d="M300 532H580M860 532H1140M860 545V570H580V596M1140 545V581H620V596M670 637H842" fill="none" stroke="#62caff" stroke-width="3" stroke-linejoin="round"/>
+<use href="#switch" x="300" y="506"/>
+<use href="#switch" x="580" y="506"/>
+<use href="#switch" x="860" y="506"/>
+<use href="#switch" x="1140" y="506"/>
+<use href="#net" x="570" y="640"/><text x="570" y="641" font-size="25" fill="#ecf6ff">區域網路</text>
+<use href="#net" x="950" y="640"/><text x="950" y="641" font-size="25" fill="#ecf6ff">網際網路</text>
+<path d="M570 668V686H315V711M570 686H720V711M950 668V686H1125V711" fill="none" stroke="#62caff" stroke-width="3" stroke-linejoin="round"/>
+<g transform="translate(315 710)">
+  <rect x="-144" width="288" height="66" rx="16" fill="#172f4c" stroke="#548dc5"/>
+  <g transform="translate(-95 10)" fill="#255784" stroke="#92e4ff" stroke-width="3" stroke-linejoin="round">
+    <path d="M0 43V5H9V24L26 14V24L44 14V43ZM8 34H15M20 34H27M32 34H39"/>
+  </g><text x="23" y="42" font-size="25" fill="#ecf6ff">工廠</text>
+</g>
+<g transform="translate(720 710)">
+  <rect x="-144" width="288" height="66" rx="16" fill="#172f4c" stroke="#548dc5"/>
+  <g transform="translate(-95 10)" fill="#255784" stroke="#92e4ff" stroke-width="3" stroke-linejoin="round">
+    <path d="M5 44V2H37V44ZM13 11H19M24 11H30M13 20H19M24 20H30M17 44V30H25V44"/>
+  </g><text x="23" y="42" font-size="25" fill="#ecf6ff">辦公室</text>
+</g>
+<g transform="translate(1125 710)">
+  <rect x="-144" width="288" height="66" rx="16" fill="#172f4c" stroke="#548dc5"/>
+  <g transform="translate(-95 10)" fill="#255784" stroke="#92e4ff" stroke-width="3" stroke-linejoin="round">
+    <circle cx="22" cy="15" r="11"/><path d="M3 44Q4 30 22 30Q40 30 41 44M5 20V15A17 17 0 0 1 39 15V23L27 25"/>
+  </g><text x="23" y="42" font-size="25" fill="#ecf6ff">客戶與服務</text>
+</g>
+<path d="M45 804H1395" stroke="#385376" stroke-width="2"/>
+<text x="156" y="849" font-size="24" fill="#92d7ff">零停機功能</text><text x="156" y="885" font-size="21" fill="#c6d3e5">降低停機機率</text>
+<text x="438" y="849" font-size="24" fill="#92d7ff">集中管理</text><text x="438" y="885" font-size="21" fill="#c6d3e5">降低管理時數</text>
+<text x="720" y="849" font-size="24" fill="#92d7ff">提升硬體使用率</text><text x="720" y="885" font-size="21" fill="#c6d3e5">降低 IT 成本</text>
+<text x="1002" y="849" font-size="24" fill="#92d7ff">資料保全</text><text x="1002" y="885" font-size="21" fill="#c6d3e5">保護資料和資訊安全</text>
+<text x="1284" y="849" font-size="24" fill="#92d7ff">停電防護</text><text x="1284" y="885" font-size="21" fill="#c6d3e5">避免停電造成資料遺失</text>
+</svg>
