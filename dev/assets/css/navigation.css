@@ -78,6 +78,8 @@
 
 .site-footer { background: #1f2937; color: white; padding: 1.25rem 1rem; }
 .site-footer > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; max-width: 80rem; margin-inline: auto; }
+.footer-phones { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.footer-phones span { white-space: nowrap; }
 .site-footer a { color: inherit; text-decoration: underline; }
 
 @media (width < 64rem) {

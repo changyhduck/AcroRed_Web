@@ -96,13 +96,32 @@
   <main>
     <section class="pt-10 pb-20 px-4">
       <div class="max-w-7xl mx-auto">
-        <div class="text-center mb-10">
+        <div class="text-center mb-6">
           <h1 class="text-3xl sm:text-5xl font-bold mb-5 text-acrored-blue">資安解決方案</h1>
           <p class="text-lg sm:text-xl text-gray-700 max-w-3xl mx-auto leading-relaxed">瑞紅科技推出以「復原」為核心的資安解決方案，作為企業資訊安全的最後一道防線，確保營運不中斷、資料完整可還原。</p>
-          <div class="mt-6 flex flex-col sm:flex-row justify-center gap-3">
-            <a href="#components" class="bg-acrored-blue rounded-lg px-6 py-3 font-bold hover:bg-blue-800">了解整合組件</a>
-            <a href="#security-videos" class="rounded-lg border border-acrored-blue px-6 py-3 font-bold text-acrored-blue hover:bg-blue-50">觀看方案影片</a>
+        </div>
+        <div id="security-videos" class="grid md:grid-cols-2 gap-6 scroll-mt-24">
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/sec_solution.svg" data-title="資安解決方案之架構圖" aria-haspopup="dialog">
+              <img src="pic/sec_solution.svg" width="1440" height="920" alt="AcroFlex 主機雲透過 AcroBK 備份至隔離區，再由 AcroRR 進行異地備援" fetchpriority="high">
+              <span><b aria-hidden="true">⤢</b>放大查看資安解決方案之架構圖</span>
+            </a>
+            <a class="cloud-preview" href="pic/sec_solution.mp4" data-title="資安解決方案之架構圖" aria-haspopup="dialog">
+              <span><b aria-hidden="true">▶</b>資安解決方案之架構圖</span>
+            </a>
           </div>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/sec_5_view.svg" data-title="從5大構面檢視企業資安管控" aria-haspopup="dialog">
+              <img src="pic/sec_5_view.svg" width="1440" height="920" alt="企業資安管控的五大構面">
+              <span><b aria-hidden="true">⤢</b>放大查看從5大構面檢視企業資安管控</span>
+            </a>
+            <a class="cloud-preview" href="pic/sec_5_view.mp4" data-title="從5大構面檢視企業資安管控" aria-haspopup="dialog">
+              <span><b aria-hidden="true">▶</b>從5大構面檢視企業資安管控</span>
+            </a>
+          </div>
+        </div>
+        <div class="my-8 flex justify-center">
+          <a href="#components" class="bg-acrored-blue rounded-lg px-6 py-3 font-bold hover:bg-blue-800">了解整合組件</a>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <a class="cloud-card feature-card text-center text-balance" href="cloud_computing.html#host-cloud">
@@ -184,30 +203,10 @@
       </div>
     </section>
 
-    <section id="security-videos" class="cloud-solution bg-white">
+    <section class="cloud-solution bg-white">
       <div class="max-w-7xl mx-auto">
         <h2 class="text-3xl font-bold text-center text-acrored-blue mb-5">本解決方案之價值</h2>
-        <p class="text-lg text-gray-700 text-center max-w-3xl mx-auto mb-10">在駭客入侵與勒索病毒肆虐的環境下，瑞紅科技的資安解決方案能確保企業始終保留一份「必定可復原」的資料，成為營運持續的最後防線與保障。</p>
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="cloud-gallery">
-            <a class="cloud-preview" href="pic/sec_solution.svg" data-title="資安解決方案之架構圖" aria-haspopup="dialog">
-              <img src="pic/sec_solution.svg" width="1440" height="920" alt="" loading="lazy">
-              <span><b aria-hidden="true">⤢</b>放大查看資安解決方案之架構圖</span>
-            </a>
-            <a class="cloud-preview" href="pic/sec_solution.mp4" data-title="資安解決方案之架構圖" aria-haspopup="dialog">
-              <span><b aria-hidden="true">▶</b>資安解決方案之架構圖</span>
-            </a>
-          </div>
-          <div class="cloud-gallery">
-            <a class="cloud-preview" href="pic/sec_5_view.svg" data-title="從5大構面檢視企業資安管控" aria-haspopup="dialog">
-              <img src="pic/sec_5_view.svg" width="1440" height="920" alt="" loading="lazy">
-              <span><b aria-hidden="true">⤢</b>放大查看從5大構面檢視企業資安管控</span>
-            </a>
-            <a class="cloud-preview" href="pic/sec_5_view.mp4" data-title="從5大構面檢視企業資安管控" aria-haspopup="dialog">
-              <span><b aria-hidden="true">▶</b>從5大構面檢視企業資安管控</span>
-            </a>
-          </div>
-        </div>
+        <p class="text-lg text-gray-700 text-center max-w-3xl mx-auto">在駭客入侵與勒索病毒肆虐的環境下，瑞紅科技的資安解決方案能確保企業始終保留一份「必定可復原」的資料，成為營運持續的最後防線與保障。</p>
       </div>
     </section>
 
@@ -282,8 +281,14 @@
 
   <footer class="site-footer">
     <div>
-            <div><p>公司地址：桃園市蘆竹區南崁路一段99號11樓之3</p><p>公司電話：886-3-3527678</p></div>
-            <p>&copy; 2007-2027 瑞紅科技 | 版權所有</p>
+      <div>
+                <p>公司地址：桃園市蘆竹區南崁路一段99號11樓之3</p>
+                <p class="footer-phones">
+          <span>公司電話：<a href="tel:+88633527678">886-3-3527678</a></span>
+          <span>服務專線：<a href="tel:+88633526659">886-3-3526659</a></span>
+        </p>
+      </div>
+      <p>&copy; 2007-2027 瑞紅科技 | 版權所有</p>
     </div>
   </footer>
 

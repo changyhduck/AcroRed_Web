@@ -342,6 +342,10 @@ async function checkPages(origin) {
     await checkCardMotion(2);
     await command('Page.navigate', { url: origin + '/info_security.html' });
     await ready('/info_security.html');
+    assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll(
+      'main h1, #security-videos .cloud-preview[href$=".svg"], main .cloud-card'
+    ), el => el.getAttribute('href') || el.tagName).slice(0, 4)`),
+      ['H1', 'pic/sec_solution.svg', 'pic/sec_5_view.svg', 'cloud_computing.html#host-cloud']);
     await checkCloudCards(4);
     await checkCardMotion(4);
     assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#components ul'), list => list.children.length)"), [1, 3, 2, 5]);
