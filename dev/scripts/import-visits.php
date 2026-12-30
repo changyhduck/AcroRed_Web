@@ -21,6 +21,7 @@ try {
     if (!is_array($records) || !array_is_list($records)) throw new RuntimeException('Expected a JSON array of visits.');
 
     $database = openVisitStore();
+    if ($database instanceof VisitFile) throw new RuntimeException('Legacy import requires SQLite.');
     $database->exec('CREATE TABLE IF NOT EXISTS visit_imports (source_digest TEXT PRIMARY KEY)');
     $database->beginTransaction();
     $marker = $database->prepare('INSERT OR IGNORE INTO visit_imports (source_digest) VALUES (?)');
@@ -42,7 +43,7 @@ try {
     $database->commit();
     printf("Imported %d visits.\n", count($records));
 } catch (Throwable $error) {
-    if (isset($database) && $database->inTransaction()) $database->rollBack();
+    if (isset($database) && $database instanceof PDO && $database->inTransaction()) $database->rollBack();
     fwrite(STDERR, $error->getMessage() . "\n");
     exit(1);
 }

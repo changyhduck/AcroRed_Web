@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/app/visit-admin.php';
 
-requireVisitAdmin();
-try {
-    $rows = openVisitStore()->query('SELECT time, ip, domain, title FROM visits ORDER BY id DESC LIMIT 250')->fetchAll();
-} catch (Throwable $error) {
-    visitStoreError($error);
+$interactive = ($_GET['login'] ?? '') === '1';
+$prompt = requireVisitAdmin($interactive);
+if ($prompt === null) {
+    try {
+        $rows = recentVisits();
+    } catch (Throwable $error) {
+        visitStoreError($error);
+    }
 }
 $token = visitCsrfToken();
 $escape = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -19,21 +22,36 @@ header('Content-Type: text/html; charset=utf-8');
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>訪問紀錄 | 瑞紅科技</title>
-  <style>
-    body { font-family: system-ui, sans-serif; margin: 1rem auto; max-width: 75rem; padding: 1rem; }
-    .table-wrap { overflow-x: auto; }
-    table { border-collapse: collapse; width: 100%; }
-    th, td { border: 1px solid #d1d5db; padding: .5rem; text-align: left; }
-    th { background: #eef2ff; }
-    form { margin-top: 1.5rem; }
-  </style>
+  <title>訪問紀錄管理 | 瑞紅科技</title>
+  <link rel="stylesheet" href="assets/css/visit.css">
 </head>
 <body>
+  <header><a href="index.html"><img src="pic/acrored-wordmark.svg" alt="瑞紅科技 AcroRed Technologies, Inc." translate="no" width="136" height="48"></a></header>
+  <?php if ($prompt !== null): ?>
+  <main class="login">
+    <h1>訪問紀錄管理</h1>
+    <p>請使用管理員帳號登入。</p>
+    <?php if ($prompt !== ''): ?><p role="alert"><?= $escape($prompt) ?></p><?php endif; ?>
+    <form method="post" action="visit.php?login=1">
+      <input type="hidden" name="csrf" value="<?= $token ?>">
+      <label>帳號<input name="username" autocomplete="username" required></label>
+      <label>密碼<input type="password" name="password" autocomplete="current-password" required></label>
+      <button type="submit">登入</button>
+    </form>
+  </main>
+  <?php else: ?>
   <main>
-    <h1>訪問紀錄</h1>
+    <div class="heading">
+      <h1>訪問紀錄</h1>
+      <?php if ($interactive): ?>
+      <form method="post" action="visit.php?login=1">
+        <input type="hidden" name="csrf" value="<?= $token ?>">
+        <button name="action" value="logout">登出</button>
+      </form>
+      <?php endif; ?>
+    </div>
     <p>顯示最近 250 筆。CSV 下載包含所有紀錄。</p>
-    <p><a href="visit.php">重新整理</a> · <a href="visit_log_download.php?download=1">下載 CSV</a></p>
+    <p><a href="visit.php<?= $interactive ? '?login=1' : '' ?>">重新整理</a> · <a href="visit_log_download.php?download=1">下載 CSV</a></p>
     <?php if (!$rows): ?>
       <p>目前沒有訪問紀錄。</p>
     <?php else: ?>
@@ -47,7 +65,7 @@ header('Content-Type: text/html; charset=utf-8');
           </tbody>
         </table>
       </div>
-      <form method="post" action="clear_logs.php">
+      <form class="clear" method="post" action="clear_logs.php">
         <input type="hidden" name="csrf" value="<?= $escape($token) ?>">
         <input type="hidden" name="return" value="visit">
         <label><input type="checkbox" name="confirm" value="1" required> 確認清除所有訪問紀錄</label>
@@ -55,5 +73,6 @@ header('Content-Type: text/html; charset=utf-8');
       </form>
     <?php endif; ?>
   </main>
+  <?php endif; ?>
 </body>
 </html>

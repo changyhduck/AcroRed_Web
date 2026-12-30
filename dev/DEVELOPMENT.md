@@ -14,7 +14,7 @@
 | 公司資訊與表單 | [關於我們](about_acrored.html)、[徵經銷商](seeking_distributors.html)、[索取技術資料](get_spec.html)與[英文申請頁](en/get_spec.html)。多個公開頁另有聯絡表單。 |
 | 前端程式與樣式 | `assets/css/home.css` 與 `assets/js/home.js` 負責兩種語言的首頁樣式及互動。所有公開頁面使用 `assets/js/visit-tracking.js` 共用訪問紀錄呼叫。 |
 | 媒體與下載 | `pic/` 存放圖片、封面與 MP4，`download/` 存放公開 PDF。公開頁面透過 CDN 載入 Tailwind CSS 與 Font Awesome，公司頁另嵌入 Google 地圖。 |
-| 訪問紀錄 | [visit.html](visit.html) 轉到 [visit.php](visit.php)。驗證管理者身分後，可檢視、匯出或清除網站目錄外的 SQLite 訪問紀錄。 |
+| 訪問紀錄 | [visit.html](visit.html) 轉到 [visit.php](visit.php)。驗證管理者身分後，可檢視、匯出或清除網站目錄外的訪問紀錄。 |
 
 ## 瀏覽器與 PHP 的資料流
 
@@ -40,7 +40,7 @@
 - 開發與發布目錄不共用執行資料。只上傳 `../release/` 的內容，不上傳專案根目錄、備份與工具。部署時另行核對遠端舊檔，避免殘留已下架的頁面。
 
 1. 將網頁伺服器文件根目錄指向發布內容。拒絕直接以 HTTP 存取 `app/`（PHP 端點仍從檔案系統讀取），並從公開清單排除 `log/`、`templates/`、`scripts/`、Git 設定、Markdown 及測試或診斷檔。舊主機若有 `log/`，切換前先保留私有備份並阻擋原路徑的 HTTP 存取。[OWASP 紀錄指引](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
-2. 在網站與文件根目錄外建立 `ACRORED_DATA_DIR`，僅授予 PHP 執行帳號所需的讀寫權限。管理功能設定 `ACRORED_ADMIN_USER` 與 `ACRORED_ADMIN_PASSWORD_HASH`，雜湊值使用 PHP `password_hash` 產生。正式站需提供 HTTPS，並確保 PHP 收到正確的 HTTPS 狀態及 Basic Authentication 資訊。部署後驗證管理頁與匯出拒絕匿名存取、清除需要表單權杖。沒有管理憑證時，管理端點維持停用。[OWASP 授權指引](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [OWASP CSRF 指引](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
+2. 在網站與文件根目錄外建立 `ACRORED_DATA_DIR`，僅授予 PHP 執行帳號所需的讀寫權限。依 [Apache 與 Nginx 管理設定](VISIT_SETUP.md) 建立雜湊帳密、選用純檔案或 SQLite。正式站需提供 HTTPS，並確保 PHP 收到正確的 HTTPS 狀態。表單登入無須轉送 Basic Authentication。部署後驗證管理頁與匯出拒絕匿名存取、清除需要表單權杖。沒有管理憑證時，管理端點維持停用。[OWASP 授權指引](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [OWASP CSRF 指引](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
 3. 若需保留舊紀錄，先停止舊版寫入並備份 `visit.json` 到私有路徑。在與 PHP 服務相同的 `ACRORED_DATA_DIR` 設定下執行 `php scripts/import-visits.php <私有備份路徑>`。同一份檔案重跑會跳過，匯入失敗會回滾。核對筆數與 CSV 後再切換流量。
 4. IP 查詢使用伺服器環境變數 `IP2LOCATION_API_KEY`。cURL 可用時走 cURL，其餘走 PHP 的 HTTPS stream，兩條路徑均驗證憑證與主機名。正式啟用前須以部署主機的 CA 設定和金鑰驗證上游查詢。[PHP SSL context 選項](https://www.php.net/context.ssl.php) · [PHP cURL 常數](https://www.php.net/curl.constants)
 

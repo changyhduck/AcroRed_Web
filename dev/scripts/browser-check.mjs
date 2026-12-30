@@ -98,7 +98,7 @@ async function browserSession(profile) {
   return { command, evaluate, close: () => socket.close() };
 }
 
-async function checkPages(origin) {
+async function checkPages(origin, testPassword) {
   const { command, evaluate, close } = await browserSession(join(workspace, 'chrome'));
   const ready = path => waitFor(() => evaluate(`location.pathname === ${JSON.stringify(path)} && document.readyState === 'complete' && document.querySelector('#nav-toggle')?.hidden === false`), path);
   const click = selector => evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
@@ -536,6 +536,21 @@ async function checkPages(origin) {
         assert.match(await evaluate("document.querySelector('[data-architecture-counts]').textContent"), /计算|运算/);
       }
     }
+    if (testPassword && new URL(origin).hostname === '127.0.0.1') {
+      for (const width of [1280, 360]) {
+        await command('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: width < 600 });
+        await command('Page.navigate', { url: origin + '/visit.html' });
+        await waitFor(() => evaluate("location.pathname === '/visit.php' && !!document.querySelector('.login input[name=password]')"), 'login form');
+        assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+        await evaluate(`document.querySelector('[name=username]').value = 'qa';
+          document.querySelector('[name=password]').value = ${JSON.stringify(testPassword)};
+          document.querySelector('.login form').requestSubmit()`);
+        await waitFor(() => evaluate("!!document.querySelector('button[value=logout]')"), 'signed in');
+        await click('button[value=logout]');
+        await waitFor(() => evaluate("!!document.querySelector('.login') && !document.querySelector('table')"), 'signed out');
+      }
+      console.log('Browser: desktop and mobile visit.html login and logout passed.');
+    }
     console.log('Browser: verified Simplified Chinese navigation and metadata for', pages.length, 'pages.');
     console.log('Browser: bilingual architecture, independent actions, reset, reduction of motion and video entry passed.');
     console.log('Browser: responsive navigation, language pairs and localized inquiry drafts passed.');
@@ -612,7 +627,70 @@ try {
   const authorization = 'Basic ' + Buffer.from(`qa:${password}`).toString('base64');
   const origin = await startSite(env);
   await checkVisitAdmin(origin, { authorization }, env);
-  await checkPages(origin);
+  const loginPath = '/visit.php?login=1';
+  const entry = await fetch(origin + '/visit.html');
+  assert.match(await entry.text(), /visit\.php\?login=1/);
+  const privateEnv = { ...env };
+  delete privateEnv.ACRORED_ADMIN_USER;
+  delete privateEnv.ACRORED_ADMIN_PASSWORD_HASH;
+  const isolated = await startSite(privateEnv);
+  assert.equal((await fetch(isolated + loginPath)).status, 503);
+  const init = () => execFileSync(php, ['scripts/init-visit.php', 'qa'], {
+    cwd: root, env: privateEnv, input: password, stdio: 'pipe',
+  });
+  init();
+  assert.throws(init);
+  const restricted = await startSite({ ...privateEnv, ACRORED_ADMIN_IPS: '192.0.2.1' });
+  assert.equal((await fetch(restricted + loginPath, { headers: { 'X-Forwarded-For': '192.0.2.1' } })).status, 403);
+  const fileDir = mkdtempSync(join(workspace, 'private-'));
+  const fileEnv = { ...privateEnv, ACRORED_DATA_DIR: fileDir, ACRORED_VISIT_STORE: 'file' };
+  execFileSync(php, ['scripts/init-visit.php', 'qa'], { cwd: root, env: fileEnv, input: password });
+  const fileSite = await startSite(fileEnv);
+  const writer = await startSite(fileEnv);
+  await Promise.all(Array.from({ length: 16 }, async (_, i) => {
+    const res = await fetch((i % 2 ? writer : fileSite) + '/data_collection.php?title=QA-' + i);
+    assert.equal(res.status, 200);
+    await res.text();
+  }));
+  const log = join(fileDir, 'visits.jsonl');
+  assert.equal(readFileSync(log, 'utf8').trim().split('\n').length, 16);
+  for (const server of [origin, isolated, fileSite]) {
+    const prompt = await fetch(server + loginPath);
+    assert.equal(prompt.status, 200);
+    const cookie = prompt.headers.get('set-cookie').split(';')[0];
+    const csrf = (await prompt.text()).match(/name="csrf" value="([a-f0-9]+)"/)[1];
+    const post = (session, fields) => fetch(server + loginPath, {
+      method: 'POST', headers: { cookie: session }, body: new URLSearchParams(fields), redirect: 'manual',
+    });
+    assert.equal((await post(cookie, { username: 'qa', password })).status, 403);
+    assert.equal((await post(cookie, { csrf, username: 'qa', password: randomBytes(20).toString('hex') })).status, 401);
+    const login = await post(cookie, { csrf, username: 'qa', password });
+    assert.equal(login.status, 303);
+    const session = login.headers.get('set-cookie').split(';')[0];
+    assert.notEqual(session, cookie);
+    const headers = { cookie: session };
+    const view = await (await fetch(server + loginPath, { headers })).text();
+    assert.match(view, /登出/);
+    const token = view.match(/name="csrf" value="([a-f0-9]+)"/)[1];
+    assert.notEqual(csrf, token);
+    const csv = server + '/visit_log_download.php?download=1';
+    assert.equal((await fetch(csv, { headers })).status, 200);
+    assert.equal((await fetch(server + '/clear_logs.php', { method: 'POST', headers, body: new URLSearchParams({ csrf: token }) })).status, 403);
+    if (server === fileSite) {
+      assert.match(view, /QA-15</);
+      const exported = await (await fetch(csv, { headers })).text();
+      assert.equal(exported.trim().split('\n').length, 17);
+      const clear = await fetch(server + '/clear_logs.php', {
+        method: 'POST', headers, body: new URLSearchParams({ csrf: token, confirm: '1' }),
+      });
+      assert.equal(clear.status, 200);
+      assert.equal(readFileSync(log, 'utf8'), '');
+    }
+    assert.equal((await post(session, { csrf: token, action: 'logout' })).status, 303);
+    assert.equal((await fetch(csv, { headers })).status, 401);
+  }
+  console.log('Session login, initialization, IP restriction, CSRF, CSV and logout passed.');
+  await checkPages(origin, password);
 } finally {
   for (const child of childProcesses.reverse()) {
     if (!child.pid || child.exitCode !== null) continue;

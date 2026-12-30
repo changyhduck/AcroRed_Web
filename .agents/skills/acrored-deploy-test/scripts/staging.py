@@ -17,7 +17,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[4]
 SITE = ROOT / "release"
 HOST = "192.168.95.121"
-ADMIN_HOST = "192.168.92.33"
+ADMIN_HOSTS = {"192.168.92.33", "192.168.92.39"}
 
 
 def inventory():
@@ -100,7 +100,7 @@ def verify(paths, cert, admin):
         conn.connect()
         local = conn.sock.getsockname()[0]
         print(conn.sock.version(), "source", local)
-    allowed = local == ADMIN_HOST
+    allowed = local in ADMIN_HOSTS
     request("visit.html", 302)
     for path in ("visit.php", "visit_log_download.php", "clear_logs.php"):
         request(path, 404)

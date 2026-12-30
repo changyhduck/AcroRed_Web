@@ -16,11 +16,6 @@ if ($argc > 2 || $port === false) {
 }
 
 $root = dirname(__DIR__);
-if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
-    fwrite(STDERR, "The local server requires the pdo_sqlite extension.\n");
-    exit(1);
-}
-
 $dataDirectory = getenv('ACRORED_DATA_DIR');
 if ($dataDirectory === false || $dataDirectory === '') {
     $dataDirectory = sys_get_temp_dir() . '/acrored-' . substr(hash('sha256', $root), 0, 16);

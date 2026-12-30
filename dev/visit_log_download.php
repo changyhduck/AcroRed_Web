@@ -18,7 +18,8 @@ if (($_GET['download'] ?? '') !== '1') {
 }
 
 try {
-    $rows = openVisitStore()->query('SELECT time, ip, domain, title FROM visits ORDER BY id');
+    $store = openVisitStore();
+    $rows = $store instanceof VisitFile ? $store->rows() : $store->query('SELECT time, ip, domain, title FROM visits ORDER BY id');
 } catch (Throwable $error) {
     visitStoreError($error);
 }

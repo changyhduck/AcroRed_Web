@@ -4,10 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <meta http-equiv="refresh" content="0;url=visit.php">
-  <title>訪問紀錄 | 瑞紅科技</title>
+  <title>訪問紀錄管理 | 瑞紅科技</title>
+  <script>
+    const target = new URL('visit.php?login=1', location.href);
+    if (target.protocol === 'http:' && !['localhost', '127.0.0.1', '[::1]'].includes(target.hostname)) {
+      target.protocol = 'https:';
+    }
+    if (['https:', 'http:'].includes(target.protocol)) location.replace(target.href);
+  </script>
 </head>
 <body>
-  <p><a href="visit.php">前往訪問紀錄管理</a></p>
+  <p><a href="visit.php?login=1">前往訪問紀錄管理登入頁</a></p>
 </body>
 </html>

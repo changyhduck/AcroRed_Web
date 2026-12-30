@@ -1,0 +1,66 @@
+# 訪問紀錄管理部署指南
+
+## 租用主機沒有 SQL 時
+
+不需要申請 MySQL。主機須能透過 HTTPS 執行 PHP（建議 8.4），支援 PHP 工作階段、檔案鎖定及網站根目錄外的私有檔案讀寫。只有靜態空間時無法使用管理功能。
+
+1. 將 `release/` 的內容上傳到網站根目錄，例如 `/home/account/public_html`。不要上傳開發工具。
+2. 在檔案管理員建立同層的 `/home/account/acrored-private`。未設定 `ACRORED_DATA_DIR` 時，程式會從實際文件根目錄的上一層尋找此資料夾。請確定其他網站也無法公開讀取它。若 PHP 與帳戶同一身分，目錄權限可設為 700，檔案為 600。若受 open_basedir 限制，請主機商提供允許讀寫的私有路徑。
+3. 在本機專案根目錄開啟新的 PowerShell，確認可執行 PHP CLI，再執行以下指令。請為正式站設定獨立密碼，長度為 12 至 72 位元組。工具不會覆寫既有帳密。
+
+```powershell
+$private = Join-Path $env:LOCALAPPDATA 'AcroRed\production-private'
+New-Item -ItemType Directory -Force -Path $private | Out-Null
+$env:ACRORED_DATA_DIR = $private
+$env:ACRORED_VISIT_STORE = 'file'
+$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+$cred = Get-Credential -UserName 'admin' -Message '建立正式站專用帳密'
+if ($cred) {
+    $cred.GetNetworkCredential().Password | php dev/scripts/init-visit.php $cred.UserName
+}
+Remove-Variable cred
+Remove-Item Env:ACRORED_DATA_DIR, Env:ACRORED_VISIT_STORE
+```
+
+4. 從本機 `%LOCALAPPDATA%\AcroRed\production-private` **只取 visit-admin.json**，透過 SFTP 或主機商的 HTTPS 檔案管理員放入遠端私有目錄。檔案包含帳號與密碼雜湊，請勿放到公開目錄或 Git。已有環境變數 `ACRORED_ADMIN_USER` 和 `ACRORED_ADMIN_PASSWORD_HASH` 時優先使用它們。
+5. 以 HTTPS 開啟網站的 `/visit.html`，使用剛建立的帳密登入。日後更新網站時保留私有目錄。
+
+## 儲存方式
+
+- 預設 `ACRORED_VISIT_STORE=auto`。新站有 pdo_sqlite 時使用 visits.sqlite3，否則使用 visits.jsonl，每行一筆 JSON，以檔案鎖協調讀寫。若希望固定使用檔案，請在主機端對所有相關 PHP 路徑設定 `ACRORED_VISIT_STORE=file`。本機指令的設定只作用於本機。
+- 自動模式會沿用既有格式。兩種檔案並存或只有 SQLite 檔卻缺少擴充時，請先確認原始資料和主機設定。切換模式不會轉換舊資料，請先備份。檔案模式會掃描紀錄，流量大時應評估 SQLite。
+- 管理頁顯示最近 250 筆，CSV 可匯出全部。閒置 30 分鐘或登入滿 8 小時須重新登入，PHP 的工作階段回收設定可能使期限更短。
+
+## Apache 與 Nginx
+
+兩者都須設定 HTTP 轉 HTTPS，確認 PHP 收到 HTTPS 狀態，並避免公開 PHP 原始碼。若由反向代理終止 TLS，請在受信任的伺服器端傳遞狀態。管理表單不依賴伺服器的 Basic 驗證。
+
+選用的 `ACRORED_ADMIN_IPS` 以逗號分隔個別 IP，依 PHP 的 REMOTE_ADDR 比對。若要連靜態入口一起限制，可採以下設定。範例 IP 須換成管理電腦對主機呈現的實際來源 IP。
+
+### Apache 2.4
+
+在網站目錄設定中加入以下規則。租用主機使用 .htaccess 時須允許相應的 AuthConfig 覆寫。另在 app 目錄設定 `Require all denied` 保護內部程式。
+
+```apache
+<FilesMatch "^(visit[.]html|visit[.]php|visit_log_download[.]php|clear_logs[.]php)$">
+    Require ip 192.0.2.10
+</FilesMatch>
+```
+
+### Nginx
+
+在 HTTPS server 區段加入 `location ^~ /app/ { return 404; }`。若需限制來源，請在 visit.html 與上述三個管理 PHP 路徑的既有處理區段加入 `allow 192.0.2.10;` 和 `deny all;`，保留 PHP-FPM 處理。自訂私有路徑或強制檔案模式時，所有相關 PHP 路徑含 data_collection.php 都要套用相同參數。
+
+```nginx
+fastcgi_param HTTPS $https if_not_empty;
+fastcgi_param ACRORED_DATA_DIR /home/account/acrored-private;
+fastcgi_param ACRORED_VISIT_STORE file;
+```
+
+## 上線驗收
+
+1. 未登入直接開啟管理頁與 CSV 下載網址，確認無法讀取資料。啟用來源限制時從未授權位址確認拒絕存取。
+2. 瀏覽公開頁面後登入，確認有新紀錄並能匯出 CSV。登出後再次請求下載，應無法取得資料。
+3. 清除功能限在隔離目錄用合成資料驗證。正式站勿以清除資料測試權限。
+
+參考 [PHP 工作階段安全](https://www.php.net/manual/en/features.session.security.management.php)、[Apache 來源限制](https://httpd.apache.org/docs/2.4/mod/mod_authz_host.html) 與 [Apache PHP-FPM 設定](https://httpd.apache.org/docs/2.4/mod/mod_proxy_fcgi.html)。
