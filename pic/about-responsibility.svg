@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 120 120" stroke-linejoin="round" stroke-linecap="round">
+<title>社會責任</title>
+<defs>
+  <linearGradient id="af-metal">
+    <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
+    <stop offset=".19" stop-color="#445973"/><stop offset=".8" stop-color="#172537"/>
+    <stop offset=".85" stop-color="#546984"/><stop offset="1" stop-color="#091323"/>
+  </linearGradient>
+  <linearGradient id="af-lid" x2=".3" y2="1">
+    <stop stop-color="#a7c3de"/><stop offset=".3" stop-color="#435c77"/>
+    <stop offset=".7" stop-color="#192e46"/><stop offset="1" stop-color="#66829c"/>
+  </linearGradient>
+  <linearGradient id="af-glass" x2=".2" y2="1">
+    <stop stop-color="#d6fcff"/><stop offset=".33" stop-color="#4cacfa"/>
+    <stop offset=".65" stop-color="#097dd6"/><stop offset="1" stop-color="#47faff"/>
+  </linearGradient>
+  <linearGradient id="af-drive">
+    <stop stop-color="#a2ffeb"/><stop offset=".24" stop-color="#38d3ac"/>
+    <stop offset=".7" stop-color="#08665e"/><stop offset="1" stop-color="#48f9bf"/>
+  </linearGradient>
+
+</defs>
+<ellipse cx="60" cy="107" rx="44" ry="8" fill="#06162c" opacity=".6"/>
+<path d="M17 105a43 7 0 0 0 86 0" fill="none" stroke="#46cdff" stroke-width="2" opacity=".7"/>
+<circle cx="55" cy="57" r="42" fill="url(#af-glass)" stroke="#c0fbff" stroke-width="2"/>
+<ellipse cx="55" cy="57" rx="20" ry="42" fill="none" stroke="#0a568a" stroke-width="3"/><path d="M14 57H96M21 33Q55 48 89 33M21 81Q55 66 89 81" fill="none" stroke="#0a568a" stroke-width="3"/>
+<path d="M62 94Q52 59 106 49Q114 99 62 94Z" fill="url(#af-drive)" stroke="#67ffcf" stroke-width="2"/>
+<path d="M53 104L94 64" fill="none" stroke="#caffec" stroke-width="4"/>
+
+</svg>

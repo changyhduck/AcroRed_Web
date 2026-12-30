@@ -114,6 +114,7 @@ async function checkPages(origin) {
     await command('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
     await command('Page.navigate', { url: origin + '/seeking_distributors.html' });
     await ready('/seeking_distributors.html');
+    await waitFor(() => evaluate("Array.from(document.querySelectorAll('.partner-benefits img')).every(img => img.naturalWidth > 0 && img.currentSrc.endsWith('.svg') && getComputedStyle(img.parentElement).borderWidth === '0px' && getComputedStyle(img.parentElement).backgroundImage === 'none')"), 'partner benefit icons');
     await click('.partner-intro a');
     assert.equal(await evaluate("location.hash"), '#distributorForm');
     assert.equal(await evaluate("document.querySelectorAll('.partner-benefits img').length"), 5);
@@ -291,6 +292,8 @@ async function checkPages(origin) {
     await ready('/about_acrored.html');
     await checkCardMotion(12);
     assert.equal(await evaluate("document.querySelectorAll('.about-values .feature-card img.product-card-icon').length"), 6);
+    assert.equal(await evaluate("document.querySelectorAll('.about-gallery img[src$=jpg]').length"), 3);
+    assert.equal(await evaluate("document.querySelectorAll('.about .product-card-icon[src$=svg]').length"), 12);
     for (const id of ['products', 'history', 'contact', 'intro']) {
       await click('#' + id + '-tab');
       assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('[role=tabpanel]:not([hidden])'), p => p.id)"), [id + '-content']);

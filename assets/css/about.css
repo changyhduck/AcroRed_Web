@@ -60,15 +60,17 @@
 }
 .about-values, .about-products { text-align: center; }
 .about-products { grid-template-columns: repeat(3, 1fr); }
-.about-products a, .about-services, #contact-content .grid > div {
+.about-services, #contact-content .grid > div {
   border: 1px solid var(--site-border);
   background: linear-gradient(145deg, #203651ed, #112137f5);
   border-radius: 1rem;
   padding: 1.5rem;
 }
+.about-values .feature-card, .about-products a { padding: 1rem; }
+.about .product-card-icon { width: clamp(5rem, 9vw, 7rem); margin-inline: auto; }
 .about-products a { font-size: 1.2rem; font-weight: 700; }
-.about-products a:hover { border-color: var(--site-link); color: var(--site-link); }
-.about-products img { margin-inline: auto; }
+.about-products a:hover { color: var(--site-link); text-decoration: underline; }
+.about-values p { text-wrap: balance; }
 .about-services, .about-history { max-width: 54rem; margin: auto; }
 .about-services li { display: flex; align-items: center; gap: 1rem; }
 .about-services li + li { margin-top: 1rem; }

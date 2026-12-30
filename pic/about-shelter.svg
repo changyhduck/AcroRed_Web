@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 120 120" stroke-linejoin="round" stroke-linecap="round">
+<title>避風港解決方案</title>
+<defs>
+  <linearGradient id="af-metal">
+    <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
+    <stop offset=".19" stop-color="#445973"/><stop offset=".8" stop-color="#172537"/>
+    <stop offset=".85" stop-color="#546984"/><stop offset="1" stop-color="#091323"/>
+  </linearGradient>
+  <linearGradient id="af-lid" x2=".3" y2="1">
+    <stop stop-color="#a7c3de"/><stop offset=".3" stop-color="#435c77"/>
+    <stop offset=".7" stop-color="#192e46"/><stop offset="1" stop-color="#66829c"/>
+  </linearGradient>
+  <linearGradient id="af-glass" x2=".2" y2="1">
+    <stop stop-color="#d6fcff"/><stop offset=".33" stop-color="#4cacfa"/>
+    <stop offset=".65" stop-color="#097dd6"/><stop offset="1" stop-color="#47faff"/>
+  </linearGradient>
+  <linearGradient id="af-drive">
+    <stop stop-color="#a2ffeb"/><stop offset=".24" stop-color="#38d3ac"/>
+    <stop offset=".7" stop-color="#08665e"/><stop offset="1" stop-color="#48f9bf"/>
+  </linearGradient>
+  <g id="af-stack" stroke="#8dffdb">
+    <path d="M0 8V36a23 7 0 0 0 46 0V8" fill="url(#af-drive)"/>
+    <path d="M0 17a23 7 0 0 0 46 0M0 26a23 7 0 0 0 46 0" fill="none" stroke-width="2"/>
+    <ellipse cx="23" cy="8" rx="23" ry="7" fill="url(#af-lid)" stroke="#caffef"/>
+  </g>
+</defs>
+<ellipse cx="60" cy="107" rx="44" ry="8" fill="#06162c" opacity=".6"/>
+<path d="M17 105a43 7 0 0 0 86 0" fill="none" stroke="#46cdff" stroke-width="2" opacity=".7"/>
+<path d="M17 64V98H103V64" fill="url(#af-lid)" stroke="#b8faff" stroke-width="2"/>
+<path d="M7 48L60 6 113 48 104 58 60 25 16 58Z" fill="url(#af-glass)" stroke="#b8faff" stroke-width="2"/>
+<use href="#af-stack" transform="translate(34 43) scale(1.14)"/><path d="M8 98Q21 89 34 98T60 98T86 98T112 98" fill="none" stroke="#67ffcf" stroke-width="5"/>
+
+</svg>

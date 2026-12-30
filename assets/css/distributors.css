@@ -22,19 +22,19 @@
   margin: 1.5rem auto 0;
   grid-template-columns: repeat(5, 1fr);
 }
-.partner-benefits li, #distributorForm {
+#distributorForm {
   border: 1px solid var(--site-border);
   border-radius: 1rem;
   background: linear-gradient(145deg, #203651ed, #112137f5);
   box-shadow: 0 12px 28px #050e1c40;
 }
 .partner-benefits li {
-  padding: 1.6rem .75rem 1.25rem;
+  padding: .75rem .25rem;
   font-size: 1.075rem;
   font-weight: 600;
   text-wrap: balance;
 }
-.partner-benefits img { margin-inline: auto; }
+.partner-benefits img { margin-inline: auto; width: clamp(6rem, 9vw, 7rem); }
 .partner-application > p, .partner-contact p { margin-top: .75rem; }
 .partner-application a, .partner-contact a { color: var(--site-link); overflow-wrap: anywhere; }
 .partners a:hover { text-decoration: underline; }
@@ -64,6 +64,6 @@
   .partner-benefits { margin-top: 2rem; }
   .partner-benefits ul, .partner-contact dl { grid-template-columns: 1fr; gap: .75rem; }
   .partner-benefits li { display: flex; align-items: center; gap: .75rem; padding: .8rem; text-align: left; font-size: 1rem; }
-  .partner-benefits img { margin: 0; width: 4rem; }
+  .partner-benefits img { margin: 0; width: 4rem; flex: none; }
   .partner-intro p { font-size: 1rem; }
 }
