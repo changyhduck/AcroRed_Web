@@ -2,8 +2,6 @@
 $routes = siteRoutes();
 $productGroups = siteProducts();
 $aboutUrl = $english ? '../about_acrored.html' : 'about_acrored.html';
-$alternateUrl = $english ? '../' . $page : ('en/' . ($routes[$page][1] === null ? 'index.html' : $page));
-$alternateLabel = $english ? '繁體中文' : ($routes[$page][1] === null ? 'English home' : 'English');
 $item = static function (string $href, string $label, string $page): string {
     $current = $href === $page ? ' aria-current="page"' : '';
     return '<a href="' . siteEscape($href) . '"' . $current . '>' . siteEscape($label) . '</a>';
@@ -54,13 +52,9 @@ $item = static function (string $href, string $label, string $page): string {
           <?php else: ?>
           <?= $item($aboutUrl, $routes['about_acrored.html'][0], $page) . "\n" ?>
           <?php endif; ?>
-          <details class="language-picker language-switcher">
-            <summary aria-label="<?= $english ? 'Language: English' : '語言：繁體中文' ?>"><?= $english ? 'English' : '繁體中文' ?></summary>
-            <ul>
-              <li><span aria-current="true"><?= $english ? 'English' : '繁體中文' ?></span></li>
-              <li><a href="<?= siteEscape($alternateUrl) ?>" lang="<?= $english ? 'zh-Hant' : 'en' ?>" hreflang="<?= $english ? 'zh-Hant' : 'en' ?>"><?= $alternateLabel ?></a></li>
-            </ul>
-          </details>
+          <?php if ($english): ?>
+          <a href="../<?= siteEscape($page) ?>" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+          <?php endif; ?>
         </div>
       </nav>
     </div>

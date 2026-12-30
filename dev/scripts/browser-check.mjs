@@ -175,15 +175,12 @@ async function checkPages(origin) {
     await click('#nav-toggle');
     await click('.site-nav-disclosure summary');
     assert.equal(await evaluate("document.querySelector('.site-nav-disclosure').open"), true);
-    await click('.language-picker summary');
-    assert.equal(await evaluate("document.querySelector('.language-picker').open"), true);
-    assert.equal(await evaluate("document.querySelector('.site-nav-disclosure').open"), false);
+    assert.equal(await evaluate("document.querySelector('#site-nav .language-picker, #site-nav a[href^=\"en/\"]')"), null);
     await click('main');
-    assert.equal(await evaluate("document.querySelector('.language-picker').open"), false);
-    await click('#nav-toggle');
-    await click('.language-picker summary');
-    await click('.language-picker a');
+    assert.equal(await evaluate("document.querySelector('.site-nav-disclosure').open"), false);
+    await command('Page.navigate', { url: origin + '/en/cloud_computing.html' });
     await ready('/en/cloud_computing.html');
+    assert.equal(await evaluate("document.querySelector('#site-nav a[lang=zh-Hant]').pathname"), '/cloud_computing.html');
     assert.equal(await evaluate('document.documentElement.lang'), 'en');
     await checkBrand('English mobile bilingual wordmark');
     const checkProductSections = async (path, sections) => {

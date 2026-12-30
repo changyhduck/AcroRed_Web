@@ -46,8 +46,8 @@
 
 ## 多語系架構
 
-- `index.html` 與根目錄公開頁保留繁中網址，頁面使用 `lang="zh-Hant"`。英文頁放在 `en/`，使用 `lang="en"`。語言由網址決定，訪客透過原生 HTML 下拉選單內的連結切換，可用鍵盤操作。
-- `templates/site.php` 維護頁面與語系對應。雙語頁各自有 `canonical`，並互列 `zh-Hant`、`en` 及 `x-default`。只提供繁中的頁面將語言連結標為「English home」。[Google Search Central 多語版本指南](https://developers.google.com/search/docs/specialty/international/localized-versions)
+- `index.html` 與根目錄公開頁保留繁中網址，頁面使用 `lang="zh-Hant"`。英文頁放在 `en/`，使用 `lang="en"`。語言由網址決定，英文校對期間暫停顯示語言選單，英文頁保留返回對應繁中頁的連結。
+- `templates/site.php` 維護頁面與語系對應。雙語頁各自有 `canonical`，並互列 `zh-Hant`、`en` 及 `x-default`。[Google Search Central 多語版本指南](https://developers.google.com/search/docs/specialty/international/localized-versions)
 - 翻譯產品或技術資料頁時，調整 `templates/english.php` 的內容及語系對應，並執行 `php scripts/render-site.php` 產生公開 HTML。英文首頁正文在 `en/index.html` 維護。新頁面需核對正文、SEO 欄位、替代文字及表單標籤。
 - `templates/header.php` 與 `templates/footer.php` 提供共用版型。`assets/js/inquiry.js` 依表單欄位標籤、`data-subject-template`、`data-requirements-label` 及 `data-message-label` 產生各語系草稿。
 - 部署後確認 `/`、`/en/` 與各組 `canonical`、`hreflang` 指向的正式網址均可取得所屬語言的內容。
