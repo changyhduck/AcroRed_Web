@@ -1,32 +1,8 @@
 <?php
-
-declare(strict_types=1);
-
-require_once __DIR__ . '/app/visit-store.php';
-
-header('Cache-Control: no-store');
-if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'GET') {
-    header('Allow: GET');
-    http_response_code(405);
-    exit;
-}
-
-$title = $_GET['title'] ?? '';
-$ip = $_SERVER['REMOTE_ADDR'] ?? '';
-if (!is_string($title) || strlen($title) > 1024 || preg_match('//u', $title) !== 1 || !filter_var($ip, FILTER_VALIDATE_IP)) {
-    http_response_code(400);
-    exit;
-}
-
-$domain = gethostbyaddr($ip);
-$time = new DateTimeImmutable('now', new DateTimeZone('Asia/Taipei'));
-try {
-    visitInsert(openVisitStore())->execute([
-        'time' => $time->format('Y-m-d H:i:s'),
-        'ip' => $ip,
-        'domain' => $domain === false || $domain === $ip ? '' : $domain,
-        'title' => $title,
-    ]);
-} catch (Throwable $error) {
-    visitStoreError($error);
+define('ACRORED_VISIT_ENTRY', true);
+if (version_compare(PHP_VERSION, '8.1', '<')) {
+    require dirname(__FILE__) . '/app/visit-legacy.php';
+    legacyCollect();
+} else {
+    require dirname(__FILE__) . '/app/modern-data_collection.php';
 }

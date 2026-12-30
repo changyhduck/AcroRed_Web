@@ -20,7 +20,12 @@ try {
     if (strlen($password) < 12 || strlen($password) > 72) {
         throw new RuntimeException('密碼長度須為 12 至 72 位元組。');
     }
-    $data = json_encode(['username' => $user, 'hash' => password_hash($password, PASSWORD_DEFAULT)], JSON_THROW_ON_ERROR);
+    $hash = password_hash($password, PASSWORD_BCRYPT);
+    $data = json_encode([
+        'username' => $user,
+        'hash' => $hash,
+        'pbkdf2_sha256_600000' => hash_pbkdf2('sha256', $password, $hash, 600000),
+    ], JSON_THROW_ON_ERROR);
     $store = ($argv[2] ?? '') === '--credentials-only' ? null : openVisitStore();
     $file = @fopen($directory . '/visit-admin.json', 'xb');
     if (!$file) throw new RuntimeException('設定已存在或無法建立，未覆寫管理帳密。');

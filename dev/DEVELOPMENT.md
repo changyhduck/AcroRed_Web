@@ -31,7 +31,11 @@
 
 本機與 CI 使用 PHP 8.4、DOM、`pdo_sqlite` 與 Git。執行 `php scripts/serve.php` 啟動回送位址的測試伺服器。未指定資料目錄時，本機啟動器使用系統暫存目錄。Node.js 24 與 Chrome 僅供瀏覽器回歸檢查使用。[PHP 內建網頁伺服器](https://www.php.net/manual/en/features.commandline.webserver.php)
 
-### 部署與資料遷移
+### 訪問紀錄跨版本支援
+
+四個公開入口須維持 PHP 5.2.17 可解析語法，依 PHP 版本載入 app/visit-legacy.php 或 app/modern-*.php。兩條路徑共用 visit.php 的 HTML 和 JSON Lines 四欄格式。PHP 8.5 維持原本的 Session、bcrypt 與 SQLite 選項。舊版使用獨立工作階段、簽章 Cookie、CSRF 權杖和 PBKDF2-HMAC-SHA256。管理檔僅在本機以現代 PHP 建立，使用含隨機鹽的 bcrypt 字串作為 PBKDF2 的鹽，依 [OWASP 密碼儲存建議](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) 使用 600,000 次迭代。更新步驟見 [租用主機部署指南](VISIT_SETUP.md)。勿將舊版 CGI 測試工具放到公開網站。
+
+## 部署與資料遷移
 
 在 `dev/` 內執行 `php scripts/publish.php`，再用 `node scripts/browser-check.mjs --release` 測試實際產物。若版型過期，檢查後執行 `php scripts/render-site.php` 同步版型，再重新發布。
 

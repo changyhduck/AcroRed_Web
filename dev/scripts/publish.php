@@ -22,6 +22,8 @@ function releaseFiles(): array
     $files = [
         'visit.html', 'visit.php', 'visit_log_download.php', 'clear_logs.php',
         'data_collection.php', 'ip_location.php', 'ipl.php',
+        'app/visit-legacy.php', 'app/modern-visit.php', 'app/modern-clear_logs.php',
+        'app/modern-data_collection.php', 'app/modern-visit_log_download.php',
         'app/ip-location.php', 'app/visit-admin.php', 'app/visit-store.php',
     ];
     foreach (siteRoutes() as $page => [, $english]) {
@@ -129,6 +131,9 @@ try {
         $stage = null;
     }
     if (!is_file($private . '/visit-admin.json')) echo "首次啟用訪問管理前，請依 dev/VISIT_SETUP.md 設定 private/visit-admin.json。\n";
+    elseif (!isset(json_decode(file_get_contents($private . '/visit-admin.json'), true)['pbkdf2_sha256_600000'])) {
+        echo "現有管理設定僅支援新版 PHP。部署至 5.2.17 前請依 dev/VISIT_SETUP.md 更新。\n";
+    }
     printf("發布驗證完成：%s，共 %d 個公開檔案。\n", $public, count($files));
 } catch (Throwable $error) {
     fwrite(STDERR, $error->getMessage() . "\n");

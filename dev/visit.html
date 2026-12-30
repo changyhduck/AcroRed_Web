@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <title>訪問紀錄管理 | 瑞紅科技</title>
+  <link rel="stylesheet" href="assets/css/visit.css">
   <script>
     const target = new URL('visit.php?login=1', location.href);
     if (target.protocol === 'http:' && !['localhost', '127.0.0.1', '[::1]'].includes(target.hostname)) {
@@ -14,6 +15,6 @@
   </script>
 </head>
 <body>
-  <p><a href="visit.php?login=1">前往訪問紀錄管理登入頁</a></p>
+  <main class="login"><h1>訪問紀錄管理</h1><p><a href="visit.php?login=1">前往登入頁</a></p></main>
 </body>
 </html>

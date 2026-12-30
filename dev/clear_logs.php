@@ -1,35 +1,8 @@
 <?php
-
-declare(strict_types=1);
-
-require_once __DIR__ . '/app/visit-admin.php';
-
-requireVisitAdmin();
-header('Content-Type: application/json; charset=utf-8');
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Allow: POST');
-    http_response_code(405);
-    exit('{"error":"Only POST method allowed"}');
+define('ACRORED_VISIT_ENTRY', true);
+if (version_compare(PHP_VERSION, '8.1', '<')) {
+    require dirname(__FILE__) . '/app/visit-legacy.php';
+    legacyClear();
+} else {
+    require dirname(__FILE__) . '/app/modern-clear_logs.php';
 }
-
-if (!visitValidToken() || ($_POST['confirm'] ?? '') !== '1') {
-    http_response_code(403);
-    exit('{"error":"Confirmation required"}');
-}
-
-try {
-    $store = openVisitStore();
-    if ($store instanceof VisitFile) {
-        $store->clear();
-    } else {
-        $store->exec('DELETE FROM visits');
-    }
-} catch (Throwable $error) {
-    visitStoreError($error);
-}
-
-if (($_POST['return'] ?? '') === 'visit') {
-    header('Location: visit.php?login=1', true, 303);
-    exit;
-}
-echo '{"success":true,"message":"Logs cleared successfully"}';

@@ -1,12 +1,20 @@
 # 訪問紀錄管理部署指南
 
+## 從既有發布版更新到 PHP 5.2.17 與 8.5 共用版
+
+1. 先備份遠端網站與私人目錄。使用 SFTP 或主機商的加密檔案管理介面，將 `release/public_html/` 內的檔案合併到網站根目錄。務必一併上傳 `app/` 下的 PHP 檔案。網站文件根目錄不得指向 release 或其上一層。
+2. **這次也需要更新私人設定。** 使用相同帳密產生的雙版本 `release/private/visit-admin.json` 置於網站根目錄旁的 `private/`。只更新該檔，勿覆蓋 `visits.jsonl`、sessions 或其他既有資料。若遠端已更改帳密，請先確認要保留的帳號。僅有舊密碼雜湊時無法直接轉換，請在本機備份並移出舊設定，依下方第 3 步用原密碼或新密碼重新建立。
+3. 開啟 HTTPS 網址 `/visit.html`，確認登入表單正常，瀏覽首頁後重新整理管理頁，核對新紀錄及 CSV，再登出。若顯示 503，依訊息檢查私有路徑、雙版本設定、PHP 擴充與 Session 權限。若回傳 500，請主機商檢查 PHP 錯誤紀錄，避免公開 phpinfo 或帳密。
+4. PHP 5.2.17 只用 JSON Lines 和表單登入，需 JSON、Filter、Hash（SHA-256）、Session、檔案鎖及私有目錄讀寫。須允許 PHP 在 private 下建立 sessions 子目錄及設定工作階段路徑和 Cookie 選項。不得同時指定主機環境變數的管理帳密。PHP 8.5 仍支援原有登入方式與 SQLite。要交替使用兩版本，請沿用同一份 JSON Lines，若新版主機有 SQLite 擴充且尚無紀錄，先設定 `ACRORED_VISIT_STORE=file`。切換後請重新登入。
+5. 只有訪問管理、收集、匯出與清除支援舊版。IP 地理位置查詢、開發及發布工具仍使用現代 PHP。PHP 5.2 已於 2011 年停止安全更新，程式相容無法修補執行環境，請優先規劃移轉到受支援的 PHP。參閱 [PHP 官方版本狀態](https://www.php.net/eol.php)。
+
 ## 租用主機沒有 SQL 時
 
 不需要申請 MySQL。主機須能透過 HTTPS 執行 PHP（建議 8.4），支援 PHP 工作階段、檔案鎖定及網站根目錄外的私有檔案讀寫。只有靜態空間時無法使用管理功能。
 
 1. 執行 `php dev/scripts/publish.php` 後，將 `release/public_html/` 的內容上傳到網站根目錄，例如 `/home/account/public_html`。切勿將整個 release 放入網站根目錄。
 2. 在檔案管理員建立同層的 `/home/account/private`。若已設定 `ACRORED_DATA_DIR`，以指定路徑為準。否則程式會在文件根目錄的上一層尋找私有目錄。舊站若仍有 `acrored-private/`，會優先沿用，避免切換到空目錄。要改名時請先備份、暫停寫入，再將原目錄整個改名為 `private/`，同步更新已設定的路徑。若目標目錄已存在，請勿覆蓋。請確定其他網站也無法公開讀取它。若 PHP 與帳戶同一身分，目錄權限可設為 700，檔案為 600。若受 open_basedir 限制，請主機商提供允許讀寫的私有路徑。
-3. 若本機 `release/private/visit-admin.json` 已備妥，直接進入第 4 步。否則在本機專案根目錄開啟新的 PowerShell，確認可執行 PHP CLI，再執行以下指令。請為正式站設定獨立密碼，長度為 12 至 72 位元組。工具不會覆寫既有帳密。
+3. 若本機 `release/private/visit-admin.json` 已備妥且含 `pbkdf2_sha256_600000`，直接進入第 4 步。否則在本機專案根目錄開啟新的 PowerShell，確認可執行 PHP CLI，再執行以下指令。請為正式站設定獨立密碼，長度為 12 至 72 位元組。工具不會覆寫既有帳密。
 
 ```powershell
 $private = (Resolve-Path 'release/private').Path
@@ -21,7 +29,7 @@ Remove-Variable cred
 Remove-Item Env:ACRORED_DATA_DIR, Env:ACRORED_VISIT_STORE
 ```
 
-4. 從本機 `release/private/` **只取 visit-admin.json**，透過 SFTP 或主機商的 HTTPS 檔案管理員放入遠端私有目錄。檔案包含帳號與密碼雜湊，請勿放到公開目錄或 Git。已有環境變數 `ACRORED_ADMIN_USER` 和 `ACRORED_ADMIN_PASSWORD_HASH` 時優先使用它們。
+4. 從本機 `release/private/` **只取 visit-admin.json**，透過 SFTP 或主機商的 HTTPS 檔案管理員放入遠端私有目錄。檔案包含帳號與密碼雜湊，請勿放到公開目錄或 Git。PHP 8.5 已有環境變數 `ACRORED_ADMIN_USER` 和 `ACRORED_ADMIN_PASSWORD_HASH` 時優先使用它們。
 5. 以 HTTPS 開啟網站的 `/visit.html`，使用剛建立的帳密登入。日後只更新 public_html，保留主機端 private，勿以空目錄同步或刪除遠端紀錄。
 
 ## 儲存方式
