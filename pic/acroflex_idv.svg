@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-weight="600" role="img" aria-labelledby="title desc">
-<title id="title">超融合智慧桌面雲（IDV）架構圖</title>
-<desc id="desc">虛擬機器資料集中儲存於 AcroFlex 桌面雲。虛擬機器在智慧文書工作站、智慧繪圖工作站或智慧工控工作站上執行。</desc>
+<title id="title">AcroFlex 智慧桌面雲（IDV）架構圖</title>
+<desc id="desc">AcroIDV 是 AcroServer 的智慧桌面雲選購功能。三組桌面資料集中儲存於總公司資料中心的兩台 AcroCube 超融合主機。虛擬機器在智慧文書工作站、智慧 3D 工作站或智慧工控工作站上執行。</desc>
 <defs>
   <linearGradient id="af-metal">
     <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
@@ -73,18 +73,43 @@
     <path d="M0 7V14" fill="none" stroke="#0b2742" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
   </g>
 </defs>
-<text x="720" y="54" font-size="36" fill="#edf7ff">超融合智慧桌面雲（IDV）架構圖</text>
+<text x="720" y="54" font-size="36" fill="#edf7ff">AcroFlex 智慧桌面雲（IDV）架構圖</text>
 <text x="1250" y="49" font-size="18" fill="#9bd4ff">瑞紅科技股份有限公司</text>
-<rect x="64" y="88" width="1312" height="58" rx="16" fill="url(#platform)" stroke="#69dfff" stroke-width="2"/><text x="720" y="127" font-size="30" fill="#edf7ff">AcroFlex 桌面雲  ·  集中儲存虛擬機器資料</text><rect x="64" y="164" width="1312" height="196" rx="16" fill="#10233b" stroke="#365b7f" stroke-width="2"/><g transform="translate(236 195)"><use href="#af-storage" x="-55" y="-6"/><text x="0" y="125" font-size="23" fill="#9bd4ff">超融合主機（2U24B）</text></g>
-<g transform="translate(1204 195)"><use href="#af-storage" x="-55" y="-6"/><text x="0" y="125" font-size="23" fill="#9bd4ff">超融合主機（2U24B）</text></g>
-<path d="M310 244H414M1026 244H1130" fill="none" stroke="#79f3d2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="720" y="201" font-size="25" fill="#9bd4ff">總公司資料中心</text><g transform="translate(516 220)"><rect x="-96" y="0" width="192" height="76" rx="12" fill="#0a2030" stroke="#358a86" stroke-width="2"/><g transform="translate(-83 19) scale(.8)"><use href="#af-stack" x="0" y="0"/></g><text x="21" y="32" font-size="19" fill="#edf7ff">桌面 1 – 10</text><text x="21" y="58" font-size="19" fill="#79f3d2">資料</text></g>
-<g transform="translate(720 220)"><rect x="-96" y="0" width="192" height="76" rx="12" fill="#0a2030" stroke="#358a86" stroke-width="2"/><g transform="translate(-83 19) scale(.8)"><use href="#af-stack" x="0" y="0"/></g><text x="21" y="32" font-size="19" fill="#edf7ff">桌面 11 – 60</text><text x="21" y="58" font-size="19" fill="#79f3d2">資料</text></g>
-<g transform="translate(924 220)"><rect x="-96" y="0" width="192" height="76" rx="12" fill="#0a2030" stroke="#358a86" stroke-width="2"/><g transform="translate(-83 19) scale(.8)"><use href="#af-stack" x="0" y="0"/></g><text x="21" y="32" font-size="19" fill="#edf7ff">桌面 61 – 100</text><text x="21" y="58" font-size="19" fill="#79f3d2">資料</text></g>
-<text x="720" y="336" font-size="22" fill="#9bd4ff">集中管理桌面設定、資安控管與版本更新</text><path d="M720 360V381H436V411M436 461V534M545 435H895" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><use href="#net" x="436" y="447"/><text x="436" y="448" font-size="23" fill="#edf7ff">公司內部網路</text><use href="#net" x="1004" y="447"/><text x="1004" y="448" font-size="23" fill="#edf7ff">網際網路</text><g transform="translate(720 435)"><rect x="-89" y="-26" width="178" height="52" rx="12" fill="#422e25" stroke="#ffc878" stroke-width="2"/><path d="M-67 -13L-50 -8V3L-67 15L-81 3V-8Z" fill="none" stroke="#ffcf80" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="16" y="9" font-size="23" fill="#ffcf80">防火牆</text></g>
-<path d="M1004 461V534" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="64" y="534" width="1312" height="58" rx="16" fill="url(#platform)" stroke="#69dfff" stroke-width="2"/><text x="720" y="573" font-size="30" fill="#edf7ff">分散運算  ·  虛擬機器在智慧工作站上執行</text><g transform="translate(280 620)"><path d="M0 -28V0" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-214" y="0" width="428" height="168" rx="16" fill="#10233b" stroke="#45739f" stroke-width="2"/><g transform="translate(-124 35)"><use href="#screen" x="0" y="0"/><rect x="-16" y="16" width="32" height="43" rx="3" fill="#19467e" stroke="#bcf5ff" stroke-width="2"/><path d="M-9 27H9M-9 37H9M-9 47H3" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+<rect x="64" y="88" width="1312" height="58" rx="16" fill="url(#platform)" stroke="#69dfff" stroke-width="2"/><text x="720" y="127" font-size="30" fill="#edf7ff">AcroIDV（AcroServer 選購功能） ·  桌面雲集中儲存虛擬機器資料</text>
+<g transform="translate(360 165)">
+  <rect x="-156" width="312" height="66" rx="14" fill="#0a2634" stroke="#45b5a4" stroke-width="2"/>
+  <use href="#af-stack" x="-134" y="11"/>
+  <text x="28" y="42" font-size="25" fill="#a0ffe3">桌面 1 – 10 資料</text>
+</g>
+<g transform="translate(720 165)">
+  <rect x="-156" width="312" height="66" rx="14" fill="#0a2634" stroke="#45b5a4" stroke-width="2"/>
+  <use href="#af-stack" x="-134" y="11"/>
+  <text x="28" y="42" font-size="25" fill="#a0ffe3">桌面 11 – 60 資料</text>
+</g>
+<g transform="translate(1080 165)">
+  <rect x="-156" width="312" height="66" rx="14" fill="#0a2634" stroke="#45b5a4" stroke-width="2"/>
+  <use href="#af-stack" x="-134" y="11"/>
+  <text x="28" y="42" font-size="25" fill="#a0ffe3">桌面 61 – 100 資料</text>
+</g>
+<path d="M360 231V249H1080V231M720 231V249M436 249V273M1004 249V273" fill="none" stroke="#79f3d2" stroke-width="3"/>
+<g fill="#79f3d2">
+  <circle cx="436" cy="249" r="5"/>
+  <circle cx="720" cy="249" r="5"/>
+  <circle cx="1004" cy="249" r="5"/>
+</g>
+<use href="#af-storage" transform="translate(370 265) scale(1.18)"/>
+<use href="#af-storage" transform="translate(938 265) scale(1.18)"/>
+<text x="225" y="317" font-size="33" fill="#edf7ff">AcroCube</text>
+<text x="225" y="350" font-size="22" fill="#9bd4ff">超融合主機（2U24B）</text>
+<text x="1215" y="317" font-size="33" fill="#edf7ff">AcroCube</text>
+<text x="1215" y="350" font-size="22" fill="#9bd4ff">超融合主機（2U24B）</text>
+<text x="720" y="305" font-size="26" fill="#edf7ff">總公司資料中心</text>
+<text x="720" y="343" font-size="21" fill="#9bd4ff">集中管理桌面設定、資安控管與版本更新</text>
+<path d="M1004 376V392H436M436 376V430M436 494V534M545 455H895" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><use href="#net" x="436" y="467"/><text x="436" y="468" font-size="23" fill="#edf7ff">公司內部網路</text><use href="#net" x="1004" y="467"/><text x="1004" y="468" font-size="23" fill="#edf7ff">網際網路</text><g transform="translate(720 455)"><rect x="-89" y="-26" width="178" height="52" rx="12" fill="#422e25" stroke="#ffc878" stroke-width="2"/><path d="M-67 -13L-50 -8V3L-67 15L-81 3V-8Z" fill="none" stroke="#ffcf80" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="16" y="9" font-size="23" fill="#ffcf80">防火牆</text></g>
+<path d="M1004 494V534" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="64" y="534" width="1312" height="58" rx="16" fill="url(#platform)" stroke="#69dfff" stroke-width="2"/><text x="720" y="573" font-size="30" fill="#edf7ff">分散運算  ·  虛擬機器在智慧工作站上執行</text><g transform="translate(280 620)"><path d="M0 -28V0" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-214" y="0" width="428" height="168" rx="16" fill="#10233b" stroke="#45739f" stroke-width="2"/><g transform="translate(-124 35)"><use href="#screen" x="0" y="0"/><rect x="-16" y="16" width="32" height="43" rx="3" fill="#19467e" stroke="#bcf5ff" stroke-width="2"/><path d="M-9 27H9M-9 37H9M-9 47H3" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
 <text x="67" y="54" font-size="26" fill="#edf7ff">智慧文書工作站</text><use href="#af-cpu" x="-30" y="84"/><text x="93" y="115" font-size="22" fill="#79f3d2">執行虛擬機器</text></g>
 <g transform="translate(720 620)"><path d="M0 -28V0" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-214" y="0" width="428" height="168" rx="16" fill="#10233b" stroke="#45739f" stroke-width="2"/><g transform="translate(-124 35)"><use href="#screen" x="0" y="0"/><path d="M0 15L22 27V50L0 62L-22 50V27ZM-22 27L0 39L22 27M0 39V62" fill="none" stroke="#79f3d2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
-<text x="67" y="54" font-size="26" fill="#edf7ff">智慧繪圖工作站</text><use href="#af-cpu" x="-30" y="84"/><text x="93" y="115" font-size="22" fill="#79f3d2">執行虛擬機器</text></g>
+<text x="67" y="54" font-size="26" fill="#edf7ff">智慧 3D 工作站</text><use href="#af-cpu" x="-30" y="84"/><text x="93" y="115" font-size="22" fill="#79f3d2">執行虛擬機器</text></g>
 <g transform="translate(1160 620)"><path d="M0 -28V0" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-214" y="0" width="428" height="168" rx="16" fill="#10233b" stroke="#45739f" stroke-width="2"/><g transform="translate(-124 35)"><use href="#screen" x="0" y="0"/><path d="M-40 40H-24L-14 18L-2 57L10 32L21 40H40" fill="none" stroke="#ffcf80" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
 <text x="67" y="54" font-size="26" fill="#edf7ff">智慧工控工作站</text><use href="#af-cpu" x="-30" y="84"/><text x="93" y="115" font-size="22" fill="#79f3d2">執行虛擬機器</text></g>
 <path d="M65 819H1375" fill="none" stroke="#345276" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="225" y="873" font-size="24" fill="#9bd4ff">辦公座位</text><text x="555" y="873" font-size="24" fill="#9bd4ff">會議室</text><text x="885" y="873" font-size="24" fill="#9bd4ff">居家辦公</text><text x="1215" y="873" font-size="24" fill="#9bd4ff">分公司或客戶端</text>

@@ -125,17 +125,36 @@ async function checkPages(origin) {
     assert.equal(await evaluate("document.querySelectorAll('#distributorForm :checked').length"), 2);
     await command('Page.navigate', { url: origin + '/cloud_computing.html' });
     await ready('/cloud_computing.html');
+    const checkCloudCards = (count = 3) => waitFor(() => evaluate(`[...document.querySelectorAll('.cloud-card img')].filter(img => {
+      const style = getComputedStyle(img.parentElement);
+      return img.currentSrc.endsWith('.svg') && img.naturalWidth > 0 &&
+        style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.backgroundImage === 'none' &&
+        parseFloat(style.borderTopWidth) === 0 && style.boxShadow === 'none';
+    }).length === ${count}`), 'transparent cloud product icons');
+    await checkCloudCards();
     const checkAcroFlex = text => {
-      for (const term of ['AcroFlex', 'AcroServer', 'Hypervisor', 'AcroSAN', 'SDN', 'AcroCube']) {
+      for (const term of ['AcroFlex', 'AcroServer', 'Hypervisor', 'AcroSAN', 'SDN', 'AcroCube', 'AcroBK', 'AcroPFP', 'UPS']) {
         assert.ok(text.includes(term), 'Missing AcroFlex product term: ' + term);
       }
     };
+    for (const [id, feature] of [['smart-desktop-cloud', 'AcroIDV'], ['desktop-cloud', 'AcroVDI']]) {
+      const intro = await evaluate("document.getElementById('" + id + "').innerText");
+      assert.ok(intro.includes(feature) && intro.includes('AcroServer') && intro.includes('選購'));
+    }
     checkAcroFlex(await evaluate("document.querySelector('#host-cloud .cloud-intro').innerText"));
     checkAcroFlex(await evaluate("fetch('/pic/acroflex_vm.svg').then(r => r.text()).then(svg => Array.from(new DOMParser().parseFromString(svg, 'image/svg+xml').querySelectorAll('text'), t => t.textContent).join(' '))"));
     assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.cloud-card'), a => document.querySelector(a.hash).querySelectorAll('.step-number').length)"), [9, 5, 5]);
     assert.equal(await evaluate("document.querySelector('#cloud-media video').hasAttribute('src')"), false);
     for (const [type, title] of [['vm', '主機雲'], ['idv', '智慧桌面雲'], ['vdi', '桌面雲']]) {
       const src = 'pic/acroflex_' + type + '.svg';
+      if (type === 'vdi') {
+        const counts = await evaluate(`fetch('/pic/acroflex_vdi.svg').then(r => r.text()).then(svg => {
+          const diagram = new DOMParser().parseFromString(svg, 'image/svg+xml');
+          return ['#cloud-vm', '#af-hybrid'].map(icon =>
+            diagram.querySelectorAll('use[href="' + icon + '"]').length);
+        })`);
+        assert.deepEqual(counts, [3, 2]);
+      }
       await click('.cloud-preview[href="' + src + '"]');
       assert.equal(await evaluate("document.querySelector('#cloud-media[open] img').alt"), title + '架構圖');
       await waitFor(() => evaluate("document.querySelector('#cloud-media img').naturalWidth === 1440 && document.querySelector('#cloud-media img').currentSrc === location.origin + '/" + src + "'"), type + ' diagram loaded');
@@ -169,6 +188,7 @@ async function checkPages(origin) {
     const checkProductSections = async (path, sections) => {
       await command('Page.navigate', { url: origin + path });
       await ready(path);
+      await checkCloudCards(path === '/client.html' ? 4 : sections.length);
       for (const [id, count] of sections) {
         await click(`.cloud-card[href="#${id}"]`);
         assert.equal(await evaluate('location.hash'), '#' + id);
@@ -184,12 +204,40 @@ async function checkPages(origin) {
       }
     };
     await checkProductSections('/cloud_storage.html', [['iscsi', 3], ['nas', 4], ['airgap', 7]]);
+    const hostCloudBlocks = await evaluate(`Promise.all(['nas_storage', 'shelter_storage', 'bk_struct', 'sec_solution'].map(async name => {
+      const response = await fetch('/pic/' + name + '.svg');
+      const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+      return svg.getElementById('acroflex-host-cloud').textContent;
+    }))`);
+    checkAcroFlex(hostCloudBlocks[0]);
+    for (const block of hostCloudBlocks.slice(1)) assert.equal(block, hostCloudBlocks[0]);
     await checkProductSections('/edge_computing.html', [
       ['smart-office-workstation', 4], ['smart-graphics-workstation', 4], ['smart-industrial-workstation', 4]
     ]);
+    const workstationLabels = await evaluate(`Promise.all([1, 2, 3].map(async n => {
+      const response = await fetch('/pic/idv_type' + n + '.svg');
+      const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+      return Array.from(svg.querySelectorAll('text'), node => node.textContent);
+    }))`);
+    for (const [i, labels] of workstationLabels.entries()) {
+      assert.ok(labels.some(label => label.includes('文書處理')));
+      assert.ok(labels.includes('本地快取（Cache）'));
+      assert.ok(labels.includes(i === 2 ? '標配' : '選購'));
+      assert.ok(labels.includes(['3D 繪圖卡、控制卡', '3D 繪圖卡', '控制卡'][i]));
+      assert.ok(labels.includes(i === 0 ? '不需要' : '必備'));
+    }
+    assert.ok(workstationLabels[2].some(label => /網路.*機房.*離線作業/.test(label)));
     await checkProductSections('/client.html', [
       ['office-thin-client', 3], ['professional-thin-client', 4], ['industrial-thin-client', 2]
     ]);
+    const cloudDesktops = await evaluate(`Promise.all(['arm_tc', 'tc_pro', 'tc_indu'].map(async name => {
+      const response = await fetch('/pic/' + name + '.svg');
+      const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+      return svg.querySelectorAll('#cloud-desktops use[href="#virtual-desktop"]').length === 3 &&
+        svg.getElementById('cloud-desktops').textContent.includes('虛擬桌面在雲端執行') &&
+        [...svg.querySelectorAll('text')].some(label => label.textContent.includes('AcroTC'));
+    }))`);
+    assert.deepEqual(cloudDesktops, [true, true, true]);
     await click('.cloud-card[href="#acroviewer"]');
     assert.equal(await evaluate('location.hash'), '#acroviewer');
     assert.equal(await evaluate("document.querySelectorAll('#acroviewer .step-number').length"), 4);
@@ -243,6 +291,7 @@ async function checkPages(origin) {
 
     await command('Page.navigate', { url: origin + '/backup.html' });
     await ready('/backup.html');
+    await checkCloudCards(2);
     assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.cloud-card'), a => document.querySelector(a.hash).querySelectorAll('.step-number').length)"), [3, 5]);
     for (const clip of ['bk_struct', 'snapshot', 'acrobk']) {
       const diagram = 'pic/' + clip + '.svg';
@@ -286,6 +335,7 @@ async function checkPages(origin) {
     await checkCardMotion(2);
     await command('Page.navigate', { url: origin + '/info_security.html' });
     await ready('/info_security.html');
+    await checkCloudCards(4);
     await checkCardMotion(4);
     assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#components ul'), list => list.children.length)"), [1, 3, 2, 5]);
     for (const clip of ['sec_solution', 'sec_5_view']) {

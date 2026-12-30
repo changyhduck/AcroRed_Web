@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-weight="600" role="img" aria-labelledby="title desc">
 <title id="title">AcroFlex 超融合主機雲（VM）架構圖</title>
-<desc id="desc">AcroFlex 是包含 AcroServer（Hypervisor）、AcroSAN（SDN）及 AcroCube 超融合主機硬體的軟硬體套裝產品。超融合主機連接兩台 SAN 交換機與兩台通訊交換機，搭配 UPS 和備份儲存器。工廠與辦公室由區域網路連入，客戶與服務由網際網路連入。</desc>
+<desc id="desc">AcroFlex 是包含 AcroServer（Hypervisor）、AcroSAN（SDN）、AcroCube 超融合主機硬體、AcroBK 虛擬機器備份及 AcroPFP 停電防護的軟硬體套裝產品。超融合主機連接兩台 SAN 交換機與兩台通訊交換機，AcroPFP 配合 UPS 提供停電防護，AcroBK 將虛擬機器備份至備份儲存器。工廠與辦公室由區域網路連入，客戶與服務由網際網路連入。</desc>
 <defs>
   <linearGradient id="af-metal">
     <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
@@ -94,13 +94,19 @@
 <use href="#vm" x="1340" y="0"/><text x="1340" y="123" font-size="24" fill="#ecf6ff">電子看板</text><text x="1340" y="155" font-size="21" fill="#9bcaff">伺服器</text>
 <text x="805" y="135" font-size="22" fill="#ecf6ff">…</text>
 <rect x="53" y="200" width="1354" height="119" rx="20" fill="url(#platform)" stroke="#71daff" stroke-width="3"/>
-<path d="M730 216V303" stroke="#78bada" stroke-width="2"/>
-<use href="#af-cpu" transform="translate(135 220) scale(1.8)"/>
-<text x="439" y="254" font-size="40" fill="#eff9ff">AcroServer</text>
-<text x="439" y="296" font-size="27" fill="#b7ecff">Hypervisor</text>
-<use href="#af-stack" transform="translate(834 220) scale(1.8)"/>
-<text x="1130" y="254" font-size="40" fill="#eff9ff">AcroSAN</text>
-<text x="1130" y="296" font-size="27" fill="#8effd7">SDN</text>
+<path d="M290 216V303M720 216V303M1150 216V303" stroke="#78bada" stroke-width="2"/>
+<text x="171" y="254" font-size="36" fill="#ffda86">AcroPFP</text>
+<text x="171" y="296" font-size="26" fill="#ffe4ae">停電防護</text>
+<use href="#af-cpu" transform="translate(333 224) scale(1.6)"/>
+<text x="550" y="254" font-size="40" fill="#eff9ff">AcroServer</text>
+<text x="550" y="296" font-size="27" fill="#b7ecff">Hypervisor</text>
+<use href="#af-stack" transform="translate(773 224) scale(1.6)"/>
+<text x="981" y="254" font-size="40" fill="#eff9ff">AcroSAN</text>
+<text x="981" y="296" font-size="27" fill="#8effd7">SDN</text>
+<text x="1278" y="254" font-size="36" fill="#87ffdb">AcroBK</text>
+<text x="1278" y="296" font-size="26" fill="#a0f2df">虛擬機器備份</text>
+<path d="M160 320V346" stroke="#ffda86" stroke-width="4"/>
+<path d="M1268 320V360" stroke="#87ffdb" stroke-width="4"/>
 <path d="M420 320v24" stroke="#6bc9ff" stroke-width="4" fill="none"/>
 <use href="#af-hybrid" transform="translate(315 344) scale(1.9)"/>
 <text x="420" y="562" font-size="34" fill="#eff9ff">AcroCube</text>
@@ -116,10 +122,10 @@
 <text x="844" y="455" font-size="38" fill="#9bcaff">…</text>
 <g transform="translate(61 349) scale(1.8)" color="#ffc861"><use href="#af-server"/><path d="M60 -3L36 27H53L47 48L77 16H59Z" fill="#ffbf37" stroke="#ffefaa" stroke-width="2"/></g>
 <text x="160" y="562" font-size="36" fill="#ffda86">UPS</text>
-<text x="160" y="594" font-size="24" fill="#ffe4ae">停電防護</text>
+<text x="160" y="594" font-size="24" fill="#ffe4ae">不斷電系統</text>
 <use href="#af-storage" transform="translate(1168 348) scale(1.82)"/>
 <text x="1268" y="562" font-size="34" fill="#87ffdb">備份儲存器</text>
-<text x="1268" y="594" font-size="24" fill="#a0f2df">資料保全</text>
+<text x="1268" y="594" font-size="24" fill="#a0f2df">存放備份資料</text>
 <g opacity=".78">
 <path d="M310 616H958M310 616V675" stroke="#789ed4" stroke-width="2" fill="none"/>
 <path d="M390 604V616" stroke="#789ed4" stroke-width="2" fill="none"/>

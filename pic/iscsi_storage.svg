@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-weight="600" role="img" aria-labelledby="title desc">
-<title id="title">iSCSI 儲存器架構圖</title>
-<desc id="desc">各主機分別連接兩台互連的交換器，每台交換器都連至兩台配對的 iSCSI 儲存器。</desc>
+<title id="title">AcroISCSI 儲存器架構圖</title>
+<desc id="desc">圖中三台伺服器執行同一種 Hypervisor。每台伺服器分別連接兩台互連的 SAN 交換機，各交換機均連至兩台組成高可用性（HA）配對的 AcroISCSI 儲存器。</desc>
 <defs>
   <linearGradient id="af-metal">
     <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
@@ -72,17 +72,62 @@
     <rect x="60" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M64 31h6" stroke="#68ffcc" stroke-width="3"/>
     <circle cx="87" cy="26" r="5" fill="#71ffdd"/>
   </g>
-
-
-
-
 </defs>
-<text x="720" y="56" font-size="37" fill="#edf7ff">iSCSI 儲存器架構圖</text>
-<text x="1245" y="50" font-size="19" fill="#9bd4ff">瑞紅科技股份有限公司</text>
-<rect x="65" y="96" width="1310" height="56" rx="16" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/><text x="720" y="133" font-size="26" fill="#edf7ff">主機端</text><g transform="translate(300 170)"><g color="#53dbff"><g transform="translate(0 -36) scale(1.32)"><use href="#af-server" x="-55" y="0"/></g></g><use href="#af-cpu" x="-21" y="-8"/><text x="0" y="116" font-size="25" fill="#9bd4ff">伺服器</text></g>
-<path d="M268 305L323 438" fill="none" stroke="#73baff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="268" cy="305" r="6" fill="#73baff" stroke="#0c1b2b" stroke-width="2"/><path d="M332 305L949 438" fill="none" stroke="#65e2d4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="332" cy="305" r="6" fill="#65e2d4" stroke="#0c1b2b" stroke-width="2"/><g transform="translate(720 170)"><g color="#53dbff"><g transform="translate(0 -36) scale(1.32)"><use href="#af-server" x="-55" y="0"/></g></g><use href="#af-cpu" x="-21" y="-8"/><text x="0" y="116" font-size="25" fill="#9bd4ff">伺服器</text></g>
-<path d="M688 305L407 438" fill="none" stroke="#73baff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="688" cy="305" r="6" fill="#73baff" stroke="#0c1b2b" stroke-width="2"/><path d="M752 305L1033 438" fill="none" stroke="#65e2d4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="752" cy="305" r="6" fill="#65e2d4" stroke="#0c1b2b" stroke-width="2"/><g transform="translate(1140 170)"><g color="#53dbff"><g transform="translate(0 -36) scale(1.32)"><use href="#af-server" x="-55" y="0"/></g></g><use href="#af-cpu" x="-21" y="-8"/><text x="0" y="116" font-size="25" fill="#9bd4ff">伺服器</text></g>
-<path d="M1108 305L491 438" fill="none" stroke="#73baff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="1108" cy="305" r="6" fill="#73baff" stroke="#0c1b2b" stroke-width="2"/><path d="M1172 305L1117 438" fill="none" stroke="#65e2d4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="1172" cy="305" r="6" fill="#65e2d4" stroke="#0c1b2b" stroke-width="2"/><text x="930" y="235" font-size="36" fill="#9bd4ff">…</text><path d="M530 456H910M530 465H910" fill="none" stroke="#ffcf80" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(407 438)"><g transform="scale(1.25)"><use href="#switch" x="0" y="0"/></g><text x="-230" y="38" font-size="26" fill="#73baff">交換器 A</text></g>
-<path d="M365 493L365 650" fill="none" stroke="#73baff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="365" cy="650" r="6" fill="#73baff" stroke="#0c1b2b" stroke-width="2"/><path d="M449 493L991 650" fill="none" stroke="#73baff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="991" cy="650" r="6" fill="#73baff" stroke="#0c1b2b" stroke-width="2"/><g transform="translate(1033 438)"><g transform="scale(1.25)"><use href="#switch" x="0" y="0"/></g><text x="230" y="38" font-size="26" fill="#65e2d4">交換器 B</text></g>
-<path d="M991 493L449 650" fill="none" stroke="#65e2d4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="449" cy="650" r="6" fill="#65e2d4" stroke="#0c1b2b" stroke-width="2"/><path d="M1075 493L1075 650" fill="none" stroke="#65e2d4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="1075" cy="650" r="6" fill="#65e2d4" stroke="#0c1b2b" stroke-width="2"/><path d="M475 727H965M475 737H965" fill="none" stroke="#ffcf80" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="720" y="708" font-size="28" fill="#ffcf80">HA</text><g transform="translate(407 655) scale(1.38)"><use href="#af-storage" x="-55" y="0"/></g><text x="407" y="819" font-size="26" fill="#79f3d2">iSCSI 儲存器 A</text><g transform="translate(1033 655) scale(1.38)"><use href="#af-storage" x="-55" y="0"/></g><text x="1033" y="819" font-size="26" fill="#79f3d2">iSCSI 儲存器 B</text><rect x="65" y="845" width="1310" height="56" rx="16" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/><text x="720" y="882" font-size="27" fill="#edf7ff">瑞紅科技 iSCSI 儲存器  ·  高可用性（HA）</text>
+<text x="720" y="52" font-size="38" fill="#edf7ff">AcroISCSI 儲存器架構圖</text>
+<text x="1245" y="48" font-size="19" fill="#9bd4ff">瑞紅科技股份有限公司</text>
+<g transform="translate(0 -44)">
+<g transform="translate(270 125)">
+  <rect x="-186" width="372" height="55" rx="14" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/>
+  <text x="0" y="38" font-size="30" fill="#edf7ff">Hypervisor</text>
+<g color="#61e1ff"><use href="#af-server" transform="translate(-118 40) scale(2.15)"/>
+</g>
+<use href="#af-cpu" transform="translate(-36 65) scale(1.68)"/>
+<text x="0" y="282" font-size="32" fill="#edf7ff">伺服器</text>
+</g>
+<g transform="translate(720 125)">
+  <rect x="-186" width="372" height="55" rx="14" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/>
+  <text x="0" y="38" font-size="30" fill="#edf7ff">Hypervisor</text>
+<g color="#61e1ff"><use href="#af-server" transform="translate(-118 40) scale(2.15)"/>
+</g>
+<use href="#af-cpu" transform="translate(-36 65) scale(1.68)"/>
+<text x="0" y="282" font-size="32" fill="#edf7ff">伺服器</text>
+</g>
+<g transform="translate(1170 125)">
+  <rect x="-186" width="372" height="55" rx="14" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/>
+  <text x="0" y="38" font-size="30" fill="#edf7ff">Hypervisor</text>
+<g color="#61e1ff"><use href="#af-server" transform="translate(-118 40) scale(2.15)"/>
+</g>
+<use href="#af-cpu" transform="translate(-36 65) scale(1.68)"/>
+<text x="0" y="282" font-size="32" fill="#edf7ff">伺服器</text>
+</g>
+<g opacity=".72">
+<path d="M241 425V446H370V479M691 425V446H453V479M1141 425V462H474V479" stroke="#77ade2" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<path d="M299 425V454H966V479M749 425V437H987V479M1199 425V447H1070V479" stroke="#67cbc4" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<path d="M485 494H955M485 501H955" stroke="#9aaec6" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M396 510V583M445 510V533H1003V583" stroke="#77ade2" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<path d="M1044 510V583M995 510V549H437V583" stroke="#67cbc4" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<circle cx="241" cy="425" r="5" fill="#77ade2"/>
+<circle cx="299" cy="425" r="5" fill="#67cbc4"/>
+<circle cx="691" cy="425" r="5" fill="#77ade2"/>
+<circle cx="749" cy="425" r="5" fill="#67cbc4"/>
+<circle cx="1141" cy="425" r="5" fill="#77ade2"/>
+<circle cx="1199" cy="425" r="5" fill="#67cbc4"/>
+<circle cx="396" cy="583" r="5" fill="#77ade2"/>
+<circle cx="437" cy="583" r="5" fill="#67cbc4"/>
+<circle cx="1003" cy="583" r="5" fill="#77ade2"/>
+<circle cx="1044" cy="583" r="5" fill="#67cbc4"/>
+<use href="#switch" transform="translate(415 480) scale(0.7)"/>
+<use href="#switch" transform="translate(1025 480) scale(0.7)"/>
+</g>
+<text x="236" y="505" font-size="23" fill="#a5c6e1">SAN 交換機 A</text>
+<text x="1204" y="505" font-size="23" fill="#a5c6e1">SAN 交換機 B</text>
+<path d="M531 744H909M531 755H909" stroke="#e6be79" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="720" y="723" font-size="30" fill="#ffda89">高可用性（HA）</text>
+<use href="#af-storage" transform="translate(274 575) scale(2.56)"/>
+<text x="415" y="868" font-size="36" fill="#87ffdb">AcroISCSI 儲存器 A</text>
+<use href="#af-storage" transform="translate(884 575) scale(2.56)"/>
+<text x="1025" y="868" font-size="36" fill="#87ffdb">AcroISCSI 儲存器 B</text>
+</g>
+<text x="720" y="867" font-size="25" fill="#d8ebff">在大多數部署中，共用一套 HA 儲存器的伺服器會執行同一種 Hypervisor。</text>
+<text x="720" y="902" font-size="23" fill="#a6ceef">Hypervisor 可選用 VMware ESXi、Microsoft Hyper-V、Proxmox VE（PVE）等。</text>
 </svg>

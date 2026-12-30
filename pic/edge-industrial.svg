@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 120 120" stroke-linejoin="round" stroke-linecap="round">
+<title>智慧工控工作站</title>
+<defs>
+  <linearGradient id="af-metal">
+    <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
+    <stop offset=".19" stop-color="#445973"/><stop offset=".8" stop-color="#172537"/>
+    <stop offset=".85" stop-color="#546984"/><stop offset="1" stop-color="#091323"/>
+  </linearGradient>
+  <linearGradient id="af-lid" x2=".3" y2="1">
+    <stop stop-color="#a7c3de"/><stop offset=".3" stop-color="#435c77"/>
+    <stop offset=".7" stop-color="#192e46"/><stop offset="1" stop-color="#66829c"/>
+  </linearGradient>
+  <linearGradient id="af-glass" x2=".2" y2="1">
+    <stop stop-color="#d6fcff"/><stop offset=".33" stop-color="#4cacfa"/>
+    <stop offset=".65" stop-color="#097dd6"/><stop offset="1" stop-color="#47faff"/>
+  </linearGradient>
+  <linearGradient id="af-drive">
+    <stop stop-color="#a2ffeb"/><stop offset=".24" stop-color="#38d3ac"/>
+    <stop offset=".7" stop-color="#08665e"/><stop offset="1" stop-color="#48f9bf"/>
+  </linearGradient>
+
+
+</defs>
+<ellipse cx="60" cy="107" rx="44" ry="8" fill="#06162c" opacity=".6"/>
+<path d="M17 105a43 7 0 0 0 86 0" fill="none" stroke="#46cdff" stroke-width="2" opacity=".7"/>
+<path d="M45 76H63L66 95H80V101H28V95H42Z" fill="url(#af-lid)" stroke="#b8faff" stroke-width="2"/>
+<rect x="10" y="11" width="88" height="72" rx="5" fill="url(#af-metal)" stroke="#c7edff" stroke-width="2"/><rect x="16" y="17" width="76" height="59" rx="2" fill="#093562"/>
+<path d="M22 47H34L41 29 52 62 61 39 67 47H84" fill="none" stroke="#78ffda" stroke-width="5"/><g transform="translate(82 82) scale(.53)"><rect x="-58" y="-30" width="116" height="60" rx="5" fill="url(#af-metal)" stroke="#94b2c8" stroke-width="2"/>
+<path d="M-65 -37H-57V35" fill="none" stroke="#d4efff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-36 34H8M17 34H34" fill="none" stroke="#ffcf80" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="-41" y="-19" width="45" height="38" rx="4" fill="#0c3840" stroke="#51879c" stroke-width="2"/>
+<path d="M-34 -8H-6M-34 0H-6M-34 8H-6" fill="none" stroke="#ffcf80" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="17" y="-18" width="25" height="36" rx="4" fill="#112137" stroke="#94b4d5" stroke-width="2"/>
+<path d="M25 -10V10M34 -10V10" fill="none" stroke="#ffcf80" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</svg>

@@ -2,12 +2,12 @@
 $content = [
     'cloud_computing.html' => ['Run virtual machines and desktop workloads on AcroFlex.', [
         'Host Cloud' => 'Run virtual machines on the disaggregated AcroFlex platform with independently scalable compute and storage.',
-        'Intelligent Desktop Cloud' => 'Evaluate virtual desktops for graphics workloads and environments that need to keep working offline.',
-        'Desktop Cloud' => 'Deploy centralized virtual desktops for office and managed endpoint environments.',
+        'Intelligent Desktop Cloud' => 'AcroIDV is an optional AcroServer feature for intelligent desktops. Virtual machines run on workstations and can operate offline.',
+        'Desktop Cloud' => 'AcroVDI is an optional AcroServer feature for centralized virtual desktops.',
     ]],
     'cloud_storage.html' => ['Choose storage based on how your applications access and protect data.', [
-        'iSCSI storage' => 'Provide block storage for virtualization hosts and applications that require iSCSI access.',
-        'NAS storage' => 'Provide shared file storage and review snapshot options for data recovery.',
+        'iSCSI storage' => 'AcroISCSI provides iSCSI block storage with high availability (HA).',
+        'NAS storage' => 'AcroNAS provides shared file storage and supports isolated backups.',
         'Isolated backup storage' => 'Plan separate backup storage for recovery workflows that need isolation.',
     ]],
     'edge_computing.html' => ['Place computing resources close to office, graphics and industrial workloads.', [
@@ -16,8 +16,8 @@ $content = [
         'Industrial workstations' => 'Assess edge workstations for industrial control environments and local operation requirements.',
     ]],
     'client.html' => ['Connect users to virtual desktops with desktop software and thin clients.', [
-        'Virtual desktop connection software' => 'Use AcroViewer to connect to virtual desktops from supported endpoints.',
-        'Office and graphics thin clients' => 'Choose a lightweight endpoint based on the applications and displays staff use.',
+        'Virtual desktop connection software' => 'Install AcroViewer thin client software on Windows to connect to cloud hosts and desktops. Linux and browser access are also supported.',
+        'Office and graphics thin clients' => 'AcroTC hardware thin clients are available in x86 and ARM versions.',
         'Industrial thin clients' => 'Evaluate low-footprint endpoints suited to industrial desk and control station requirements.',
     ]],
     'backup.html' => ['Plan backup and recovery for virtual machines and their data.', [
@@ -58,7 +58,7 @@ $description = $isSpec ? 'Request technical specifications from AcroRed for virt
       </div>
       <fieldset aria-describedby="specs-error" class="grid gap-2">
         <legend class="mb-2 font-semibold">Requested documentation (select at least one)</legend>
-        <?php foreach (['AcroFlex Host Cloud', 'AcroFlex Desktop Cloud', 'AcroFlex Intelligent Desktop Cloud', 'Acro iSCSI', 'AcroNAS', 'Isolated backup storage', 'Thin clients', 'Data protection'] as $option): ?>
+        <?php foreach (['AcroFlex Host Cloud', 'AcroVDI Desktop Cloud', 'AcroIDV Intelligent Desktop Cloud', 'AcroISCSI', 'AcroNAS', 'Isolated backup storage', 'AcroTC Thin Clients', 'Data protection'] as $option): ?>
         <label><input type="checkbox" name="specs" value="<?= siteEscape($option) ?>"> <?= siteEscape($option) ?></label>
         <?php endforeach; ?>
         <p id="specs-error" data-choice-error role="alert" class="text-red-800" hidden>Select at least one document.</p>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-weight="600" role="img" aria-labelledby="title desc">
 <title id="title">資安解決方案架構圖</title>
-<desc id="desc">各分公司經 SD-WAN 與防火牆連接總公司超融合主機雲。AcroBK 將快照與備份送至隔離區，AcroRR 跨越 40 公里以上進行避風港異地備援。</desc>
+<desc id="desc">各分公司經 SD-WAN 與防火牆連接總公司 AcroFlex 超融合主機雲，包含虛擬機器、AcroServer、AcroSAN、AcroCube、AcroPFP 與 AcroBK。AcroBK 將快照與備份送至隔離區，AcroRR 跨越 40 公里以上進行避風港異地備援。</desc>
 <defs>
   <linearGradient id="af-metal">
     <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
@@ -88,8 +88,7 @@
 <text x="1245" y="50" font-size="19" fill="#9bd4ff">瑞紅科技股份有限公司</text>
 <rect x="40" y="106" width="275" height="56" rx="16" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/>
 <text x="177.5" y="143" font-size="27" fill="#edf7ff">各分公司</text>
-<rect x="550" y="106" width="850" height="56" rx="16" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/>
-<text x="975" y="143" font-size="27" fill="#edf7ff">總公司資訊中心（IDC）</text>
+<text x="622" y="117" font-size="24" fill="#9bd4ff">總公司資訊中心（IDC）</text>
 <path d="M158 235H335L402 365" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(99 187) scale(0.9)">
 <use href="#af-hybrid" x="-55" y="0"/>
@@ -110,53 +109,151 @@
 <use href="#wall" x="250" y="495"/>
 <text x="250" y="570" font-size="21" fill="#ffcf80">分公司防火牆</text>
 <text x="200" y="438" font-size="23" fill="#edf7ff">⋮</text>
-<path d="M402 365H529M529 305V425M529 305H630V425H529M630 365H669" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M402 365H529M529 305V425M529 305H630V425H529M630 365H650V284H671" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
 <use href="#net" x="412" y="372"/>
 <text x="412" y="370" font-size="23" fill="#edf7ff">Internet</text>
 <text x="412" y="282" font-size="23" fill="#9bd4ff">SD-WAN</text>
 <use href="#wall" x="572" y="305"/>
 <use href="#wall" x="572" y="425"/>
 <text x="548" y="492" font-size="21" fill="#ffcf80">雙備援防火牆</text>
-<g transform="translate(772 196)">
-<rect x="-103" y="0" width="206" height="134" rx="16" fill="#10233b" stroke="#43729e" stroke-width="2"/>
-<text x="0" y="39" font-size="22" fill="#edf7ff">應用軟體</text>
-<text x="0" y="76" font-size="22" fill="#9bd4ff">作業系統</text>
-<text x="0" y="114" font-size="22" fill="#79f3d2">虛擬機器</text>
-<path d="M0 134V159M0 209V228" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="-103" y="154" width="206" height="56" rx="16" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/>
-<text x="0" y="191" font-size="22" fill="#edf7ff">虛擬化平台</text>
-<g transform="translate(0 222) scale(1.05)">
+<g transform="translate(640 30) scale(.73)">
+<g id="acroflex-host-cloud">
+<text x="421" y="119" font-size="33" fill="#edf7ff">AcroFlex 超融合主機雲</text>
+<g transform="translate(117 150)">
+<rect x="-68" y="0" width="136" height="103" rx="14" fill="#0b192e" stroke="#4e89c1" stroke-width="2"/>
+<path d="M-40 1H40" fill="none" stroke="#62dafa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="0" y="41" font-size="24" fill="#edf7ff">郵件</text>
+<text x="0" y="80" font-size="26" fill="#9bd4ff">VM</text>
+<path d="M0 103V135" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(269 150)">
+<rect x="-68" y="0" width="136" height="103" rx="14" fill="#0b192e" stroke="#4e89c1" stroke-width="2"/>
+<path d="M-40 1H40" fill="none" stroke="#62dafa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="0" y="41" font-size="24" fill="#edf7ff">網頁</text>
+<text x="0" y="80" font-size="26" fill="#9bd4ff">VM</text>
+<path d="M0 103V135" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(421 150)">
+<rect x="-68" y="0" width="136" height="103" rx="14" fill="#0b192e" stroke="#4e89c1" stroke-width="2"/>
+<path d="M-40 1H40" fill="none" stroke="#62dafa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="0" y="41" font-size="24" fill="#edf7ff">AD</text>
+<text x="0" y="80" font-size="26" fill="#9bd4ff">VM</text>
+<path d="M0 103V135" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(573 150)">
+<rect x="-68" y="0" width="136" height="103" rx="14" fill="#0b192e" stroke="#4e89c1" stroke-width="2"/>
+<path d="M-40 1H40" fill="none" stroke="#62dafa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="0" y="41" font-size="24" fill="#edf7ff">ERP</text>
+<text x="0" y="80" font-size="26" fill="#9bd4ff">VM</text>
+<path d="M0 103V135" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(725 150)">
+<rect x="-68" y="0" width="136" height="103" rx="14" fill="#0b192e" stroke="#4e89c1" stroke-width="2"/>
+<path d="M-40 1H40" fill="none" stroke="#62dafa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="0" y="41" font-size="24" fill="#edf7ff">智能工廠</text>
+<text x="0" y="80" font-size="26" fill="#9bd4ff">VM</text>
+<path d="M0 103V135" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<rect x="42" y="285" width="758" height="126" rx="18" fill="url(#platform)" stroke="#71daff" stroke-width="2"/>
+<path d="M193 304V392M420 304V392M627 304V392" fill="none" stroke="#78bada" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="117" y="341" font-size="27" fill="#ffcf80">AcroPFP</text>
+<text x="117" y="381" font-size="22" fill="#ffe4ae">停電防護</text>
+<use href="#af-cpu" x="207" y="310"/>
+<text x="336" y="341" font-size="26" fill="#edf7ff">AcroServer</text>
+<text x="306" y="381" font-size="24" fill="#b7ecff">Hypervisor</text>
+<use href="#af-stack" x="436" y="310"/>
+<text x="555" y="341" font-size="26" fill="#edf7ff">AcroSAN</text>
+<text x="524" y="381" font-size="24" fill="#79f3d2">SDN</text>
+<text x="714" y="341" font-size="29" fill="#79f3d2">AcroBK</text>
+<text x="714" y="381" font-size="21" fill="#a0f2df">虛擬機器備份</text>
+<path d="M117 411V452" fill="none" stroke="#ffcf80" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(39 454)">
+<g transform="scale(1.45)" color="#ffc861">
+<use href="#af-server" x="0" y="0"/>
+<path d="M60 -3L36 27H53L47 48L77 16H59Z" fill="#ffbf37" stroke="#ffefaa" stroke-width="2"/>
+</g>
+</g>
+<text x="117" y="635" font-size="32" fill="#ffcf80">UPS</text>
+<text x="117" y="671" font-size="21" fill="#ffe4ae">不斷電系統</text>
+<path d="M313 411v38" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(313 447) scale(1.55)">
 <use href="#af-hybrid" x="-55" y="0"/>
 </g>
-</g>
-<g transform="translate(1004 196)">
-<rect x="-103" y="0" width="206" height="134" rx="16" fill="#10233b" stroke="#43729e" stroke-width="2"/>
-<text x="0" y="39" font-size="22" fill="#edf7ff">應用軟體</text>
-<text x="0" y="76" font-size="22" fill="#9bd4ff">作業系統</text>
-<text x="0" y="114" font-size="22" fill="#79f3d2">虛擬機器</text>
-<path d="M0 134V159M0 209V228" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="-103" y="154" width="206" height="56" rx="16" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/>
-<text x="0" y="191" font-size="22" fill="#edf7ff">虛擬化平台</text>
-<g transform="translate(0 222) scale(1.05)">
+<text x="313" y="635" font-size="30" fill="#edf7ff">AcroCube</text>
+<text x="313" y="671" font-size="22" fill="#9bd4ff">超融合主機</text>
+<path d="M514 411v38" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(514 447) scale(1.55)">
 <use href="#af-hybrid" x="-55" y="0"/>
 </g>
-</g>
-<g transform="translate(1236 196)">
-<rect x="-103" y="0" width="206" height="134" rx="16" fill="#10233b" stroke="#43729e" stroke-width="2"/>
-<text x="0" y="39" font-size="22" fill="#edf7ff">應用軟體</text>
-<text x="0" y="76" font-size="22" fill="#9bd4ff">作業系統</text>
-<text x="0" y="114" font-size="22" fill="#79f3d2">虛擬機器</text>
-<path d="M0 134V159M0 209V228" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<rect x="-103" y="154" width="206" height="56" rx="16" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/>
-<text x="0" y="191" font-size="22" fill="#edf7ff">虛擬化平台</text>
-<g transform="translate(0 222) scale(1.05)">
+<text x="514" y="635" font-size="30" fill="#edf7ff">AcroCube</text>
+<text x="514" y="671" font-size="22" fill="#9bd4ff">超融合主機</text>
+<path d="M715 411v38" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(715 447) scale(1.55)">
 <use href="#af-hybrid" x="-55" y="0"/>
 </g>
+<text x="715" y="635" font-size="30" fill="#edf7ff">AcroCube</text>
+<text x="715" y="671" font-size="22" fill="#9bd4ff">超融合主機</text>
+<g opacity=".78">
+<path d="M130 707H685M130 707V785" fill="none" stroke="#789ed4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M283 686V707" fill="none" stroke="#789ed4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="283" cy="707" r="6" fill="#789ed4" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M484 686V707" fill="none" stroke="#789ed4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="484" cy="707" r="6" fill="#789ed4" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M685 686V707" fill="none" stroke="#789ed4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="685" cy="707" r="6" fill="#789ed4" stroke="#0c1b2b" stroke-width="2"/>
+<g transform="translate(130 787)">
+<g transform="scale(.7)">
+<use href="#switch" x="0" y="0"/>
 </g>
-<rect x="666" y="540" width="676" height="56" rx="16" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/>
-<text x="1004" y="577" font-size="27" fill="#edf7ff">超融合主機雲  ·  AcroSAN ＋ AcroBK</text>
-<path marker-end="url(#end)" d="M1174 597V705" fill="none" stroke="#79f3d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="995" y="657" font-size="22" fill="#79f3d2">AcroBK  ·  虛擬機器快照與備份</text>
+</g>
+<path d="M303 722H705M310 722V785" fill="none" stroke="#789ed4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M303 686V722" fill="none" stroke="#789ed4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="303" cy="722" r="6" fill="#789ed4" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M504 686V722" fill="none" stroke="#789ed4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="504" cy="722" r="6" fill="#789ed4" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M705 686V722" fill="none" stroke="#789ed4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="705" cy="722" r="6" fill="#789ed4" stroke="#0c1b2b" stroke-width="2"/>
+<g transform="translate(310 787)">
+<g transform="scale(.7)">
+<use href="#switch" x="0" y="0"/>
+</g>
+</g>
+<path d="M117 737H725M525 737V785" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M323 686V737" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="323" cy="737" r="6" fill="#69b3c2" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M524 686V737" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="524" cy="737" r="6" fill="#69b3c2" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M725 686V737" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="725" cy="737" r="6" fill="#69b3c2" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M117 686V737" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="117" cy="737" r="6" fill="#69b3c2" stroke="#0c1b2b" stroke-width="2"/>
+<g transform="translate(525 787)">
+<g transform="scale(.7)">
+<use href="#switch" x="0" y="0"/>
+</g>
+</g>
+<path d="M343 752H745M705 752V785" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M343 686V752" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="343" cy="752" r="6" fill="#69b3c2" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M544 686V752" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="544" cy="752" r="6" fill="#69b3c2" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M745 686V752" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="745" cy="752" r="6" fill="#69b3c2" stroke="#0c1b2b" stroke-width="2"/>
+<g transform="translate(705 787)">
+<g transform="scale(.7)">
+<use href="#switch" x="0" y="0"/>
+</g>
+</g>
+<path d="M201 804H239M596 804H634" fill="none" stroke="#93b8d5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="220" y="860" font-size="24" fill="#acc8df">SAN 交換機</text>
+<text x="615" y="860" font-size="24" fill="#acc8df">通訊交換機</text>
+</g>
+</g>
+<path marker-end="url(#end)" d="M1224 284H1320V705" fill="none" stroke="#79f3d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1320" y="184" font-size="24" fill="#79f3d2">AcroBK</text>
+<text x="1320" y="218" font-size="21" fill="#79f3d2">虛擬機器</text>
+<text x="1320" y="250" font-size="21" fill="#79f3d2">快照與備份</text>
 <rect x="953" y="712" width="435" height="164" rx="16" fill="#10233b" stroke="#43729e" stroke-width="2"/>
 <g transform="translate(1033 740) scale(1.1)">
 <use href="#af-storage" x="-55" y="0"/>

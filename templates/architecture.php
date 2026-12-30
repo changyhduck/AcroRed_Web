@@ -1,7 +1,7 @@
 <?php
 $copy = $english ? [
     'title' => 'AcroFlex Interactive Architecture',
-    'package' => 'AcroFlex combines AcroServer (Hypervisor), AcroSAN (SDN) and AcroCube hyperconverged server hardware in one package.',
+    'package' => 'AcroFlex combines AcroServer (Hypervisor), AcroSAN (SDN) and AcroCube hyperconverged servers with AcroBK for virtual machine backups and AcroPFP for power failure protection with a UPS.',
     'workloads' => 'Virtual machines',
     'storage' => 'Storage hosts',
     'hybrid' => 'Hybrid hosts',
@@ -18,7 +18,7 @@ $copy = $english ? [
     'both' => 'Both resources have expanded independently. AcroServer can support more virtual machines, and AcroSAN provides more disk capacity.',
 ] : [
     'title' => 'AcroFlex互動架構圖',
-    'package' => 'AcroFlex 是整合 AcroServer（Hypervisor）、AcroSAN（SDN）與 AcroCube 超融合主機硬體的軟硬體套裝產品。',
+    'package' => 'AcroFlex 是軟硬體套裝產品，整合 AcroServer（Hypervisor）、AcroSAN（SDN）與 AcroCube 超融合主機，並包含負責虛擬機器備份的 AcroBK，以及配合 UPS 提供停電防護的 AcroPFP。',
     'workloads' => '虛擬機器',
     'storage' => '儲存主機',
     'hybrid' => '混合主機',
