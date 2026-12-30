@@ -88,7 +88,7 @@ python $tool verify
 工具以目前 Windows 帳戶的 `%LOCALAPPDATA%\AcroRed\192.168.95.121\acrored-test.crt` 驗證自簽憑證與 IP，其他環境用 `--cert` 指定經可靠管道核對的 PEM 公開憑證。若憑證更新，從已驗證的 SSH 連線核對 `openssl x509 -in /etc/ssl/certs/acrored-test.crt -noout -fingerprint -sha256 -dates`。不略過 TLS 驗證。
 
 - 核對 HTTPS 靜態檔、雙語首頁、HTTP 首頁、兩個 PHP 本地 IP 查詢。Nginx 以測試內容取代 home-entry.js，避免跳到正式站。
-- HTTP visit.html 轉往 HTTPS，HTTP 管理 PHP 應為 404。HTTPS 僅允許 192.168.92.33 與 192.168.92.39 進入管理入口，未登入的管理 PHP 回傳 401，其他來源回傳 403。在主機用 `curl --cacert /etc/ssl/certs/acrored-test.crt -sS -o /dev/null -w '%{http_code}' https://192.168.95.121/visit.php` 核對 403。
+- HTTP visit.html 轉往 HTTPS，HTTP 管理 PHP 應為 404。所有可連線的來源均可透過 HTTPS 開啟 visit.html 及 visit.php?login=1 登入表單。未登入直接存取管理、匯出或清除端點須回傳 401。在主機用 `curl --cacert /etc/ssl/certs/acrored-test.crt -sS -o /dev/null -w '%{http_code}' https://192.168.95.121/visit.php` 核對 401。
 - 使用者授權測試登入且目前為指定 Windows 帳戶時，用下列命令驗證管理頁、匯出回應類型及 GET 清除請求遭拒。僅檢查狀態，不儲存或輸出紀錄，不送出清除 POST。
 
 ```powershell

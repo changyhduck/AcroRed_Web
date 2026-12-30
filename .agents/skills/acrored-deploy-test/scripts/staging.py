@@ -17,7 +17,6 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[4]
 SITE = ROOT / "release" / "public_html"
 HOST = "192.168.95.121"
-ADMIN_HOSTS = {"192.168.92.33", "192.168.92.39"}
 
 
 def inventory():
@@ -100,11 +99,12 @@ def verify(paths, cert, admin):
         conn.connect()
         local = conn.sock.getsockname()[0]
         print(conn.sock.version(), "source", local)
-    allowed = local in ADMIN_HOSTS
     request("visit.html", 302)
+    if b'name="password"' not in request("visit.php?login=1", tls=tls):
+        raise SystemExit("Missing login form")
     for path in ("visit.php", "visit_log_download.php", "clear_logs.php"):
         request(path, 404)
-        request(path, 401 if allowed else 403, tls)
+        request(path, 401, tls)
     for path in ("app/visit-store.php", "scripts/publish.php", "dev/index.html", ".git/HEAD"):
         request(path, 404)
         request(path, 404, tls)
@@ -112,9 +112,6 @@ def verify(paths, cert, admin):
     count = 0
     for path in paths + ["", "en/"]:
         if path.endswith(".php"):
-            continue
-        if path == "visit.html" and not allowed:
-            request(path, 403, tls)
             continue
         expected = (SITE / (path + "index.html" if path in ("", "en/") else path)).read_bytes()
         if path == "assets/js/home-entry.js":
@@ -132,7 +129,7 @@ def verify(paths, cert, admin):
             raise SystemExit(f"Local IP check failed: {endpoint}")
     print("Both PHP loopback lookups passed.")
     if admin:
-        if not allowed or sys.stdin.isatty():
+        if sys.stdin.isatty():
             raise SystemExit("Use the authorized workstation and pipe credentials via stdin.")
         auth = base64.b64encode(sys.stdin.buffer.readline().strip()).decode("ascii")
         request("visit.php", 200, tls, auth)
