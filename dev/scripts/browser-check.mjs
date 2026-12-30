@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -633,6 +633,26 @@ try {
   const privateEnv = { ...env };
   delete privateEnv.ACRORED_ADMIN_USER;
   delete privateEnv.ACRORED_ADMIN_PASSWORD_HASH;
+  const host = mkdtempSync(join(workspace, 'hosting-'));
+  const docRoot = join(host, 'public_html');
+  const current = join(host, 'private');
+  const legacy = join(host, 'acrored-private');
+  mkdirSync(docRoot);
+  mkdirSync(current);
+  const resolveData = (env) => execFileSync(php, ['-r',
+    '$_SERVER["DOCUMENT_ROOT"] = $argv[1]; require "app/visit-store.php"; echo visitDataDirectory();', docRoot,
+  ], { cwd: site, env, encoding: 'utf8' });
+  const autoEnv = { ...privateEnv };
+  delete autoEnv.ACRORED_DATA_DIR;
+  // Windows PHP expands short names in TEMP while Node may preserve them.
+  const directoryId = path => {
+    const { dev, ino } = statSync(path, { bigint: true });
+    return [dev, ino];
+  };
+  assert.deepEqual(directoryId(resolveData(autoEnv)), directoryId(current));
+  mkdirSync(legacy);
+  assert.deepEqual(directoryId(resolveData(autoEnv)), directoryId(legacy));
+  assert.deepEqual(directoryId(resolveData(privateEnv)), directoryId(workspace));
   const isolated = await startSite(privateEnv);
   assert.equal((await fetch(isolated + loginPath)).status, 503);
   const init = () => execFileSync(php, ['scripts/init-visit.php', 'qa'], {

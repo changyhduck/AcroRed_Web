@@ -28,6 +28,7 @@ node scripts/browser-check.mjs --release
 
 ## 訪問紀錄跨主機驗收
 
+- 新站使用文件根目錄旁的 `private/`，若同時存在舊目錄 `acrored-private/` 則沿用舊目錄。明確設定的 `ACRORED_DATA_DIR` 優先。
 - 以 HTTPS 開啟 `visit.html`，導向 `visit.php?login=1` 的登入表單。未登入不可取得訪問資料。登入後更換工作階段 ID，登出後舊 Cookie 不得下載 CSV。
 - Linux 上以 Apache 2.4 及 Nginx 搭配 PHP-FPM，停用 PDO 和 SQLite，以隔離私有目錄測試 JSON Lines。寫入合成紀錄後確認列表、CSV、拒絕缺少權杖的清除、確認清除以及登出。現有測試站不送出清除 POST。
 - 初始化不得覆蓋原有帳密。缺少私有目錄或帳密時管理頁回應 503。確認未授權來源不能使用轉送標頭通過 IP 檢查。
