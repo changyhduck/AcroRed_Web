@@ -276,6 +276,11 @@ async function checkPages(origin) {
     await checkCardMotion(4);
     assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#components ul'), list => list.children.length)"), [1, 3, 2, 5]);
     for (const clip of ['sec_solution', 'sec_5_view']) {
+      const diagram = 'pic/' + clip + '.svg';
+      await click('.cloud-preview[href="' + diagram + '"]');
+      await waitFor(() => evaluate("document.querySelector('#cloud-media[open] img')?.naturalWidth === 1440 && document.querySelector('#cloud-media img').currentSrc === location.origin + '/" + diagram + "'"), diagram);
+      assert.equal(await evaluate("getComputedStyle(document.querySelector('#cloud-media')).borderWidth"), '0px');
+      await click('#cloud-media button');
       assert.equal(await evaluate("document.querySelector('#cloud-media video').hasAttribute('src')"), false);
       await click(`.cloud-preview[href="pic/${clip}.mp4"]`);
       assert.equal(await evaluate("document.querySelector('#cloud-media[open] video').src"), origin + '/pic/' + clip + '.mp4');

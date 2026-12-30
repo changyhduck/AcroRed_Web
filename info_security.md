@@ -33,12 +33,12 @@
 
 <!--以下請維持現在的設定和風格-->
 # 資安解決方案之架構圖<!--請中置-->
-參考backup.html之架構圖，用pic/sec_solution.mp4和pic/sec_solution.png
+使用透明無外框的 pic/sec_solution.svg，可放大並於手機橫向捲動。另提供 pic/sec_solution.mp4，以 pic/sec_solution.png 為影片封面。
 <!--影片下方請顯示“影片自動播放（靜音循環）點選影片可放大播放”-->
 
 # 從5大構面檢視企業資安管控<!--請中置-->
 
-參考backup.html之架構圖，用pic/sec_5_view.mp4和pic/sec_5_view.png
+使用透明無外框的 pic/sec_5_view.svg，可放大並於手機橫向捲動。另提供 pic/sec_5_view.mp4，以 pic/sec_5_view.png 為影片封面。
 <!--影片下方請顯示“影片自動播放（靜音循環）點選影片可放大播放”-->
 
 <!--以下請參考index.html 601-616行的表現方式   -->
