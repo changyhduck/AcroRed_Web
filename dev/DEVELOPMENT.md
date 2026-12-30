@@ -25,7 +25,7 @@
 | `GET visit.php` | 取得最近 250 筆紀錄，按新增順序由新到舊顯示。資料在伺服器端轉義後輸出。 |
 | `GET visit_log_download.php` | 先回傳含 `downloadUrl` 的 JSON，直接取得 `?download=1` 時串流帶 UTF-8 BOM 的四欄 CSV。空紀錄匯出仍有表頭。 |
 | `POST clear_logs.php` | 需要管理者登入、文件表單的 CSRF 權杖和明確清除確認。管理頁操作完成後回到 `visit.php`。 |
-| `GET ip_location.php?ip=…`、`GET ipl.php?ip=…` | 共用位址驗證、TLS 憑證與主機名驗證，以及上游回應處理。對非全球可路由位址回傳「本地網路」。外部查詢需要 `IP2LOCATION_API_KEY`，與訪問收集各自獨立。 |
+| `GET ip_location.php?ip=…`、`GET ipl.php?ip=…` | 共用位址驗證、TLS 憑證與主機名驗證，以及上游回應處理。對非全球可路由位址回傳「本地網路」。外部查詢優先使用 `IP2LOCATION_API_KEY`，缺少時走官方免金鑰服務，與訪問收集各自獨立。 |
 
 ## 本機開發與部署
 
@@ -46,7 +46,7 @@
 1. 將網頁伺服器文件根目錄指向發布內容。拒絕直接以 HTTP 存取 `app/`（PHP 端點仍從檔案系統讀取），並從公開清單排除 `log/`、`templates/`、`scripts/`、Git 設定、Markdown 及測試或診斷檔。舊主機若有 `log/`，切換前先保留私有備份並阻擋原路徑的 HTTP 存取。[OWASP 紀錄指引](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 2. 在網站與文件根目錄外建立 `ACRORED_DATA_DIR`，僅授予 PHP 執行帳號所需的讀寫權限。依 [Apache 與 Nginx 管理設定](VISIT_SETUP.md) 建立雜湊帳密、選用純檔案或 SQLite。正式站需提供 HTTPS，並確保 PHP 收到正確的 HTTPS 狀態。表單登入無須轉送 Basic Authentication。部署後驗證管理頁與匯出拒絕匿名存取、清除需要表單權杖。沒有管理憑證時，管理端點維持停用。[OWASP 授權指引](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [OWASP CSRF 指引](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
 3. 若需保留舊紀錄，先停止舊版寫入並備份 `visit.json` 到私有路徑。在與 PHP 服務相同的 `ACRORED_DATA_DIR` 設定下執行 `php scripts/import-visits.php <私有備份路徑>`。同一份檔案重跑會跳過，匯入失敗會回滾。核對筆數與 CSV 後再切換流量。
-4. IP 查詢使用伺服器環境變數 `IP2LOCATION_API_KEY`。cURL 可用時走 cURL，其餘走 PHP 的 HTTPS stream，兩條路徑均驗證憑證與主機名。正式啟用前須以部署主機的 CA 設定和金鑰驗證上游查詢。[PHP SSL context 選項](https://www.php.net/context.ssl.php) · [PHP cURL 常數](https://www.php.net/curl.constants)
+4. IP 查詢使用伺服器環境變數 `IP2LOCATION_API_KEY`。未設定時使用 [官方免金鑰查詢](ip_location.md)。PHP 5.2.17 使用 cURL，PHP 8.5 在未安裝 cURL 時可改用 HTTPS stream，兩條路徑均驗證憑證與主機名。正式啟用前須以部署主機的 CA 設定驗證上游查詢。[PHP SSL context 選項](https://www.php.net/context.ssl.php) · [PHP cURL 常數](https://www.php.net/curl.constants)
 
 ## 多語系架構
 

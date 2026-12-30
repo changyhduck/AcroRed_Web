@@ -1,6 +1,5 @@
 """Prepare a local archive or verify the AcroRed staging site. Never changes the host."""
 import argparse
-import base64
 import hashlib
 import http.client
 import json
@@ -12,7 +11,7 @@ import tarfile
 import tempfile
 from contextlib import closing
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 ROOT = Path(__file__).resolve().parents[4]
 SITE = ROOT / "release" / "public_html"
@@ -67,27 +66,38 @@ def package(paths):
     print(f"tree={digest.hexdigest()}\nfiles={len(paths)}")
 
 
-def request(path, status=200, tls=None, auth=None):
+def request(path, status=200, tls=None, session=None, fields=None):
     conn = (http.client.HTTPSConnection(HOST, timeout=10, context=tls) if tls
             else http.client.HTTPConnection(HOST, timeout=10))
     try:
         headers = {"Cache-Control": "no-cache"}
-        if auth:
+        if session is not None:
             if not tls:
                 raise SystemExit("Credentials require HTTPS")
-            headers["Authorization"] = "Basic " + auth
-        conn.request("GET", "/" + quote(path, safe="/?="), headers=headers)
+            headers["Cookie"] = session.get("cookie", "")
+        if fields:
+            if not tls:
+                raise SystemExit("Form submission requires HTTPS")
+            headers["Content-Type"] = "application/x-www-form-urlencoded"
+        conn.request("POST" if fields else "GET", "/" + quote(path, safe="/?="),
+                     body=urlencode(fields) if fields else None, headers=headers)
         response = conn.getresponse()
         if response.status != status:
             raise SystemExit(f"/{path}: HTTP {response.status}, expected {status}")
         if status == 302 and response.getheader("Location") != f"https://{HOST}/visit.html":
             raise SystemExit("Unexpected management redirect")
-        if status == 401 and not response.getheader("WWW-Authenticate", "").startswith("Basic "):
-            raise SystemExit("Missing authentication challenge")
-        if auth:
-            if path.startswith("visit_log_download") and response.headers.get_content_type() != "text/csv":
+        if session is not None:
+            cookie = response.getheader("Set-Cookie")
+            if cookie:
+                session["cookie"] = cookie.split(";", 1)[0]
+            if path == "visit.php?login=1" and status == 200:
+                match = re.search(rb'name="csrf" value="([0-9a-f]+)"', response.read())
+                if not match:
+                    raise SystemExit("Missing form token")
+                session["csrf"] = match[1].decode()
+            if status == 200 and path.startswith("visit_log_download") and response.headers.get_content_type() != "text/csv":
                 raise SystemExit("Unexpected CSV content type")
-            return  # Do not save or print visit data.
+            return
         return response.read() if status == 200 else b""
     finally:
         conn.close()
@@ -131,10 +141,19 @@ def verify(paths, cert, admin):
     if admin:
         if sys.stdin.isatty():
             raise SystemExit("Use the authorized workstation and pipe credentials via stdin.")
-        auth = base64.b64encode(sys.stdin.buffer.readline().strip()).decode("ascii")
-        request("visit.php", 200, tls, auth)
-        request("visit_log_download.php?download=1", 200, tls, auth)
-        request("clear_logs.php", 405, tls, auth)
+        username, password = sys.stdin.buffer.readline().rstrip(b"\r\n").decode().split(":", 1)
+        session = {}
+        login = "visit.php?login=1"
+        request(login, 200, tls, session)
+        request(login, 303, tls, session, dict(username=username, password=password, csrf=session["csrf"]))
+        request(login, 200, tls, session)
+        try:
+            request("visit.php", 200, tls, session)
+            request("visit_log_download.php?download=1", 200, tls, session)
+            request("clear_logs.php", 405, tls, session)
+        finally:
+            request(login, 303, tls, session, dict(action="logout", csrf=session["csrf"]))
+        request("visit_log_download.php?download=1", 401, tls, session)
         print("Authenticated administration and CSV passed. GET clear rejected.")
 
 

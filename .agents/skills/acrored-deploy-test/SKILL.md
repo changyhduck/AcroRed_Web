@@ -89,7 +89,7 @@ python $tool verify
 
 - 核對 HTTPS 靜態檔、雙語首頁、HTTP 首頁、兩個 PHP 本地 IP 查詢。Nginx 以測試內容取代 home-entry.js，避免跳到正式站。
 - HTTP visit.html 轉往 HTTPS，HTTP 管理 PHP 應為 404。所有可連線的來源均可透過 HTTPS 開啟 visit.html 及 visit.php?login=1 登入表單。未登入直接存取管理、匯出或清除端點須回傳 401。在主機用 `curl --cacert /etc/ssl/certs/acrored-test.crt -sS -o /dev/null -w '%{http_code}' https://192.168.95.121/visit.php` 核對 401。
-- 使用者授權測試登入且目前為指定 Windows 帳戶時，用下列命令驗證管理頁、匯出回應類型及 GET 清除請求遭拒。僅檢查狀態，不儲存或輸出紀錄，不送出清除 POST。
+- 使用者授權測試登入且目前為指定 Windows 帳戶時，用下列命令透過表單驗證登入、管理頁、匯出回應類型、GET 清除請求遭拒及登出後無法匯出。僅檢查狀態，不儲存或輸出紀錄，不送出清除 POST。
 
 ```powershell
 $c = Import-Clixml "$env:LOCALAPPDATA\AcroRed\192.168.95.121\visit-admin.xml"

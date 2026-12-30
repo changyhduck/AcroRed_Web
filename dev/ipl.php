@@ -1,3 +1,2 @@
 <?php
-
-require __DIR__ . '/ip_location.php';
+require dirname(__FILE__) . '/ip_location.php';

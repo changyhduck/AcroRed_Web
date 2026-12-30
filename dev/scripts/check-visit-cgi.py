@@ -65,6 +65,14 @@ with tempfile.TemporaryDirectory() as tmp:
         version = subprocess.check_output([cgi, "-n", "-v"]).splitlines()[0].decode()
         print(version, flush=True)
         assert version.startswith("PHP 5.2.17 " if i != 1 else "PHP 8.5.")
+        for endpoint in ("ip_location.php", "ipl.php"):
+            for ip in ("127.0.0.1", "10.0.0.1", "192.168.92.39", "100.64.0.1", "169.254.1.2",
+                       "192.0.2.1", "::1", "fc00::1", "fe80::1", "::ffff:10.0.0.1", "2001:db8::1"):
+                data = json.loads(request(endpoint + "?" + urlencode({"ip": ip})))
+                assert data["success"] and data["country"] == "本地網路" and data["ip"] == ip
+            for query in ("", "ip[]=invalid", "ip=256.1.1.1", "ip=127.000.0.1", "ip=bad", "ip=1.2.3.4%00"):
+                assert json.loads(request(endpoint + "?" + query))["success"] is False
+        print("PASS: IP endpoints, private IPv4/IPv6 and invalid input")
         request(login, 503, https="off")
         request("visit.php", 401)
         request(download, 401)

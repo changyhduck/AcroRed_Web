@@ -1,18 +1,8 @@
-# 本markdown檔案是描述ip_location.php的功能和實作方式
+# IP 地理位置查詢
 
-## 功能
+`ip_location.php` 和 `ipl.php` 都接受 GET 參數 `ip`，共用 `app/ip-location.php`。成功時回傳 JSON 欄位 success、ip、country、city、region。失敗時 success 為 false，提供 error 訊息。缺少區域時沿用城市，缺少城市時顯示「未知」。
 
-1. 接受到一個合法的IP位址後，回報該IP位址在地理上的位置。
-2. 地理上的位置以國家、都市、區域3個欄位回報
-
-## 實作
-
-1. 呼叫一個IP地理位置查詢的網站，以輸入的IP得到該IP所在位置的國家、都市、區域
-2. 請用以下API來取得IP地理位置資訊，API key 必須從伺服器環境變數 `IP2LOCATION_API_KEY` 讀取，不可寫死在程式碼或文件中
-
-   https://api.ip2location.io/?key={IP2LOCATION_API_KEY}&ip=59.120.179.62
-3. 回傳的資料是JSON格式
-
-   {"ip":"59.120.179.62","country_code":"TW","country_name":"Taiwan (Province of China)","region_name":"Taoyuan","city_name":"Taoyuan","latitude":24.99386,"longitude":121.29688,"zip_code":"330","time_zone":"+08:00","asn":"3462","as":"Data Communication Business Group","is_proxy":false}
-4. 請用php的語言實作
-5. 請建立一個ip_location.html網頁，讓我輸入IP，列出位置來測試功能
+- 先檢查 IPv4、IPv6 格式。無效輸入不發出查詢。內網、回送、文件範例和保留位址直接回傳「本地網路」。
+- 僅主動查詢公開 IP 時才將地址傳送至 [IP2Location.io](https://www.ip2location.io/ip2location-documentation)。不會自動上傳訪問紀錄。若有 `IP2LOCATION_API_KEY`，以 Authorization 標頭帶入。未設定時使用官方免金鑰服務，額度為每天 1,000 次，額度由出口 IP 共用，超額或上游異常時回報暫時無法使用。
+- PHP 5.2.17 需要 Filter、JSON、支援 HTTPS 的 cURL、有效 CA 與可連外的網路。PHP 8.5 可在沒有 cURL 時使用支援 TLS 的 HTTPS stream。兩者都驗證伺服器憑證和主機名，且不追蹤重新導向。
+- 本機測試可用 `?ip=127.0.0.1`、`?ip=::1` 和 `?ip=invalid`，確認不需外部服務。外部驗收使用官方範例 `?ip=8.8.8.8`，核對 JSON 欄位，不固定城市名稱。

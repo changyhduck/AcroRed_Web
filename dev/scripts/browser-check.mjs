@@ -611,9 +611,14 @@ async function checkVisitAdmin(origin, requestHeaders, env) {
   for (const endpoint of ['ip_location.php', 'ipl.php']) {
     const lookup = await fetch(`${origin}/${endpoint}?ip=127.0.0.1`).then(value => value.json());
     assert.equal(lookup.country, '本地網路');
-    const noKey = await fetch(`${origin}/${endpoint}?ip=8.8.8.8`).then(value => value.json());
-    assert.equal(noKey.success, false);
-    assert.match(noKey.error, /IP2LOCATION_API_KEY/);
+    for (const ip of ['192.168.92.39', '100.64.0.1', '::1', 'fe80::1', '::ffff:10.0.0.1', '2001:db8::1']) {
+      const data = await fetch(origin + '/' + endpoint + '?ip=' + encodeURIComponent(ip)).then(r => r.json());
+      assert.equal(data.country, '本地網路');
+    }
+    for (const ip of ['', 'invalid', '127.000.0.1', '256.1.2.3']) {
+      const data = await fetch(origin + '/' + endpoint + '?ip=' + encodeURIComponent(ip)).then(r => r.json());
+      assert.equal(data.success, false);
+    }
   }
   console.log('PHP: access controls, private visit storage, repeat-safe import, CSV, clear and IP responses passed.');
 }

@@ -6,7 +6,7 @@
 2. **這次也需要更新私人設定。** 使用相同帳密產生的雙版本 `release/private/visit-admin.json` 置於網站根目錄旁的 `private/`。只更新該檔，勿覆蓋 `visits.jsonl`、sessions 或其他既有資料。若遠端已更改帳密，請先確認要保留的帳號。僅有舊密碼雜湊時無法直接轉換，請在本機備份並移出舊設定，依下方第 3 步用原密碼或新密碼重新建立。
 3. 開啟 HTTPS 網址 `/visit.html`，確認登入表單正常，瀏覽首頁後重新整理管理頁，核對新紀錄及 CSV，再登出。若顯示 503，依訊息檢查私有路徑、雙版本設定、PHP 擴充與 Session 權限。若回傳 500，請主機商檢查 PHP 錯誤紀錄，避免公開 phpinfo 或帳密。
 4. PHP 5.2.17 只用 JSON Lines 和表單登入，需 JSON、Filter、Hash（SHA-256）、Session、檔案鎖及私有目錄讀寫。須允許 PHP 在 private 下建立 sessions 子目錄及設定工作階段路徑和 Cookie 選項。不得同時指定主機環境變數的管理帳密。PHP 8.5 仍支援原有登入方式與 SQLite。要交替使用兩版本，請沿用同一份 JSON Lines，若新版主機有 SQLite 擴充且尚無紀錄，先設定 `ACRORED_VISIT_STORE=file`。切換後請重新登入。
-5. 只有訪問管理、收集、匯出與清除支援舊版。IP 地理位置查詢、開發及發布工具仍使用現代 PHP。PHP 5.2 已於 2011 年停止安全更新，程式相容無法修補執行環境，請優先規劃移轉到受支援的 PHP。參閱 [PHP 官方版本狀態](https://www.php.net/eol.php)。
+5. 訪問管理、收集、匯出、清除及 [IP 地理位置查詢](ip_location.md) 均支援 PHP 5.2.17。公開 IP 查詢需要可驗證 HTTPS 的 cURL。開發及發布工具仍使用現代 PHP。PHP 5.2 已於 2011 年停止安全更新，程式相容無法修補執行環境，請優先規劃移轉到受支援的 PHP。參閱 [PHP 官方版本狀態](https://www.php.net/eol.php)。
 
 ## 租用主機沒有 SQL 時
 
