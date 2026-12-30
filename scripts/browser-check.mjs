@@ -210,6 +210,11 @@ async function checkPages(origin) {
 
     await command('Page.navigate', { url: origin + '/get_spec.html' });
     await ready('/get_spec.html');
+    await waitFor(() => evaluate("Array.from(document.querySelectorAll('.spec-options img')).filter(i => i.naturalWidth > 0 && i.currentSrc.endsWith('.svg')).length === 8"), 'technical data icons');
+    await click('.spec-options img');
+    assert.equal(await evaluate("document.querySelector('.spec-options input').checked"), true);
+    await click('.spec-options span');
+    assert.equal(await evaluate("document.querySelector('.spec-options input').checked"), false);
     assert.equal(await evaluate(`(async () => {
       const form = document.getElementById('specForm');
       const error = form.querySelector('[data-choice-error]');
