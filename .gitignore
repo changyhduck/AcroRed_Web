@@ -18,3 +18,9 @@ network_test.html
 *~
 *.tmp
 *.bak
+
+# Local website builds and previous versions
+/release/
+/.release-stage-*/
+/dev/.release-history/
+/dev/log/

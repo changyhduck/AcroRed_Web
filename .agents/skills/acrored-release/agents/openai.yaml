@@ -1,0 +1,4 @@
+interface:
+  display_name: "AcroRed 網站發布"
+  short_description: "將 AcroRed 開發檔案整理成可上傳的網站並驗證發布內容"
+  default_prompt: "請使用 $acrored-release 產生並驗證 AcroRed 網站發布目錄。"

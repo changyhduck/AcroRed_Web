@@ -1,6 +1,6 @@
 # AcroRed 網站開發文件
 
-審查基準為 `main` 的 `c3894e2`。本文記錄網站架構、開發方式與程式碼審查結果。測試步驟與實測紀錄見 [驗收文件](ACCEPTANCE.md)。專案維護約定見 [AGENTS.md](AGENTS.md)。
+審查基準為 `main` 的 `c3894e2`。下文開發路徑及命令以 `dev/` 為基準。本文記錄網站架構、開發方式與程式碼審查結果。測試步驟與實測紀錄見 [驗收文件](ACCEPTANCE.md)。專案維護約定見 [AGENTS.md](../AGENTS.md)。
 
 ## 架構與入口
 
@@ -33,7 +33,13 @@
 
 ### 部署與資料遷移
 
-1. 發布前執行 `php scripts/render-site.php --check` 與 `php scripts/check.php`。發布產物包含根目錄網站頁面與應用程式 PHP，以及 `en/`、`app/`、`assets/`、`pic/` 與 `download/`。拒絕 直接以 HTTP 存取 `app/`（PHP 端點仍從檔案系統讀取），並從公開清單排除 `log/`、`templates/`、`scripts/`、Git 設定、Markdown 及測試或診斷檔。舊主機若有 `log/`，切換前先保留私有備份並阻擋原路徑的 HTTP 存取。[OWASP 紀錄指引](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
+在 `dev/` 內執行 `php scripts/publish.php`，再用 `node scripts/browser-check.mjs --release` 測試實際產物。若版型過期，檢查後執行 `php scripts/render-site.php` 同步版型，再重新發布。
+
+- [發布程式](scripts/publish.php) 從 siteRoutes 取得雙語頁面，另列管理頁、網站端點與 app 執行檔。公開靜態檔逐行列於 [資源清單](scripts/release-assets.txt)，路徑相對於 dev。新增、改名或移除檔案時，同步維護清單及頁面引用。影片與同名 PNG、CSS 背景及下載檔均須列入。
+- 每次先建立獨立暫存網站，檢查檔案雜湊、PHP、HTML、錨點、影片封面及背景資源。驗證失敗時維持舊版。若內容改變，舊版會移入 `.release-history/` 的時間戳記目錄，新版移至 `../release/`。瀏覽器測試在切換後執行，若失敗須先修正再部署。前版可供回復，確認不再需要後可自行清理。
+- 開發與發布目錄不共用執行資料。只上傳 `../release/` 的內容，不上傳專案根目錄、備份與工具。部署時另行核對遠端舊檔，避免殘留已下架的頁面。
+
+1. 將網頁伺服器文件根目錄指向發布內容。拒絕直接以 HTTP 存取 `app/`（PHP 端點仍從檔案系統讀取），並從公開清單排除 `log/`、`templates/`、`scripts/`、Git 設定、Markdown 及測試或診斷檔。舊主機若有 `log/`，切換前先保留私有備份並阻擋原路徑的 HTTP 存取。[OWASP 紀錄指引](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 2. 在網站與文件根目錄外建立 `ACRORED_DATA_DIR`，僅授予 PHP 執行帳號所需的讀寫權限。管理功能設定 `ACRORED_ADMIN_USER` 與 `ACRORED_ADMIN_PASSWORD_HASH`，雜湊值使用 PHP `password_hash` 產生。正式站需提供 HTTPS，並確保 PHP 收到正確的 HTTPS 狀態及 Basic Authentication 資訊。部署後驗證管理頁與匯出拒絕匿名存取、清除需要表單權杖。沒有管理憑證時，管理端點維持停用。[OWASP 授權指引](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [OWASP CSRF 指引](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
 3. 若需保留舊紀錄，先停止舊版寫入並備份 `visit.json` 到私有路徑。在與 PHP 服務相同的 `ACRORED_DATA_DIR` 設定下執行 `php scripts/import-visits.php <私有備份路徑>`。同一份檔案重跑會跳過，匯入失敗會回滾。核對筆數與 CSV 後再切換流量。
 4. IP 查詢使用伺服器環境變數 `IP2LOCATION_API_KEY`。cURL 可用時走 cURL，其餘走 PHP 的 HTTPS stream，兩條路徑均驗證憑證與主機名。正式啟用前須以部署主機的 CA 設定和金鑰驗證上游查詢。[PHP SSL context 選項](https://www.php.net/context.ssl.php) · [PHP cURL 常數](https://www.php.net/curl.constants)
@@ -55,7 +61,8 @@
 ```sh
 php scripts/render-site.php --check
 php scripts/check.php
-node scripts/browser-check.mjs
+php scripts/publish.php
+node scripts/browser-check.mjs --release
 git diff --check
 git status --short
 ```
@@ -76,6 +83,6 @@ P1 為安全或核心功能缺陷，應在相關功能上線前處理。P2 為�
 | R-08 | P2 | 訪問紀錄保留時間、IP、網域與標題，匯出已明確標為 CSV。若要收集地理位置，仍需確認資料用途、保留規則與第三方查詢需求。 [收集規格](data_collection.md) · [匯出規格](visit_log_download.md) |
 | R-09 | P2 | 基準版本在任何 HTTP 網域都轉到正式網域。開發環境已涵蓋回送位址的 HTTP 首頁。非回送的 HTTP 測試站仍適用原轉址，請在 HTTPS 測試站驗收。[index.html](index.html#L6) |
 | R-10 | P2 | 基準版有 11 個繁體中文公開頁將 `lang` 設為 `en`，可能影響輔助技術的發音。12 個繁體中文公開頁已改用 `zh-Hant`，英文首頁使用 `en`。[繁中首頁](index.html#L2) · [英文首頁](en/index.html#L2) |
-| R-11 | 待確認 | 基準版 `AGENTS.md` 的搜尋範例曾含一段疑似憑證的長十六進位值，現行範例已改為通用搜尋。版本歷史仍保有原值，請由憑證管理者確認來源。若曾作為金鑰使用，應撤銷並更換。[現行維護指引](AGENTS.md) |
+| R-11 | 待確認 | 基準版 `AGENTS.md` 的搜尋範例曾含一段疑似憑證的長十六進位值，現行範例已改為通用搜尋。版本歷史仍保有原值，請由憑證管理者確認來源。若曾作為金鑰使用，應撤銷並更換。[現行維護指引](../AGENTS.md) |
 
 另有一項維護決策需要確認。訪問紀錄含 IP，且第三方查詢會將查詢 IP 傳給服務商。正式啟用前應確認資料用途、保留期限、存取角色與刪除方式，並在部署文件留下對應設定。[OWASP 紀錄指引](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)

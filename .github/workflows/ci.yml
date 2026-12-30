@@ -23,6 +23,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: php scripts/render-site.php --check
-      - run: php scripts/check.php
-      - run: node scripts/browser-check.mjs
+      - run: php dev/scripts/check.php
+      - run: php dev/scripts/publish.php
+      - run: node dev/scripts/browser-check.mjs --release

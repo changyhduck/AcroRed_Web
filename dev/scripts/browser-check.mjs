@@ -9,6 +9,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const site = process.argv.includes('--release') ? join(root, '..', 'release') : root;
 const workspace = mkdtempSync(join(tmpdir(), 'acrored-check-'));
 const php = process.env.PHP_CLI || 'php';
 const windows = process.platform === 'win32';
@@ -29,7 +30,7 @@ async function startSite(env) {
   const address = `127.0.0.1:${reservation.address().port}`;
   await new Promise(resolve => reservation.close(resolve));
   const origin = `http://${address}`;
-  start(php, ['-S', address, '-t', root, 'scripts/local-router.php'], env);
+  start(php, ['-S', address, '-t', site, 'scripts/local-router.php'], env);
   await waitFor(async () => {
     try {
       const response = await fetch(origin + '/');

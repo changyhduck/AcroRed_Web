@@ -13,21 +13,37 @@ if (!class_exists(Dom\HTMLDocument::class)) {
 }
 
 $root = dirname(__DIR__);
-$git = proc_open(
-    ['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', '*.php', '*.html'],
-    [STDIN, ['pipe', 'w'], STDERR],
-    $pipes,
-    $root
-);
-if ($git === false) {
-    fwrite(STDERR, "Could not start Git to list project files.\n");
-    exit(1);
-}
+if ($argc === 3 && $argv[1] === '--site' && is_dir($argv[2])) {
+    $root = realpath($argv[2]);
+    $files = [];
+    $tree = new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS);
+    foreach (new RecursiveIteratorIterator($tree) as $item) {
+        if (in_array($item->getExtension(), ['php', 'html'], true)) {
+            $files[] = substr($item->getPathname(), strlen($root) + 1);
+        }
+    }
+    if (!is_file($root . '/index.html')) exit(1);
+} elseif ($argc === 1) {
+    $git = proc_open(
+        ['git', 'ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', '*.php', '*.html'],
+        [STDIN, ['pipe', 'w'], STDERR],
+        $pipes,
+        $root
+    );
+    if ($git === false) {
+        fwrite(STDERR, "Could not start Git to list project files.\n");
+        exit(1);
+    }
 
-$listing = stream_get_contents($pipes[1]);
-fclose($pipes[1]);
-if (proc_close($git) !== 0 || $listing === false || $listing === '') {
-    fwrite(STDERR, "Could not read the project file list from Git.\n");
+    $listing = stream_get_contents($pipes[1]);
+    fclose($pipes[1]);
+    if (proc_close($git) !== 0 || $listing === false || $listing === '') {
+        fwrite(STDERR, "Could not read the project file list from Git.\n");
+        exit(1);
+    }
+    $files = array_unique(explode("\0", rtrim($listing, "\0")));
+} else {
+    fwrite(STDERR, "Usage: php scripts/check.php [--site directory]\n");
     exit(1);
 }
 
@@ -38,7 +54,7 @@ $failed = false;
 $pageIds = [];
 $fragments = [];
 
-foreach (array_unique(explode("\0", rtrim($listing, "\0"))) as $file) {
+foreach ($files as $file) {
     $filename = $root . '/' . $file;
     if (!is_file($filename)) {
         continue;
@@ -72,8 +88,8 @@ foreach (array_unique(explode("\0", rtrim($listing, "\0"))) as $file) {
         $ids[$id] = true;
     }
     $pageIds[realpath($filename)] = $ids;
-    foreach ($document->querySelectorAll('[href], [src], [poster]') as $element) {
-        foreach (['href', 'src', 'poster'] as $attribute) {
+    foreach ($document->querySelectorAll('[href], [src], [poster], [data-src]') as $element) {
+        foreach (['href', 'src', 'poster', 'data-src'] as $attribute) {
             $reference = trim($element->getAttribute($attribute) ?? '');
             $url = parse_url($reference);
             if ($url === false) {
@@ -94,11 +110,29 @@ foreach (array_unique(explode("\0", rtrim($listing, "\0"))) as $file) {
                 $fragments[] = [$file, $reference, realpath($target), rawurldecode($url['fragment'])];
             }
             if ($path === '') continue;
+            if (str_ends_with($target, '.mp4') && !is_file(substr($target, 0, -4) . '.png')) {
+                fwrite(STDERR, "{$file}: missing video poster {$reference}\n");
+                $failed = true;
+            }
             $referenceCount++;
             if (!is_file($target) && !is_file($target . '/index.html') && !is_file($target . '/index.php')) {
                 fwrite(STDERR, "{$file}: missing local {$attribute} target {$reference}\n");
                 $failed = true;
             }
+        }
+    }
+}
+
+foreach (glob($root . '/assets/css/*.css') as $css) {
+    preg_match_all('~url\(\s*["\']?([^"\')]+)~i', file_get_contents($css), $urls);
+    foreach ($urls[1] as $url) {
+        if (preg_match('~^(?:[a-z]+:|//|#)~i', $url)) continue;
+        $base = str_starts_with($url, '/') ? $root : dirname($css);
+        $path = rawurldecode(parse_url($url, PHP_URL_PATH));
+        $referenceCount++;
+        if (!is_file($base . '/' . ltrim($path, '/'))) {
+            fwrite(STDERR, "{$css}: missing CSS resource {$url}\n");
+            $failed = true;
         }
     }
 }
