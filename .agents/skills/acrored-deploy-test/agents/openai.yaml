@@ -1,0 +1,4 @@
+interface:
+  display_name: "AcroRed 測試站部署"
+  short_description: "備份並部署 AcroRed 至指定測試主機，檢查檔案、頁面與管理權限"
+  default_prompt: "請使用 $acrored-deploy-test 備份並部署至 192.168.95.121，完成後驗證測試網站。"

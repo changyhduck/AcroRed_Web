@@ -20,6 +20,10 @@ node dev/scripts/browser-check.mjs --release
 
 驗收後只將 **release 內的內容** 上傳至網站根目錄，讓首頁維持在 `/index.html`。發布命令只建立本機檔案。正式環境的資料目錄、金鑰、管理權限及伺服器規則須另行設定。詳見 [發布操作](.agents/skills/acrored-release/SKILL.md) 與 [部署說明](dev/DEVELOPMENT.md#部署與資料遷移)。
 
+## 測試站部署
+
+在 Codex 輸入「請使用 $acrored-deploy-test 備份、部署並驗證測試站」。[測試站部署指引](.agents/skills/acrored-deploy-test/SKILL.md) 說明如何核對發布內容、交換目錄、保留前版及驗證 HTTPS。單獨執行 $acrored-release 只產生本機檔案。測試站的憑證與管理登入資料保留在專案外。
+
 ## 本機開發
 
 先安裝 Git 與含 DOM、`pdo_sqlite` 擴充的 PHP 8.4，並將 `php` 加入 `PATH`。瀏覽器回歸檢查另需 Node.js 24 與 Chrome，網站本身由 PHP 提供服務。
