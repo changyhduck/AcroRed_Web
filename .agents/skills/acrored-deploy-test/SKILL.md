@@ -5,7 +5,7 @@ description: 將 AcroRed 發布版備份、部署至 Ubuntu 測試主機 192.168
 
 # AcroRed 測試站
 
-部署範圍限 `acrored@192.168.95.121` 的 `/var/www/acrored`。在儲存庫根目錄工作，遵循 AGENTS.md。單純驗證時跳過上傳和切換。只有使用者要求部署或回復時才改動測試主機。不提交 Git，不動正式站、Nginx、TLS 私鑰、管理帳密及 `/var/lib/acrored` 訪問紀錄。
+部署範圍限 `acrored@192.168.95.121` 的 `/var/www/acrored`。在儲存庫根目錄工作，遵循 AGENTS.md。單純驗證時跳過上傳和切換。只有使用者要求部署或回復時才改動測試主機。不提交 Git，不動正式站、Nginx、TLS 私鑰、管理帳密、`/var/www/private` 及原 `/var/lib/acrored` 訪問紀錄。
 
 ## 1. 準備發布版
 
@@ -16,7 +16,7 @@ $tool = '.agents/skills/acrored-deploy-test/scripts/staging.py'
 python $tool package
 ```
 
-記下 archive、filename、sha256、tree 及 files。只使用此次產生的封裝，內含 release 的相對路徑。SSH 必須核對既有主機金鑰；首次連線須先從可信管道核對指紋。憑證只透過互動提示或既有金鑰提供，不把密碼放進命令列、程式或 Git。
+記下 archive、filename、sha256、tree 及 files。只使用此次產生的封裝，僅含 release/public_html 內的相對路徑，排除 private。SSH 必須核對既有主機金鑰；首次連線須先從可信管道核對指紋。憑證只透過互動提示或既有金鑰提供，不把密碼放進命令列、程式或 Git。
 
 ## 2. 傳輸與部署前檢查
 
@@ -37,7 +37,7 @@ expected=TREE
 sudo -v
 sudo nginx -t
 systemctl is-active nginx php8.5-fpm
-sudo -u www-data test -w /var/lib/acrored
+sudo -u www-data test -w /var/www/private
 test "$(realpath "$root")" = "$root" && test -f "$root/index.html"
 df -h "$root" /var/backups
 mv --help | grep -- --exchange

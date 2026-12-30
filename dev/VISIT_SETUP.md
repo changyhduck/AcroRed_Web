@@ -4,26 +4,25 @@
 
 不需要申請 MySQL。主機須能透過 HTTPS 執行 PHP（建議 8.4），支援 PHP 工作階段、檔案鎖定及網站根目錄外的私有檔案讀寫。只有靜態空間時無法使用管理功能。
 
-1. 將 `release/` 的內容上傳到網站根目錄，例如 `/home/account/public_html`。不要上傳開發工具。
+1. 執行 `php dev/scripts/publish.php` 後，將 `release/public_html/` 的內容上傳到網站根目錄，例如 `/home/account/public_html`。切勿將整個 release 放入網站根目錄。
 2. 在檔案管理員建立同層的 `/home/account/private`。若已設定 `ACRORED_DATA_DIR`，以指定路徑為準。否則程式會在文件根目錄的上一層尋找私有目錄。舊站若仍有 `acrored-private/`，會優先沿用，避免切換到空目錄。要改名時請先備份、暫停寫入，再將原目錄整個改名為 `private/`，同步更新已設定的路徑。若目標目錄已存在，請勿覆蓋。請確定其他網站也無法公開讀取它。若 PHP 與帳戶同一身分，目錄權限可設為 700，檔案為 600。若受 open_basedir 限制，請主機商提供允許讀寫的私有路徑。
-3. 在本機專案根目錄開啟新的 PowerShell，確認可執行 PHP CLI，再執行以下指令。請為正式站設定獨立密碼，長度為 12 至 72 位元組。工具不會覆寫既有帳密。
+3. 若本機 `release/private/visit-admin.json` 已備妥，直接進入第 4 步。否則在本機專案根目錄開啟新的 PowerShell，確認可執行 PHP CLI，再執行以下指令。請為正式站設定獨立密碼，長度為 12 至 72 位元組。工具不會覆寫既有帳密。
 
 ```powershell
-$private = Join-Path $env:LOCALAPPDATA 'AcroRed\production-private'
-New-Item -ItemType Directory -Force -Path $private | Out-Null
+$private = (Resolve-Path 'release/private').Path
 $env:ACRORED_DATA_DIR = $private
 $env:ACRORED_VISIT_STORE = 'file'
 $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 $cred = Get-Credential -UserName 'admin' -Message '建立正式站專用帳密'
 if ($cred) {
-    $cred.GetNetworkCredential().Password | php dev/scripts/init-visit.php $cred.UserName
+    $cred.GetNetworkCredential().Password | php dev/scripts/init-visit.php $cred.UserName --credentials-only
 }
 Remove-Variable cred
 Remove-Item Env:ACRORED_DATA_DIR, Env:ACRORED_VISIT_STORE
 ```
 
-4. 從本機 `%LOCALAPPDATA%\AcroRed\production-private` **只取 visit-admin.json**，透過 SFTP 或主機商的 HTTPS 檔案管理員放入遠端私有目錄。檔案包含帳號與密碼雜湊，請勿放到公開目錄或 Git。已有環境變數 `ACRORED_ADMIN_USER` 和 `ACRORED_ADMIN_PASSWORD_HASH` 時優先使用它們。
-5. 以 HTTPS 開啟網站的 `/visit.html`，使用剛建立的帳密登入。日後更新網站時保留私有目錄。
+4. 從本機 `release/private/` **只取 visit-admin.json**，透過 SFTP 或主機商的 HTTPS 檔案管理員放入遠端私有目錄。檔案包含帳號與密碼雜湊，請勿放到公開目錄或 Git。已有環境變數 `ACRORED_ADMIN_USER` 和 `ACRORED_ADMIN_PASSWORD_HASH` 時優先使用它們。
+5. 以 HTTPS 開啟網站的 `/visit.html`，使用剛建立的帳密登入。日後只更新 public_html，保留主機端 private，勿以空目錄同步或刪除遠端紀錄。
 
 ## 儲存方式
 

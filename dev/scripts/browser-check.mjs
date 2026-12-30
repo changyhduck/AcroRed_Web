@@ -9,7 +9,7 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const site = process.argv.includes('--release') ? join(root, '..', 'release') : root;
+const site = process.argv.includes('--release') ? join(root, '..', 'release', 'public_html') : root;
 const workspace = mkdtempSync(join(tmpdir(), 'acrored-check-'));
 const php = process.env.PHP_CLI || 'php';
 const windows = process.platform === 'win32';
@@ -650,6 +650,10 @@ try {
     return [dev, ino];
   };
   assert.deepEqual(directoryId(resolveData(autoEnv)), directoryId(current));
+  execFileSync(php, ['scripts/init-visit.php', 'qa', '--credentials-only'], {
+    cwd: root, env: { ...autoEnv, ACRORED_DATA_DIR: current }, input: password,
+  });
+  assert.deepEqual(readdirSync(current), ['visit-admin.json']);
   mkdirSync(legacy);
   assert.deepEqual(directoryId(resolveData(autoEnv)), directoryId(legacy));
   assert.deepEqual(directoryId(resolveData(privateEnv)), directoryId(workspace));

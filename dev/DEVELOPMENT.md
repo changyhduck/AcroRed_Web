@@ -36,8 +36,8 @@
 在 `dev/` 內執行 `php scripts/publish.php`，再用 `node scripts/browser-check.mjs --release` 測試實際產物。若版型過期，檢查後執行 `php scripts/render-site.php` 同步版型，再重新發布。
 
 - [發布程式](scripts/publish.php) 從 siteRoutes 取得雙語頁面，另列管理頁、網站端點與 app 執行檔。公開靜態檔逐行列於 [資源清單](scripts/release-assets.txt)，路徑相對於 dev。新增、改名或移除檔案時，同步維護清單及頁面引用。影片與同名 PNG、CSS 背景及下載檔均須列入。
-- 每次先建立獨立暫存網站，檢查檔案雜湊、PHP、HTML、錨點、影片封面及背景資源。驗證失敗時維持舊版。若內容改變，舊版會移入 `.release-history/` 的時間戳記目錄，新版移至 `../release/`。瀏覽器測試在切換後執行，若失敗須先修正再部署。前版可供回復，確認不再需要後可自行清理。
-- 開發與發布目錄不共用執行資料。只上傳 `../release/` 的內容，不上傳專案根目錄、備份與工具。部署時另行核對遠端舊檔，避免殘留已下架的頁面。
+- 每次先建立獨立暫存網站，檢查檔案雜湊、PHP、HTML、錨點、影片封面及背景資源。驗證失敗時維持舊版。若內容改變，舊版會移入 `.release-history/` 的時間戳記目錄，新版網站移至 `../release/public_html/`。瀏覽器測試在切換後執行，若失敗須先修正再部署。前版可供回復，確認不再需要後可自行清理。
+- 開發與發布目錄不共用執行資料。首次安裝將 `../release/public_html/` 和 `../release/private/` 分開上傳至主機同層位置。更新只同步 public_html，不上傳專案根目錄、備份與工具。部署時另行核對遠端舊檔，避免殘留已下架的頁面。
 
 1. 將網頁伺服器文件根目錄指向發布內容。拒絕直接以 HTTP 存取 `app/`（PHP 端點仍從檔案系統讀取），並從公開清單排除 `log/`、`templates/`、`scripts/`、Git 設定、Markdown 及測試或診斷檔。舊主機若有 `log/`，切換前先保留私有備份並阻擋原路徑的 HTTP 存取。[OWASP 紀錄指引](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 2. 在網站與文件根目錄外建立 `ACRORED_DATA_DIR`，僅授予 PHP 執行帳號所需的讀寫權限。依 [Apache 與 Nginx 管理設定](VISIT_SETUP.md) 建立雜湊帳密、選用純檔案或 SQLite。正式站需提供 HTTPS，並確保 PHP 收到正確的 HTTPS 狀態。表單登入無須轉送 Basic Authentication。部署後驗證管理頁與匯出拒絕匿名存取、清除需要表單權杖。沒有管理憑證時，管理端點維持停用。[OWASP 授權指引](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [OWASP CSRF 指引](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)

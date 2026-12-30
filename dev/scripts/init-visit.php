@@ -21,10 +21,14 @@ try {
         throw new RuntimeException('密碼長度須為 12 至 72 位元組。');
     }
     $data = json_encode(['username' => $user, 'hash' => password_hash($password, PASSWORD_DEFAULT)], JSON_THROW_ON_ERROR);
-    $store = openVisitStore();
+    $store = ($argv[2] ?? '') === '--credentials-only' ? null : openVisitStore();
     $file = @fopen($directory . '/visit-admin.json', 'xb');
     if (!$file) throw new RuntimeException('設定已存在或無法建立，未覆寫管理帳密。');
     if (fwrite($file, $data) !== strlen($data) || !fclose($file)) throw new RuntimeException('寫入失敗，請檢查私有目錄。');
+    if ($store === null) {
+        echo "已建立管理設定檔，未建立訪問紀錄。\n";
+        exit;
+    }
     $type = $store instanceof VisitFile ? 'JSON Lines' : 'SQLite';
     echo "管理帳號及 {$type} 訪問紀錄已初始化。\n";
 } catch (Throwable $error) {

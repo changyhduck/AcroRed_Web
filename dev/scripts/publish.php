@@ -63,13 +63,15 @@ function inventory(string $dir): array
 }
 
 $dev = dirname(__DIR__);
-$release = dirname($dev) . '/release';
+$output = dirname($dev) . '/release';
+$public = $output . '/public_html';
+$private = $output . '/private';
 $history = $dev . '/.release-history';
 $stage = null;
 $failed = false;
 try {
     if ($argc !== 1) throw new RuntimeException('用法：php dev/scripts/publish.php');
-    foreach ([$release, $history] as $dir) {
+    foreach ([$output, $public, $private, $history] as $dir) {
         if (is_link($dir) || (file_exists($dir) && !is_dir($dir))) {
             throw new RuntimeException("無法安全使用目錄：$dir");
         }
@@ -80,9 +82,25 @@ try {
     $temp = dirname($dev) . '/.release-stage-' . $id;
     if (!mkdir($temp)) throw new RuntimeException('無法建立暫存目錄。');
     $stage = $temp;
+    // First publication or migration from the old flat release swaps the whole tree.
+    // Subsequent releases only replace public_html, leaving private in place.
+    $split = is_dir($public) || is_dir($private);
+    $release = $split ? $public : $output;
+    $web = $split ? $stage : $stage . '/public_html';
+    if ($split) {
+        $extra = array_diff(scandir($output), ['.', '..', 'public_html', 'private']);
+        if ($extra) throw new RuntimeException('請先移出 release 根目錄的額外檔案，避免誤上傳。');
+    }
+    $secretDir = $split ? $private : $stage . '/private';
+    if (!is_dir($secretDir) && !mkdir($secretDir, 0700)) throw new RuntimeException('無法建立 private。');
+    $admin = $secretDir . '/visit-admin.json';
+    if (array_diff(scandir($secretDir), ['.', '..', 'visit-admin.json'])
+        || is_link($admin) || (file_exists($admin) && !is_file($admin))) {
+        throw new RuntimeException('private 僅允許管理設定檔，請先將其他檔案安全移出。');
+    }
     foreach ($files as $name) {
         $source = $dev . '/' . $name;
-        $target = $stage . '/' . $name;
+        $target = $web . '/' . $name;
         if (!is_file($source) || str_replace('\\', '/', realpath($source)) !== str_replace('\\', '/', $source)) {
             throw new RuntimeException("缺少檔案或來源為連結：$name");
         }
@@ -93,7 +111,7 @@ try {
             throw new RuntimeException("複製驗證失敗：$name");
         }
     }
-    runCheck('scripts/check.php', '--site', $stage);
+    runCheck('scripts/check.php', '--site', $web);
     $backup = null;
     if (is_dir($release) && inventory($stage) === inventory($release)) {
         echo "發布內容相同，保留原目錄。\n";
@@ -110,7 +128,8 @@ try {
         }
         $stage = null;
     }
-    printf("發布驗證完成：%s，共 %d 個檔案。\n", $release, count($files));
+    if (!is_file($private . '/visit-admin.json')) echo "首次啟用訪問管理前，請依 dev/VISIT_SETUP.md 設定 private/visit-admin.json。\n";
+    printf("發布驗證完成：%s，共 %d 個公開檔案。\n", $public, count($files));
 } catch (Throwable $error) {
     fwrite(STDERR, $error->getMessage() . "\n");
     $failed = true;

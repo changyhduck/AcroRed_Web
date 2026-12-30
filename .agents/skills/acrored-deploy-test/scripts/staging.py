@@ -15,14 +15,14 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[4]
-SITE = ROOT / "release"
+SITE = ROOT / "release" / "public_html"
 HOST = "192.168.95.121"
 ADMIN_HOSTS = {"192.168.92.33", "192.168.92.39"}
 
 
 def inventory():
-    if SITE.is_symlink() or not (SITE / "index.html").is_file():
-        raise SystemExit("Missing release/index.html. Run acrored-release first.")
+    if SITE.parent.is_symlink() or SITE.is_symlink() or not (SITE / "index.html").is_file():
+        raise SystemExit("Missing release/public_html/index.html. Run acrored-release first.")
     assets = set((ROOT / "dev/scripts/release-assets.txt").read_text("utf-8").splitlines())
     paths = []
     for path in SITE.rglob("*"):
