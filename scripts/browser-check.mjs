@@ -125,6 +125,13 @@ async function checkPages(origin) {
     assert.equal(await evaluate("document.querySelectorAll('#distributorForm :checked').length"), 2);
     await command('Page.navigate', { url: origin + '/cloud_computing.html' });
     await ready('/cloud_computing.html');
+    const checkAcroFlex = text => {
+      for (const term of ['AcroFlex', 'AcroServer', 'Hypervisor', 'AcroSAN', 'SDN', 'AcroCube']) {
+        assert.ok(text.includes(term), 'Missing AcroFlex product term: ' + term);
+      }
+    };
+    checkAcroFlex(await evaluate("document.querySelector('#host-cloud .cloud-intro').innerText"));
+    checkAcroFlex(await evaluate("fetch('/pic/acroflex_vm.svg').then(r => r.text()).then(svg => Array.from(new DOMParser().parseFromString(svg, 'image/svg+xml').querySelectorAll('text'), t => t.textContent).join(' '))"));
     assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.cloud-card'), a => document.querySelector(a.hash).querySelectorAll('.step-number').length)"), [9, 5, 5]);
     assert.equal(await evaluate("document.querySelector('#cloud-media video').hasAttribute('src')"), false);
     for (const [type, title] of [['vm', '主機雲'], ['idv', '智慧桌面雲'], ['vdi', '桌面雲']]) {
@@ -308,6 +315,7 @@ async function checkPages(origin) {
     await command('Page.navigate', { url: origin + '/' });
     await ready('/');
     await checkCardMotion(11);
+    checkAcroFlex(await evaluate("document.querySelector('#architecture-title + p').innerText"));
     assert.equal(await evaluate("document.querySelectorAll('.feature-card img[src$=svg]').length"), 11);
     assert.equal(await evaluate(`[...document.querySelectorAll('.feature-card')].every(card => {
       const style = getComputedStyle(card);
@@ -370,6 +378,7 @@ async function checkPages(origin) {
     await command('Page.navigate', { url: origin + '/en/' });
     await ready('/en/');
     await checkCardMotion(11, true);
+    checkAcroFlex(await evaluate("document.querySelector('#architecture-title + p').innerText"));
     assert.deepEqual(await homeSections(), chineseHome);
     await click('#migration-info');
     assert.equal(await migrationOpen(), true);

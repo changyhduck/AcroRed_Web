@@ -1,6 +1,7 @@
 <?php
 $copy = $english ? [
     'title' => 'AcroFlex Interactive Architecture',
+    'package' => 'AcroFlex combines AcroServer (Hypervisor), AcroSAN (SDN) and AcroCube hyperconverged server hardware in one package.',
     'workloads' => 'Virtual machines',
     'storage' => 'Storage hosts',
     'hybrid' => 'Hybrid hosts',
@@ -17,6 +18,7 @@ $copy = $english ? [
     'both' => 'Both resources have expanded independently. AcroServer can support more virtual machines, and AcroSAN provides more disk capacity.',
 ] : [
     'title' => 'AcroFlex互動架構圖',
+    'package' => 'AcroFlex 是整合 AcroServer（Hypervisor）、AcroSAN（SDN）與 AcroCube 超融合主機硬體的軟硬體套裝產品。',
     'workloads' => '虛擬機器',
     'storage' => '儲存主機',
     'hybrid' => '混合主機',
@@ -41,6 +43,7 @@ $vmDisk = '<svg class="architecture-disk" viewBox="0 0 48 54"><use href="#af-pla
           data-storage-state="<?= siteEscape($copy['storage_state']) ?>" data-both="<?= siteEscape($copy['both']) ?>">
           <h3 id="architecture-title"><?= $copy['title'] ?></h3>
 
+          <p class="text-balance"><?= siteEscape($copy['package']) ?></p>
           <div class="architecture-diagram" aria-hidden="true">
             <svg width="0" height="0" style="position:absolute" focusable="false">
               <defs>

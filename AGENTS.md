@@ -23,6 +23,7 @@
 
 ## 修改約定
 
+- 定義產品、撰寫中英文文案或繪製架構圖前，先查閱 [瑞紅科技產品名詞與架構圖指引](PRODUCT_TERMS.md)。AcroFlex 是包含 AcroServer（Hypervisor）、AcroSAN（SDN）及 AcroCube（超融合主機硬體）的軟硬體套裝產品，禁止只用 AcroFlex 指稱軟體層。
 - 只有在使用者明確要求時，才可修改 `data_collection.php`。
 - 禁止將執行時的訪問紀錄、產生的 CSV、`.DS_Store`、診斷檔案或測試專用頁面提交至 Git。
 - 禁止在 PHP、HTML、Markdown 或 JavaScript 中寫死 API 金鑰、密碼、權杖或其他機密。
