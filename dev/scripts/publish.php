@@ -34,6 +34,11 @@ function releaseFiles(): array
     $assets = file(__DIR__ . '/release-assets.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     if (!$assets) throw new RuntimeException('無法讀取發布資源清單。');
     foreach ($assets as $asset) {
+        $localized = str_starts_with($asset, 'zh-hans/') ? substr($asset, 8) : '';
+        if (isset(siteRoutes()[$localized]) || (str_ends_with($localized, '.svg') && in_array($localized, $assets, true))) {
+            $files[] = $asset;
+            continue;
+        }
         if (!preg_match('~^(?:assets/css/[\w-]+\.css|assets/js/[\w-]+\.js|pic/[\w-]+\.(?:png|jpe?g|gif|svg|webp|mp4)|download/[\p{L}\p{N}_ -]+\.pdf)$~uD', $asset)) {
             throw new RuntimeException("無效資源：$asset");
         }

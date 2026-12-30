@@ -10,8 +10,28 @@ if (PHP_SAPI !== 'cli') {
 $root = dirname(__DIR__);
 require_once $root . '/templates/site.php';
 $check = ($argv[1] ?? '') === '--check';
+require_once __DIR__ . '/simplified.php';
+$manifest = array_fill_keys(file(__DIR__ . '/release-assets.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES), true);
 $count = 0;
 $failed = false;
+$save = static function (string $path, string $contents) use ($root, $check, &$failed): void {
+    $file = $root . '/' . $path;
+    if (is_file($file) && file_get_contents($file) === $contents) return;
+    if ($check) {
+        fwrite(STDERR, "Layout is out of date: {$path}\n");
+        $failed = true;
+        return;
+    }
+    if (!is_dir(dirname($file))) mkdir(dirname($file), 0755, true);
+    if (file_put_contents($file, $contents) === false) $failed = true;
+};
+foreach ($manifest as $asset => $_) {
+    if (!preg_match('~^pic/[\w-]+\.svg$~D', $asset)) continue;
+    $source = file_get_contents($root . '/' . $asset);
+    if (!preg_match('/\p{Han}/u', $source)) continue;
+    if (!isset($manifest['zh-hans/' . $asset])) throw new RuntimeException("Missing simplified asset: $asset");
+    $save('zh-hans/' . $asset, simplifiedText($source));
+}
 foreach (siteRoutes() as $page => [, $translation]) {
     foreach ($translation === null ? [false] : [false, true] as $english) {
         $path = ($english ? 'en/' : '') . $page;
@@ -64,13 +84,12 @@ foreach (siteRoutes() as $page => [, $translation]) {
             continue;
         }
 
-        if ($existing !== $html) {
-            if ($check) {
-                fwrite(STDERR, "Layout is out of date: {$path}\n");
-                $failed = true;
-            } elseif (file_put_contents($filename, $html) === false) {
-                $failed = true;
-            }
+        $save($path, $html);
+        if (!$english) {
+            $localized = 'zh-hans/' . $page;
+            if (!isset($manifest[$localized])) throw new RuntimeException("Missing simplified page: $page");
+            $save($localized, simplifiedPage($html, $page, $manifest));
+            $count++;
         }
         $count++;
     }

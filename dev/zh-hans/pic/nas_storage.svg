@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-weight="600" role="img" aria-labelledby="title desc">
+<title id="title">NAS 存储设备架构图</title>
+<desc id="desc">AcroFlex 主机云由 AcroServer、AcroSAN、AcroCube、AcroPFP 与 AcroBK 组成。AcroPFP 搭配 UPS 提供停电防护。AcroBK 将虚拟机快照与备份送到隔离区的 AcroNAS 存储设备。</desc>
+<defs>
+  <linearGradient id="af-metal">
+    <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
+    <stop offset=".19" stop-color="#445973"/><stop offset=".8" stop-color="#172537"/>
+    <stop offset=".85" stop-color="#546984"/><stop offset="1" stop-color="#091323"/>
+  </linearGradient>
+  <linearGradient id="af-lid" x2=".3" y2="1">
+    <stop stop-color="#a7c3de"/><stop offset=".3" stop-color="#435c77"/>
+    <stop offset=".7" stop-color="#192e46"/><stop offset="1" stop-color="#66829c"/>
+  </linearGradient>
+  <linearGradient id="af-glass" x2=".2" y2="1">
+    <stop stop-color="#d6fcff"/><stop offset=".33" stop-color="#4cacfa"/>
+    <stop offset=".65" stop-color="#097dd6"/><stop offset="1" stop-color="#47faff"/>
+  </linearGradient>
+  <linearGradient id="af-drive">
+    <stop stop-color="#a2ffeb"/><stop offset=".24" stop-color="#38d3ac"/>
+    <stop offset=".7" stop-color="#08665e"/><stop offset="1" stop-color="#48f9bf"/>
+  </linearGradient>
+  <g id="af-bay">
+    <rect width="68" height="15" rx="4" fill="#061322" stroke="#8498ab"/>
+    <rect x="2" y="2" width="64" height="11" rx="3" fill="url(#af-lid)"/>
+    <path d="M9 7.5h16" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
+    <circle cx="51" cy="7.5" r="2" fill="currentColor"/>
+    <circle cx="59" cy="7.5" r="2" fill="currentColor"/>
+  </g>
+  <g id="af-server">
+    <path d="M7 48L22 36H99Q106 36 106 44V78Q106 82 102 85L89 94H12Q5 94 5 87V55Z" fill="url(#af-metal)" stroke="#69849e"/>
+    <path d="M6 52L21 37Q23 35 29 35H99Q106 35 103 40L91 52Z" fill="url(#af-lid)" stroke="#c0dbed"/>
+    <path d="M13 50L25 38H99L88 50Z" fill="#102535" stroke="currentColor" stroke-width="1.6"/>
+    <rect x="5" y="51" width="86" height="43" rx="7" fill="url(#af-metal)" stroke="#94abc4"/>
+    <use href="#af-bay" x="13" y="56"/><use href="#af-bay" x="13" y="74"/>
+    <path d="M95 61l8-7m-8 15 8-7m-8 15 8-7" stroke="#061222" stroke-width="3"/>
+  </g>
+  <g id="af-cpu">
+    <path d="M10 0v44M17 0v44M24 0v44M31 0v44M-2 11h45M-2 18h45M-2 25h45M-2 32h45"
+      stroke="#b6f8ff" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="3" y="7" width="35" height="33" rx="4" fill="#094980" stroke="#36dfff"/>
+    <rect x="3" y="4" width="35" height="33" rx="4" fill="url(#af-glass)" stroke="#c8feff"/>
+    <rect x="7" y="8" width="27" height="25" rx="3" fill="#082d56" stroke="#81faff"/>
+    <text x="20.5" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#e7ffff">CPU</text>
+  </g>
+  <g id="af-stack" stroke="#8dffdb">
+    <path d="M0 8V36a23 7 0 0 0 46 0V8" fill="url(#af-drive)"/>
+    <path d="M0 17a23 7 0 0 0 46 0M0 26a23 7 0 0 0 46 0" fill="none" stroke-width="2"/>
+    <ellipse cx="23" cy="8" rx="23" ry="7" fill="url(#af-lid)" stroke="#caffef"/>
+  </g>
+  <g id="af-storage" color="#47ffbf">
+    <use href="#af-server"/><use href="#af-stack" x="33" y="3"/>
+  </g>
+  <g id="af-hybrid" color="#65faff">
+    <use href="#af-server"/>
+    <use href="#af-cpu" transform="translate(18 9) scale(.84)"/>
+    <use href="#af-stack" transform="translate(57 9) scale(.84)"/>
+  </g>
+
+  <linearGradient id="platform" x2="0" y2="1"><stop stop-color="#246aae"/><stop offset="1" stop-color="#123766"/></linearGradient>
+  <g id="switch">
+    <path d="M-101 10L-85 -3H101L88 10Z" fill="url(#af-lid)" stroke="#abc4db"/>
+    <rect x="-101" y="10" width="202" height="34" rx="6" fill="url(#af-metal)" stroke="#accde4"/>
+    <rect x="-93" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-89 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-76" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-72 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-59" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-55 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-42" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-38 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-25" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-21 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-8" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-4 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="9" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M13 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="26" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M30 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="43" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M47 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="60" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M64 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <circle cx="87" cy="26" r="5" fill="#71ffdd"/>
+  </g>
+
+
+  <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#79f3d2"/></marker>
+
+</defs>
+<text x="720" y="56" font-size="37" fill="#edf7ff">NAS 存储设备架构图</text>
+<text x="1245" y="50" font-size="19" fill="#9bd4ff">瑞红科技股份有限公司</text>
+<g id="acroflex-host-cloud">
+<text x="421" y="119" font-size="33" fill="#edf7ff">AcroFlex 超融合主机云</text>
+<g transform="translate(117 150)">
+<rect x="-68" y="0" width="136" height="103" rx="14" fill="#0b192e" stroke="#4e89c1" stroke-width="2"/>
+<path d="M-40 1H40" fill="none" stroke="#62dafa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="0" y="41" font-size="24" fill="#edf7ff">邮件</text>
+<text x="0" y="80" font-size="26" fill="#9bd4ff">VM</text>
+<path d="M0 103V135" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(269 150)">
+<rect x="-68" y="0" width="136" height="103" rx="14" fill="#0b192e" stroke="#4e89c1" stroke-width="2"/>
+<path d="M-40 1H40" fill="none" stroke="#62dafa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="0" y="41" font-size="24" fill="#edf7ff">网页</text>
+<text x="0" y="80" font-size="26" fill="#9bd4ff">VM</text>
+<path d="M0 103V135" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(421 150)">
+<rect x="-68" y="0" width="136" height="103" rx="14" fill="#0b192e" stroke="#4e89c1" stroke-width="2"/>
+<path d="M-40 1H40" fill="none" stroke="#62dafa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="0" y="41" font-size="24" fill="#edf7ff">AD</text>
+<text x="0" y="80" font-size="26" fill="#9bd4ff">VM</text>
+<path d="M0 103V135" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(573 150)">
+<rect x="-68" y="0" width="136" height="103" rx="14" fill="#0b192e" stroke="#4e89c1" stroke-width="2"/>
+<path d="M-40 1H40" fill="none" stroke="#62dafa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="0" y="41" font-size="24" fill="#edf7ff">ERP</text>
+<text x="0" y="80" font-size="26" fill="#9bd4ff">VM</text>
+<path d="M0 103V135" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g transform="translate(725 150)">
+<rect x="-68" y="0" width="136" height="103" rx="14" fill="#0b192e" stroke="#4e89c1" stroke-width="2"/>
+<path d="M-40 1H40" fill="none" stroke="#62dafa" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="0" y="41" font-size="24" fill="#edf7ff">智能工厂</text>
+<text x="0" y="80" font-size="26" fill="#9bd4ff">VM</text>
+<path d="M0 103V135" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<rect x="42" y="285" width="758" height="126" rx="18" fill="url(#platform)" stroke="#71daff" stroke-width="2"/>
+<path d="M193 304V392M420 304V392M627 304V392" fill="none" stroke="#78bada" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="117" y="341" font-size="27" fill="#ffcf80">AcroPFP</text>
+<text x="117" y="381" font-size="22" fill="#ffe4ae">停电防护</text>
+<use href="#af-cpu" x="207" y="310"/>
+<text x="336" y="341" font-size="26" fill="#edf7ff">AcroServer</text>
+<text x="306" y="381" font-size="24" fill="#b7ecff">Hypervisor</text>
+<use href="#af-stack" x="436" y="310"/>
+<text x="555" y="341" font-size="26" fill="#edf7ff">AcroSAN</text>
+<text x="524" y="381" font-size="24" fill="#79f3d2">SDN</text>
+<text x="714" y="341" font-size="29" fill="#79f3d2">AcroBK</text>
+<text x="714" y="381" font-size="21" fill="#a0f2df">虚拟机备份</text>
+<path d="M117 411V452" fill="none" stroke="#ffcf80" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(39 454)">
+<g transform="scale(1.45)" color="#ffc861">
+<use href="#af-server" x="0" y="0"/>
+<path d="M60 -3L36 27H53L47 48L77 16H59Z" fill="#ffbf37" stroke="#ffefaa" stroke-width="2"/>
+</g>
+</g>
+<text x="117" y="635" font-size="32" fill="#ffcf80">UPS</text>
+<text x="117" y="671" font-size="21" fill="#ffe4ae">不间断电源</text>
+<path d="M313 411v38" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(313 447) scale(1.55)">
+<use href="#af-hybrid" x="-55" y="0"/>
+</g>
+<text x="313" y="635" font-size="30" fill="#edf7ff">AcroCube</text>
+<text x="313" y="671" font-size="22" fill="#9bd4ff">超融合主机</text>
+<path d="M514 411v38" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(514 447) scale(1.55)">
+<use href="#af-hybrid" x="-55" y="0"/>
+</g>
+<text x="514" y="635" font-size="30" fill="#edf7ff">AcroCube</text>
+<text x="514" y="671" font-size="22" fill="#9bd4ff">超融合主机</text>
+<path d="M715 411v38" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<g transform="translate(715 447) scale(1.55)">
+<use href="#af-hybrid" x="-55" y="0"/>
+</g>
+<text x="715" y="635" font-size="30" fill="#edf7ff">AcroCube</text>
+<text x="715" y="671" font-size="22" fill="#9bd4ff">超融合主机</text>
+<g opacity=".78">
+<path d="M130 707H685M130 707V785" fill="none" stroke="#789ed4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M283 686V707" fill="none" stroke="#789ed4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="283" cy="707" r="6" fill="#789ed4" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M484 686V707" fill="none" stroke="#789ed4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="484" cy="707" r="6" fill="#789ed4" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M685 686V707" fill="none" stroke="#789ed4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="685" cy="707" r="6" fill="#789ed4" stroke="#0c1b2b" stroke-width="2"/>
+<g transform="translate(130 787)">
+<g transform="scale(.7)">
+<use href="#switch" x="0" y="0"/>
+</g>
+</g>
+<path d="M303 722H705M310 722V785" fill="none" stroke="#789ed4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M303 686V722" fill="none" stroke="#789ed4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="303" cy="722" r="6" fill="#789ed4" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M504 686V722" fill="none" stroke="#789ed4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="504" cy="722" r="6" fill="#789ed4" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M705 686V722" fill="none" stroke="#789ed4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="705" cy="722" r="6" fill="#789ed4" stroke="#0c1b2b" stroke-width="2"/>
+<g transform="translate(310 787)">
+<g transform="scale(.7)">
+<use href="#switch" x="0" y="0"/>
+</g>
+</g>
+<path d="M117 737H725M525 737V785" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M323 686V737" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="323" cy="737" r="6" fill="#69b3c2" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M524 686V737" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="524" cy="737" r="6" fill="#69b3c2" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M725 686V737" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="725" cy="737" r="6" fill="#69b3c2" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M117 686V737" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="117" cy="737" r="6" fill="#69b3c2" stroke="#0c1b2b" stroke-width="2"/>
+<g transform="translate(525 787)">
+<g transform="scale(.7)">
+<use href="#switch" x="0" y="0"/>
+</g>
+</g>
+<path d="M343 752H745M705 752V785" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M343 686V752" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="343" cy="752" r="6" fill="#69b3c2" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M544 686V752" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="544" cy="752" r="6" fill="#69b3c2" stroke="#0c1b2b" stroke-width="2"/>
+<path d="M745 686V752" fill="none" stroke="#69b3c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="745" cy="752" r="6" fill="#69b3c2" stroke="#0c1b2b" stroke-width="2"/>
+<g transform="translate(705 787)">
+<g transform="scale(.7)">
+<use href="#switch" x="0" y="0"/>
+</g>
+</g>
+<path d="M201 804H239M596 804H634" fill="none" stroke="#93b8d5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="220" y="860" font-size="24" fill="#acc8df">SAN 交换机</text>
+<text x="615" y="860" font-size="24" fill="#acc8df">通信交换机</text>
+</g>
+<path marker-end="url(#end)" d="M800 348H950" fill="none" stroke="#79f3d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="958" y="180" width="438" height="498" rx="30" fill="#102639" stroke="#458e9f" stroke-width="2"/>
+<rect x="982" y="207" width="390" height="56" rx="16" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/>
+<text x="1177" y="244" font-size="27" fill="#edf7ff">隔离区网络</text>
+<g transform="translate(1177 296) scale(2.08)">
+<use href="#af-storage" x="-55" y="0"/>
+</g>
+<text x="1177" y="552" font-size="33" fill="#79f3d2">AcroNAS 存储设备</text>
+<text x="1177" y="611" font-size="24" fill="#9bd4ff">虚拟机级快照与备份</text>
+</svg>

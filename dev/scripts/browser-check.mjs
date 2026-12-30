@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { existsSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -175,9 +175,36 @@ async function checkPages(origin) {
     await click('#nav-toggle');
     await click('.site-nav-disclosure summary');
     assert.equal(await evaluate("document.querySelector('.site-nav-disclosure').open"), true);
-    assert.equal(await evaluate("document.querySelector('#site-nav .language-picker, #site-nav a[href^=\"en/\"]')"), null);
-    await click('main');
+    assert.equal(await evaluate("document.querySelector('#site-nav a[hreflang=en]')"), null);
+    await click('.language-picker summary');
     assert.equal(await evaluate("document.querySelector('.site-nav-disclosure').open"), false);
+    assert.equal(await evaluate("document.querySelector('.language-picker').open"), true);
+    await click('main');
+    assert.equal(await evaluate("document.querySelector('.language-picker').open"), false);
+    await evaluate("location.hash = 'host-cloud'");
+    await waitFor(() => evaluate("document.querySelector('.language-picker a').hash === '#host-cloud'"), 'switch keeps section');
+    await click('#nav-toggle');
+    await click('.language-picker summary');
+    await click('.language-picker a[lang=zh-Hans]');
+    await ready('/zh-hans/cloud_computing.html');
+    assert.equal(await evaluate('location.hash'), '#host-cloud');
+    await checkBrand('simplified Chinese mobile header');
+    await checkCloudCards();
+    await click('main a[href="get_spec.html"]');
+    await ready('/zh-hans/get_spec.html');
+    assert.equal(await evaluate(`(async () => {
+      const form = document.getElementById('specForm');
+      form.elements.company.value = 'QA';
+      form.elements.specs[0].click();
+      const { buildMailto } = await import('/assets/js/inquiry.js');
+      const draft = new URL(buildMailto(form));
+      return draft.searchParams.get('subject') === 'QA索取技术资料' &&
+        draft.searchParams.get('body').includes('需要的技术资料');
+    })()`), true);
+    await click('#nav-toggle');
+    await click('.language-picker summary');
+    await click('.language-picker a[lang=zh-Hant]');
+    await ready('/get_spec.html');
     await command('Page.navigate', { url: origin + '/en/cloud_computing.html' });
     await ready('/en/cloud_computing.html');
     assert.equal(await evaluate("document.querySelector('#site-nav a[lang=zh-Hant]').pathname"), '/cloud_computing.html');
@@ -324,6 +351,11 @@ async function checkPages(origin) {
     await command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
     assert.equal(await evaluate("getComputedStyle(document.querySelector('#site-nav')).display"), 'flex');
     await checkBrand('desktop bilingual wordmark');
+    await click('.language-picker summary');
+    assert.equal(await evaluate("document.querySelector('.language-picker').open"), true);
+    await evaluate("document.querySelector('.language-picker summary').focus()");
+    await command('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape' });
+    assert.equal(await evaluate("document.querySelector('.language-picker').open"), false);
 
     const checkCardMotion = async (count, reduced = false) => {
       const animations = await evaluate(`Array.from(document.querySelectorAll('.product-card-icon, .animate-float'),
@@ -471,6 +503,36 @@ async function checkPages(origin) {
     assert.equal(await evaluate("document.getElementById('modalVideo').getAttribute('src')"), '../pic/expansion.mp4');
     await click('#videoModal button');
     assert.equal(await evaluate("document.getElementById('videoModal').open"), false);
+    const pages = readdirSync(site).filter(file => file.endsWith('.html') && file !== 'visit.html');
+    await command('Emulation.setDeviceMetricsOverride', { width: 1024, height: 800, deviceScaleFactor: 1, mobile: false });
+    for (const page of pages) {
+      const path = '/zh-hans/' + page;
+      await command('Page.navigate', { url: origin + path + '?test=1' });
+      await ready(path);
+      assert.equal(await evaluate('document.documentElement.lang'), 'zh-Hans');
+      assert.equal(await evaluate("document.querySelector('.language-picker summary').textContent"), '简体中文');
+      assert.equal(await evaluate("document.querySelector('.language-picker a').href"), origin + '/' + page + '?test=1');
+      assert.equal(await evaluate("new URL(document.querySelector('link[rel=canonical]').href).pathname"), page === 'index.html' ? '/zh-hans/' : path);
+      assert.equal(await evaluate(`Array.from(document.links).every(a =>
+        a.closest('.language-picker') || a.origin !== location.origin ||
+        !a.pathname.endsWith('.html') || a.pathname.startsWith('/zh-hans/'))`), true, page);
+      assert.equal(await evaluate(`document.querySelector('.site-brand').getBoundingClientRect().bottom >
+        document.querySelector('.language-picker').getBoundingClientRect().top`), true, page);
+      assert.equal(await evaluate("document.querySelector('a[href*=office-thin-client]').textContent"), '办公型瘦客户机');
+      if (page === 'backup.html') {
+        assert.match(await evaluate('document.body.textContent'), /差异备份/);
+      }
+      if (page === 'get_spec.html') {
+        assert.equal(await evaluate("Array.from(document.querySelectorAll('[name=specs]')).some(el => el.value.includes('瘦客户机'))"), true);
+      }
+      if (page === 'index.html') {
+        await action('compute');
+        await action('storage');
+        assert.deepEqual(await visibleHosts(), [2, 1, 2]);
+        assert.match(await evaluate("document.querySelector('[data-architecture-counts]').textContent"), /计算|运算/);
+      }
+    }
+    console.log('Browser: verified Simplified Chinese navigation and metadata for', pages.length, 'pages.');
     console.log('Browser: bilingual architecture, independent actions, reset, reduction of motion and video entry passed.');
     console.log('Browser: responsive navigation, language pairs and localized inquiry drafts passed.');
   } finally {

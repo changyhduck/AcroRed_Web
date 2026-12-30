@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-weight="600" role="img" aria-labelledby="title desc">
+<title id="title">AcroISCSI 存储设备架构图</title>
+<desc id="desc">图中三台服务器运行同一种 Hypervisor。每台服务器分别连接两台互连的 SAN 交换机，各交换机均连至两台组成高可用性（HA）配对的 AcroISCSI 存储设备。</desc>
+<defs>
+  <linearGradient id="af-metal">
+    <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
+    <stop offset=".19" stop-color="#445973"/><stop offset=".8" stop-color="#172537"/>
+    <stop offset=".85" stop-color="#546984"/><stop offset="1" stop-color="#091323"/>
+  </linearGradient>
+  <linearGradient id="af-lid" x2=".3" y2="1">
+    <stop stop-color="#a7c3de"/><stop offset=".3" stop-color="#435c77"/>
+    <stop offset=".7" stop-color="#192e46"/><stop offset="1" stop-color="#66829c"/>
+  </linearGradient>
+  <linearGradient id="af-glass" x2=".2" y2="1">
+    <stop stop-color="#d6fcff"/><stop offset=".33" stop-color="#4cacfa"/>
+    <stop offset=".65" stop-color="#097dd6"/><stop offset="1" stop-color="#47faff"/>
+  </linearGradient>
+  <linearGradient id="af-drive">
+    <stop stop-color="#a2ffeb"/><stop offset=".24" stop-color="#38d3ac"/>
+    <stop offset=".7" stop-color="#08665e"/><stop offset="1" stop-color="#48f9bf"/>
+  </linearGradient>
+  <g id="af-bay">
+    <rect width="68" height="15" rx="4" fill="#061322" stroke="#8498ab"/>
+    <rect x="2" y="2" width="64" height="11" rx="3" fill="url(#af-lid)"/>
+    <path d="M9 7.5h16" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
+    <circle cx="51" cy="7.5" r="2" fill="currentColor"/>
+    <circle cx="59" cy="7.5" r="2" fill="currentColor"/>
+  </g>
+  <g id="af-server">
+    <path d="M7 48L22 36H99Q106 36 106 44V78Q106 82 102 85L89 94H12Q5 94 5 87V55Z" fill="url(#af-metal)" stroke="#69849e"/>
+    <path d="M6 52L21 37Q23 35 29 35H99Q106 35 103 40L91 52Z" fill="url(#af-lid)" stroke="#c0dbed"/>
+    <path d="M13 50L25 38H99L88 50Z" fill="#102535" stroke="currentColor" stroke-width="1.6"/>
+    <rect x="5" y="51" width="86" height="43" rx="7" fill="url(#af-metal)" stroke="#94abc4"/>
+    <use href="#af-bay" x="13" y="56"/><use href="#af-bay" x="13" y="74"/>
+    <path d="M95 61l8-7m-8 15 8-7m-8 15 8-7" stroke="#061222" stroke-width="3"/>
+  </g>
+  <g id="af-cpu">
+    <path d="M10 0v44M17 0v44M24 0v44M31 0v44M-2 11h45M-2 18h45M-2 25h45M-2 32h45"
+      stroke="#b6f8ff" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="3" y="7" width="35" height="33" rx="4" fill="#094980" stroke="#36dfff"/>
+    <rect x="3" y="4" width="35" height="33" rx="4" fill="url(#af-glass)" stroke="#c8feff"/>
+    <rect x="7" y="8" width="27" height="25" rx="3" fill="#082d56" stroke="#81faff"/>
+    <text x="20.5" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#e7ffff">CPU</text>
+  </g>
+  <g id="af-stack" stroke="#8dffdb">
+    <path d="M0 8V36a23 7 0 0 0 46 0V8" fill="url(#af-drive)"/>
+    <path d="M0 17a23 7 0 0 0 46 0M0 26a23 7 0 0 0 46 0" fill="none" stroke-width="2"/>
+    <ellipse cx="23" cy="8" rx="23" ry="7" fill="url(#af-lid)" stroke="#caffef"/>
+  </g>
+  <g id="af-storage" color="#47ffbf">
+    <use href="#af-server"/><use href="#af-stack" x="33" y="3"/>
+  </g>
+  <g id="af-hybrid" color="#65faff">
+    <use href="#af-server"/>
+    <use href="#af-cpu" transform="translate(18 9) scale(.84)"/>
+    <use href="#af-stack" transform="translate(57 9) scale(.84)"/>
+  </g>
+
+  <linearGradient id="platform" x2="0" y2="1"><stop stop-color="#246aae"/><stop offset="1" stop-color="#123766"/></linearGradient>
+  <g id="switch">
+    <path d="M-101 10L-85 -3H101L88 10Z" fill="url(#af-lid)" stroke="#abc4db"/>
+    <rect x="-101" y="10" width="202" height="34" rx="6" fill="url(#af-metal)" stroke="#accde4"/>
+    <rect x="-93" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-89 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-76" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-72 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-59" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-55 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-42" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-38 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-25" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-21 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="-8" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M-4 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="9" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M13 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="26" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M30 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="43" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M47 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <rect x="60" y="18" width="14" height="15" rx="2" fill="#091829" stroke="#86accb"/><path d="M64 31h6" stroke="#68ffcc" stroke-width="3"/>
+    <circle cx="87" cy="26" r="5" fill="#71ffdd"/>
+  </g>
+</defs>
+<text x="720" y="52" font-size="38" fill="#edf7ff">AcroISCSI 存储设备架构图</text>
+<text x="1245" y="48" font-size="19" fill="#9bd4ff">瑞红科技股份有限公司</text>
+<g transform="translate(0 -44)">
+<g transform="translate(270 125)">
+  <rect x="-186" width="372" height="55" rx="14" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/>
+  <text x="0" y="38" font-size="30" fill="#edf7ff">Hypervisor</text>
+<g color="#61e1ff"><use href="#af-server" transform="translate(-118 40) scale(2.15)"/>
+</g>
+<use href="#af-cpu" transform="translate(-36 65) scale(1.68)"/>
+<text x="0" y="282" font-size="32" fill="#edf7ff">服务器</text>
+</g>
+<g transform="translate(720 125)">
+  <rect x="-186" width="372" height="55" rx="14" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/>
+  <text x="0" y="38" font-size="30" fill="#edf7ff">Hypervisor</text>
+<g color="#61e1ff"><use href="#af-server" transform="translate(-118 40) scale(2.15)"/>
+</g>
+<use href="#af-cpu" transform="translate(-36 65) scale(1.68)"/>
+<text x="0" y="282" font-size="32" fill="#edf7ff">服务器</text>
+</g>
+<g transform="translate(1170 125)">
+  <rect x="-186" width="372" height="55" rx="14" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/>
+  <text x="0" y="38" font-size="30" fill="#edf7ff">Hypervisor</text>
+<g color="#61e1ff"><use href="#af-server" transform="translate(-118 40) scale(2.15)"/>
+</g>
+<use href="#af-cpu" transform="translate(-36 65) scale(1.68)"/>
+<text x="0" y="282" font-size="32" fill="#edf7ff">服务器</text>
+</g>
+<g opacity=".72">
+<path d="M241 425V446H370V479M691 425V446H453V479M1141 425V462H474V479" stroke="#77ade2" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<path d="M299 425V454H966V479M749 425V437H987V479M1199 425V447H1070V479" stroke="#67cbc4" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<path d="M485 494H955M485 501H955" stroke="#9aaec6" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M396 510V583M445 510V533H1003V583" stroke="#77ade2" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<path d="M1044 510V583M995 510V549H437V583" stroke="#67cbc4" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<circle cx="241" cy="425" r="5" fill="#77ade2"/>
+<circle cx="299" cy="425" r="5" fill="#67cbc4"/>
+<circle cx="691" cy="425" r="5" fill="#77ade2"/>
+<circle cx="749" cy="425" r="5" fill="#67cbc4"/>
+<circle cx="1141" cy="425" r="5" fill="#77ade2"/>
+<circle cx="1199" cy="425" r="5" fill="#67cbc4"/>
+<circle cx="396" cy="583" r="5" fill="#77ade2"/>
+<circle cx="437" cy="583" r="5" fill="#67cbc4"/>
+<circle cx="1003" cy="583" r="5" fill="#77ade2"/>
+<circle cx="1044" cy="583" r="5" fill="#67cbc4"/>
+<use href="#switch" transform="translate(415 480) scale(0.7)"/>
+<use href="#switch" transform="translate(1025 480) scale(0.7)"/>
+</g>
+<text x="236" y="505" font-size="23" fill="#a5c6e1">SAN 交换机 A</text>
+<text x="1204" y="505" font-size="23" fill="#a5c6e1">SAN 交换机 B</text>
+<path d="M531 744H909M531 755H909" stroke="#e6be79" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="720" y="723" font-size="30" fill="#ffda89">高可用性（HA）</text>
+<use href="#af-storage" transform="translate(274 575) scale(2.56)"/>
+<text x="415" y="868" font-size="36" fill="#87ffdb">AcroISCSI 存储设备 A</text>
+<use href="#af-storage" transform="translate(884 575) scale(2.56)"/>
+<text x="1025" y="868" font-size="36" fill="#87ffdb">AcroISCSI 存储设备 B</text>
+</g>
+<text x="720" y="867" font-size="25" fill="#d8ebff">在大多数部署中，共用一套 HA 存储设备的服务器会运行同一种 Hypervisor。</text>
+<text x="720" y="902" font-size="23" fill="#a6ceef">Hypervisor 可选用 VMware ESXi、Microsoft Hyper-V、Proxmox VE（PVE）等。</text>
+</svg>

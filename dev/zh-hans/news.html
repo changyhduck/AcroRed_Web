@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>最新动态 | 瑞红科技</title>
+  <meta name="description" content="瑞红科技 AcroFlex 非聚合式超融合虚拟化平台，代替VMware的新选择。">
+  <meta name="keywords" content="代替,replace,alternative,VMware,vSphere,vSAN,集群存储,软件定义存储,SDS,Software Defined Storage,超融合,HCI,Hyper-Converged Infrastructure,非聚合式,Disaggregated,dHCI,虚拟机,VM,Virtual Machine,虚拟桌面,Virtual Desktop,vdi,idv,3D绘图,渲染,GPU,vGPU,计算主机,混合主机,存储主机,computing node,hybrid node,storage node,云基础设施,cloud,云主机,云桌面,快照,snapshot,备份,backup,避风港,Air Gap,离线式备份,停电防护,边缘计算,edge computing,人工智能,AI,瘦客户机,Thin Client,工控,存储设备,Storage,iSCSI,NAS,samba,HA,高可用性,不可变快照,immutable snapshot,USB passthrough,Keypro">
+  <meta property="og:title" content="最新动态 | 瑞红科技">
+  <meta property="og:description" content="瑞红科技 AcroFlex 非聚合式超融合虚拟化平台，代替VMware的新选择。">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com/"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'acrored-blue': '#1e3a8a',
+            'acrored-light-blue': '#3b82f6',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .hero-gradient {
+      background: #416ACE;
+    }
+    .section-bg {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    }
+    .news-item {
+      transition: all 0.3s ease;
+    }
+    .news-content {
+      display: none;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .news-content.active {
+      display: block;
+    }
+    /* 下拉菜单加上scroll bar，避免超过屏幕高度 */
+    #dropdown,
+    #solutions-dropdown {
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+  </style>
+  <!-- site:assets -->
+  <link rel="canonical" href="https://www.acrored.com/zh-hans/news.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.acrored.com/news.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.acrored.com/zh-hans/news.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.acrored.com/news.html">
+  <link rel="stylesheet" href="../assets/css/navigation.css">
+  <link rel="stylesheet" href="../assets/css/languages.css">
+  <link rel="stylesheet" href="../assets/css/site-theme.css">
+  <script src="../assets/js/visit-tracking.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <!-- /site:assets -->
+</head>
+<body class="site-theme bg-gray-50 text-gray-800">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html" aria-label="瑞红科技首页">
+        <span class="site-brand-zh" lang="zh-Hans">瑞红科技</span>
+        <span class="site-brand-en" lang="en">AcroRed Technologies, Inc.</span>
+      </a>
+      <button id="nav-toggle" class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>菜单</button>
+      <nav id="site-nav" class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+                <a href="news.html" aria-current="page">最新动态</a>
+                <details class="site-nav-disclosure">
+          <summary>产品</summary>
+          <div class="site-nav-panel">
+                        <div class="site-nav-category">
+              <a href="cloud_computing.html">云计算</a>
+                                          <a class="site-nav-subitem" href="cloud_computing.html#host-cloud">超融合主机云</a>
+                            <a class="site-nav-subitem" href="cloud_computing.html#smart-desktop-cloud">超融合智能桌面云</a>
+                            <a class="site-nav-subitem" href="cloud_computing.html#desktop-cloud">超融合桌面云</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="cloud_storage.html">云存储</a>
+                                          <a class="site-nav-subitem" href="cloud_storage.html#iscsi">iSCSI存储设备</a>
+                            <a class="site-nav-subitem" href="cloud_storage.html#nas">NAS存储设备</a>
+                            <a class="site-nav-subitem" href="cloud_storage.html#airgap">避风港存储设备</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="edge_computing.html">边缘计算</a>
+                                          <a class="site-nav-subitem" href="edge_computing.html#smart-office-workstation">智能办公工作站</a>
+                            <a class="site-nav-subitem" href="edge_computing.html#smart-graphics-workstation">智能3D绘图工作站</a>
+                            <a class="site-nav-subitem" href="edge_computing.html#smart-industrial-workstation">智能工控工作站</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="client.html">终端设备</a>
+                                          <a class="site-nav-subitem" href="client.html#acroviewer">虚拟桌面连接软件(免费)</a>
+                            <a class="site-nav-subitem" href="client.html#office-thin-client">办公型瘦客户机</a>
+                            <a class="site-nav-subitem" href="client.html#professional-thin-client">3D绘图型瘦客户机</a>
+                            <a class="site-nav-subitem" href="client.html#industrial-thin-client">工控型瘦客户机</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="backup.html">数据保护</a>
+                                          <a class="site-nav-subitem" href="backup.html#snapshot">快照和定时快照</a>
+                            <a class="site-nav-subitem" href="backup.html#backup">备份和定时备份</a>
+                                        </div>
+                      </div>
+        </details>
+                <details class="site-nav-disclosure">
+          <summary>解决方案</summary>
+          <div class="site-nav-panel">
+            <a href="info_security.html">信息安全解决方案</a>
+          </div>
+        </details>
+        <a href="seeking_distributors.html">招募经销商</a>
+                <div class="nav-language-group">
+                    <a href="about_acrored.html">关于我们</a>
+                    <details class="language-picker">
+            <summary>简体中文</summary>
+            <ul>
+              <li><a href="../news.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+              <li><span lang="zh-Hans" aria-current="true">简体中文</span></li>
+            </ul>
+          </details>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-10 pb-20 px-4 bg-white">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-acrored-blue text-5xl font-bold mb-6 leading-tight text-center">最新动态</h2>
+          <p class="text-xl text-gray-600 leading-relaxed">瑞红科技最新产品信息、公司动态与重要公告</p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- News Item 1 -->
+          <div class="news-item bg-white rounded-lg shadow-md border border-gray-200">
+            <div class="p-6 cursor-pointer hover:bg-gray-50 transition-colors" onclick="toggleNews('news1')">
+              <div class="flex justify-between items-center">
+                <h3 class="text-xl font-semibold text-acrored-blue">2025年09月25日 | 瑞红科技：替代VMware的新选择</h3>
+                <i class="fas fa-chevron-down text-acrored-blue transition-transform" id="icon1"></i>
+              </div>
+            </div>
+            <div class="news-content px-6 pb-6" id="news1">
+              <div class="pt-4 border-t border-gray-200">
+                <p class="text-gray-700 leading-relaxed mb-4">
+                  鉴于 VMware 调整授权政策，停止永久授权销售并全面改为订阅制，导致许多企业需重新购买授权，市场上因此掀起广泛讨论与反思，并积极寻求更具弹性的替代方案。<br><br>
+                  瑞红科技提供 您「替代 VMware 的新选择」：
+                </p>
+                <ol class="list-decimal list-inside text-gray-700 leading-relaxed mb-4 space-y-2">
+                  <li><strong>市场取代：</strong>取代VMware，提供更高性能、更具竞争力的价格、更易迁移的新选择。</li>
+                  <li><strong>核心技术：</strong>瑞红自主研发的AcroFlex - 灵活、高效的非聚合式超融合架构。</li>
+                  <li><strong>平台特色：</strong>瑞红的AcroFlex，专注于信息安全、管理、性能、方便、离线运行，全面满足企业需求。</li>
+                  <li><strong>产品布局：</strong>涵盖云端、边缘、端点三大应用场景，完整推出 五大类、十项 前瞻IT产品。</li>
+                  <li><strong>解决方案：</strong>以恢复为基础的全方位信息安全解决方案，确保企业运营不中断。</li>
+                </ol>
+                <div class="text-right">
+                  <button onclick="toggleNews('news1')" class="text-acrored-blue hover:text-acrored-light-blue transition-colors">
+                    <i class="fas fa-chevron-up mr-1"></i>收起
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- News Item 2 -->
+          <div class="news-item bg-white rounded-lg shadow-md border border-gray-200">
+            <div class="p-6 cursor-pointer hover:bg-gray-50 transition-colors" onclick="toggleNews('news2')">
+              <div class="flex justify-between items-center">
+                <h3 class="text-xl font-semibold text-acrored-blue">2025年09月24日 | 瑞红科技网页系统全面换代</h3>
+                <i class="fas fa-chevron-down text-acrored-blue transition-transform" id="icon2"></i>
+              </div>
+            </div>
+            <div class="news-content px-6 pb-6" id="news2">
+              <div class="pt-4 border-t border-gray-200">
+                <p class="text-gray-700 leading-relaxed mb-4">瑞红科技的网页系统全面更新了，最先进的产品会在新的网页上发布。恭请旧雨新知继续支持瑞红科技。</p>
+                <div class="text-right">
+                  <button onclick="toggleNews('news2')" class="text-acrored-blue hover:text-acrored-light-blue transition-colors">
+                    <i class="fas fa-chevron-up mr-1"></i>收起
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <div>
+                <p>公司地址：桃园市芦竹区南崁路一段99号11楼之3</p>
+                <p class="footer-phones">
+          <span>公司电话：<a href="tel:+88633527678">886-3-3527678</a></span>
+          <span>服务专线：<a href="tel:+88633526659">886-3-3526659</a></span>
+        </p>
+      </div>
+      <p>&copy; 2007-2027 瑞红科技 | 版权所有</p>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNews(newsId) {
+      const content = document.getElementById(newsId);
+      const icon = document.getElementById('icon' + newsId.slice(-1));
+
+      // Close all other news items
+      const allContents = document.querySelectorAll('.news-content');
+      const allIcons = document.querySelectorAll('[id^="icon"]');
+
+      allContents.forEach(c => {
+        if (c.id !== newsId) {
+          c.classList.remove('active');
+        }
+      });
+
+      allIcons.forEach(i => {
+        if (i.id !== 'icon' + newsId.slice(-1)) {
+          i.classList.remove('rotate-180');
+        }
+      });
+
+      // Toggle current news item
+      content.classList.toggle('active');
+      icon.classList.toggle('rotate-180');
+    }
+
+  </script>
+</body>
+</html>

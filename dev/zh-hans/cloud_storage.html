@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>云存储 | 瑞红科技 | iSCSI、NAS、快照、备份</title>
+  <meta name="description" content="瑞红科技 AcroFlex 非聚合式超融合虚拟化平台，代替VMware的新选择。">
+  <meta name="keywords" content="代替,replace,alternative,VMware,vSphere,vSAN,集群存储,软件定义存储,SDS,Software Defined Storage,超融合,HCI,Hyper-Converged Infrastructure,非聚合式,Disaggregated,dHCI,虚拟机,VM,Virtual Machine,虚拟桌面,Virtual Desktop,vdi,idv,3D绘图,渲染,GPU,vGPU,计算主机,混合主机,存储主机,computing node,hybrid node,storage node,云基础设施,cloud,云主机,云桌面,快照,snapshot,备份,backup,避风港,Air Gap,离线式备份,停电防护,边缘计算,edge computing,人工智能,AI,瘦客户机,Thin Client,工控,存储设备,Storage,iSCSI,NAS,samba,HA,高可用性,不可变快照,immutable snapshot,USB passthrough,Keypro">
+  <meta property="og:title" content="云存储解决方案 | 瑞红科技">
+  <meta property="og:description" content="瑞红科技 AcroFlex 非聚合式超融合虚拟化平台，代替VMware的新选择">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com/"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'acrored-blue': '#1e3a8a',
+            'acrored-light-blue': '#3b82f6',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/css/home.css">
+  <link rel="stylesheet" href="../assets/css/cloud-computing.css">
+  <script src="../assets/js/cloud-computing.js" defer></script>
+  <!-- site:assets -->
+  <link rel="canonical" href="https://www.acrored.com/zh-hans/cloud_storage.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.acrored.com/cloud_storage.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.acrored.com/zh-hans/cloud_storage.html">
+  <link rel="alternate" hreflang="en" href="https://www.acrored.com/en/cloud_storage.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.acrored.com/cloud_storage.html">
+  <link rel="stylesheet" href="../assets/css/navigation.css">
+  <link rel="stylesheet" href="../assets/css/languages.css">
+  <link rel="stylesheet" href="../assets/css/site-theme.css">
+  <script src="../assets/js/visit-tracking.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script type="module" src="../assets/js/inquiry.js"></script>
+  <!-- /site:assets -->
+</head>
+<body class="site-theme bg-gray-50 text-gray-800">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html" aria-label="瑞红科技首页">
+        <span class="site-brand-zh" lang="zh-Hans">瑞红科技</span>
+        <span class="site-brand-en" lang="en">AcroRed Technologies, Inc.</span>
+      </a>
+      <button id="nav-toggle" class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>菜单</button>
+      <nav id="site-nav" class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+                <a href="news.html">最新动态</a>
+                <details class="site-nav-disclosure">
+          <summary>产品</summary>
+          <div class="site-nav-panel">
+                        <div class="site-nav-category">
+              <a href="cloud_computing.html">云计算</a>
+                                          <a class="site-nav-subitem" href="cloud_computing.html#host-cloud">超融合主机云</a>
+                            <a class="site-nav-subitem" href="cloud_computing.html#smart-desktop-cloud">超融合智能桌面云</a>
+                            <a class="site-nav-subitem" href="cloud_computing.html#desktop-cloud">超融合桌面云</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="cloud_storage.html" aria-current="page">云存储</a>
+                                          <a class="site-nav-subitem" href="cloud_storage.html#iscsi">iSCSI存储设备</a>
+                            <a class="site-nav-subitem" href="cloud_storage.html#nas">NAS存储设备</a>
+                            <a class="site-nav-subitem" href="cloud_storage.html#airgap">避风港存储设备</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="edge_computing.html">边缘计算</a>
+                                          <a class="site-nav-subitem" href="edge_computing.html#smart-office-workstation">智能办公工作站</a>
+                            <a class="site-nav-subitem" href="edge_computing.html#smart-graphics-workstation">智能3D绘图工作站</a>
+                            <a class="site-nav-subitem" href="edge_computing.html#smart-industrial-workstation">智能工控工作站</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="client.html">终端设备</a>
+                                          <a class="site-nav-subitem" href="client.html#acroviewer">虚拟桌面连接软件(免费)</a>
+                            <a class="site-nav-subitem" href="client.html#office-thin-client">办公型瘦客户机</a>
+                            <a class="site-nav-subitem" href="client.html#professional-thin-client">3D绘图型瘦客户机</a>
+                            <a class="site-nav-subitem" href="client.html#industrial-thin-client">工控型瘦客户机</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="backup.html">数据保护</a>
+                                          <a class="site-nav-subitem" href="backup.html#snapshot">快照和定时快照</a>
+                            <a class="site-nav-subitem" href="backup.html#backup">备份和定时备份</a>
+                                        </div>
+                      </div>
+        </details>
+                <details class="site-nav-disclosure">
+          <summary>解决方案</summary>
+          <div class="site-nav-panel">
+            <a href="info_security.html">信息安全解决方案</a>
+          </div>
+        </details>
+        <a href="seeking_distributors.html">招募经销商</a>
+                <div class="nav-language-group">
+                    <a href="about_acrored.html">关于我们</a>
+                    <details class="language-picker">
+            <summary>简体中文</summary>
+            <ul>
+              <li><a href="../cloud_storage.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+              <li><span lang="zh-Hans" aria-current="true">简体中文</span></li>
+            </ul>
+          </details>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-10 pb-20 px-4 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-10">
+          <h1 class="text-3xl sm:text-5xl font-bold mb-5 text-acrored-blue">云存储</h1>
+          <p class="text-lg sm:text-xl text-gray-700 max-w-4xl mx-auto leading-relaxed">瑞红科技以最先进的软件定义存储的技术开发iSCSI存储设备和NAS存储设备。不同于消费级的存储设备，瑞红科技的存储设备以高准确性、高稳定性和高性能三项特色提供企业级存储设备解决方案。另外，瑞红科技开发避风港级备份存储设备，作为企业在AI病毒和黑客的威胁下的最后一道防线。</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <a class="cloud-card feature-card text-center text-balance" href="#iscsi">
+            <img class="product-card-icon mx-auto" width="256" height="256" src="pic/spec-iscsi.svg" alt="">
+            <h2>iSCSI存储设备 <span>SAN</span></h2>
+            <p>iSCSI 存储设备支持高可用性（HA），可为传统聚合式虚拟化平台提供稳定、高效的 SAN 存储服务，保障数据访问的准确性。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="cloud-card feature-card text-center text-balance" href="#nas">
+            <img class="product-card-icon mx-auto" width="256" height="256" src="pic/spec-nas.svg" alt="">
+            <h2>NAS存储设备 <span>文件共享</span></h2>
+            <p>NAS 存储设备可用于集中存储和共享文件，也可为超融合主机云或超融合桌面云提供备份存储。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="cloud-card feature-card text-center text-balance" href="#airgap">
+            <img class="product-card-icon mx-auto" width="256" height="256" src="pic/about-shelter.svg" alt="">
+            <h2>避风港存储设备 <span>AirGap</span></h2>
+            <p>在NAS存储设备的基础上实现快照和异地备份。快照提供不可变快照来防止黑客和勒索病毒，异地备份则提供从数据目标端主动备份数据源端的数据，形成安全隔离。AirGap可以将避风港存储设备隐身在网络内，不受任何的攻击和入侵。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="iscsi" class="cloud-solution section-bg">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2>iSCSI存储设备</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">AcroISCSI 是瑞红科技以软件定义存储技术打造的 iSCSI 存储设备，支持高可用性(HA)功能、一写多读模式和多层缓存，提供最佳的SAN解决方案。</p>
+            <p class="mt-4 text-lg text-gray-700 leading-relaxed">在大多数部署中，共用一套 HA 存储设备的服务器会运行同一种 Hypervisor。Hypervisor 可选用 VMware ESXi、Microsoft Hyper-V、Proxmox VE（PVE）等。</p>
+          </div>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/iscsi_storage.svg" data-title="iSCSI存储设备架构图" aria-haspopup="dialog">
+              <img src="pic/iscsi_storage.svg" width="1440" height="920" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看iSCSI存储设备架构图</span>
+            </a>
+          </div>
+        </div>
+        <ol class="cloud-features">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">高可用性(HA)功能</h3>
+              <p class="text-gray-700 leading-relaxed">混合式超融合主机同时提供计算和存储两种资源，所以混合式主机必须采购AcroServer和AcroSAN两种软件的授权。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">一写多读模式</h3>
+              <p class="text-gray-700 leading-relaxed">计算超融合主机只提供计算资源，所以计算超融合主机只须采购AcroServer软件的授权。若客户需要，已经上线的计算超融合主机可以加购AcroSAN软件授权后，升级为混合式超融合主机。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">分层缓存</h3>
+              <p class="text-gray-700 leading-relaxed">iSCSI存储设备支持分层缓存功能，提升读写速度。完整的数据放在硬盘或SSD上，而时常用到的数据会放在更高速的NVMe缓存上，若是时时用到的数据(例如文件表)则会放在内存上。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="nas" class="cloud-solution bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2>NAS存储设备</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">AcroNAS 是瑞红科技的 NAS 存储设备，采用软件定义存储技术，支持避风港备份。软件定义存储架构取代了已经50年的传统单机存储架构，提供大容量、高可用性、高扩展性的存储设备，满足新一代应用存储容量越来越大(例如：8K视频)、数据越来越重要(大数据和AI)的趋势。</p>
+          </div>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/nas_storage.svg" data-title="NAS存储设备架构图" aria-haspopup="dialog">
+              <img src="pic/nas_storage.svg" width="1440" height="920" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看NAS存储设备架构图</span>
+            </a>
+          </div>
+        </div>
+        <ol class="cloud-features">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">严密权限管理</h3>
+              <p class="text-gray-700 leading-relaxed">仅被授权的用户可访问，降低信息安全风险。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">块级快照保护</h3>
+              <p class="text-gray-700 leading-relaxed">备份存储设备具备块级快照保护，并以只读方式读取，确保数据完整性。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">不可变快照</h3>
+              <p class="text-gray-700 leading-relaxed">快照数据于不可变期间内不可删除，防止恶意破坏。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">4</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">审计和合规性</h3>
+              <p class="text-gray-700 leading-relaxed">将事件日志上报至Syslog和SNMP服务器，协助制作信息安全审计报表，符合法规要求。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="airgap" class="cloud-solution section-bg">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2>避风港存储设备</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">避风港存储设备内置AcroSS-块级快照和AcroRR避风港式异地容灾。AcroSS可杜绝勒索病毒加密数据，确保数据可用性。AcroRR则集成AcroSS，在异地容灾时为数据创建快照，并配合避风港式的异地容灾架构，实现安全隔离，提供信息安全最后一层保障。AcroRR更支持差异备份，在备份VM文件(大文件)时，可以节省网络带宽和增加磁盘寿命。</p>
+          </div>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/shelter_storage.svg" data-title="避风港存储设备架构图" aria-haspopup="dialog">
+              <img src="pic/shelter_storage.svg" width="1440" height="920" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看避风港存储设备架构图</span>
+            </a>
+          </div>
+        </div>
+        <ol class="cloud-features">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">严密权限管理</h3>
+              <p class="text-gray-700 leading-relaxed">仅被授权的用户可访问，降低信息安全风险。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">块级快照保护</h3>
+              <p class="text-gray-700 leading-relaxed">备份存储设备具备块级快照保护，并以只读方式读取，确保数据完整性。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">不可变快照</h3>
+              <p class="text-gray-700 leading-relaxed">快照数据于不可变期间内不可删除，防止恶意破坏。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">4</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">审计和合规性</h3>
+              <p class="text-gray-700 leading-relaxed">将事件日志上报至Syslog和SNMP服务器，协助制作信息安全审计报表，符合法规要求。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">5</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">目标端读取设计</h3>
+              <p class="text-gray-700 leading-relaxed">由目标端主动读取源端数据，不在源端留存记录，实现安全隔离，降低风险。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">6</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">AirGap等级隔离</h3>
+              <p class="text-gray-700 leading-relaxed">即使在备份期间内也全面阻断外部连接，并支持定时网络管理。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">7</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">异地差异备份与加密</h3>
+              <p class="text-gray-700 leading-relaxed">支持差异备份机制，并在异地备份过程中启用端到端加密，确保数据的高度安全性。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  <section class="hero-gradient text-white py-20">
+    <div class="max-w-4xl mx-auto text-center px-4">
+      <h2 class="text-4xl font-bold mb-6">您需要最新的云存储产品吗？</h2>
+      <p class="text-xl mb-12 leading-relaxed">立即联系瑞红科技，我们将为您提供专业咨询与实施服务。</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#contact" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
+          <img class="action-icon" src="../pic/contact.svg" alt="" width="44" height="44">
+          联系我们
+        </a>
+        <a href="get_spec.html" class="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white hover:text-acrored-blue transition-colors text-lg inline-flex items-center justify-center">
+          <img class="action-icon" src="../pic/technical-info.svg" alt="" width="44" height="44">
+          索取技术资料
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-20 px-4 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-acrored-blue mb-6">联系我们</h2>
+        <p class="text-xl text-gray-600 leading-relaxed">请填写以下表单，我们将尽快回复您的云存储需求。</p>
+      </div>
+      <form id="contactForm" data-subject-template="{company}的云存储需求" data-requirements-label="客户需求" data-message-label="补充说明" class="bg-gray-50 p-5 sm:p-8 rounded-2xl shadow-xl">
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label for="company" class="block text-sm font-medium text-gray-700 mb-2">客户名称</label>
+            <input type="text" id="company" name="company" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="contact-person" class="block text-sm font-medium text-gray-700 mb-2">联系人</label>
+            <input type="text" id="contact-person" name="contact" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">联系电话</label>
+            <input type="tel" id="phone" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="mobile" class="block text-sm font-medium text-gray-700 mb-2">手机</label>
+            <input type="tel" id="mobile" name="mobile" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="email" class="block text-sm font-medium text-gray-700 mb-2">电子邮件</label>
+          <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 mb-2">客户需求 (可多选)</label>
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="主机云(虚拟机)" class="mr-2">
+              主机云(虚拟机)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="桌面云(虚拟桌面)" class="mr-2">
+              桌面云(虚拟桌面)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="智能桌面云(3D绘图虚拟桌面，可离线运行)" class="mr-2">
+              智能桌面云(3D绘图虚拟桌面，可离线运行)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="虚拟机级备份" class="mr-2">
+              虚拟机级备份
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="iSCSI存储设备" class="mr-2">
+              iSCSI存储设备
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="NAS存储设备" class="mr-2">
+              NAS存储设备
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="避风港存储设备" class="mr-2">
+              避风港存储设备
+            </label>
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="message" class="block text-sm font-medium text-gray-700 mb-2">请留言</label>
+          <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent resize-vertical" placeholder="请补充其他要求..."></textarea>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="bg-acrored-blue text-white font-bold px-8 py-4 rounded-lg hover:bg-acrored-light-blue transition-colors">打开邮件草稿</button>
+        </div>
+      </form>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <div>
+                <p>公司地址：桃园市芦竹区南崁路一段99号11楼之3</p>
+                <p class="footer-phones">
+          <span>公司电话：<a href="tel:+88633527678">886-3-3527678</a></span>
+          <span>服务专线：<a href="tel:+88633526659">886-3-3526659</a></span>
+        </p>
+      </div>
+      <p>&copy; 2007-2027 瑞红科技 | 版权所有</p>
+    </div>
+  </footer>
+
+  <dialog id="cloud-media" aria-labelledby="cloud-media-title">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="cloud-media-title" class="font-semibold"></h2>
+      <form method="dialog"><button aria-label="关闭窗口" autofocus>×</button></form>
+    </div>
+    <div class="vm-viewport">
+      <img alt="" hidden>
+    </div>
+  </dialog>
+</body>
+</html>

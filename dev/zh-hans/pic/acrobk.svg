@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-weight="600" role="img" aria-labelledby="title desc">
+<title id="title">AcroBK 备份与定时备份</title>
+<desc id="desc">将虚拟机的三个时间点快照分别备份至 AcroStor，包含设置、CPU 寄存器、RAM、VRAM 与磁盘数据。</desc>
+<defs>
+  <linearGradient id="af-metal">
+    <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
+    <stop offset=".19" stop-color="#445973"/><stop offset=".8" stop-color="#172537"/>
+    <stop offset=".85" stop-color="#546984"/><stop offset="1" stop-color="#091323"/>
+  </linearGradient>
+  <linearGradient id="af-lid" x2=".3" y2="1">
+    <stop stop-color="#a7c3de"/><stop offset=".3" stop-color="#435c77"/>
+    <stop offset=".7" stop-color="#192e46"/><stop offset="1" stop-color="#66829c"/>
+  </linearGradient>
+  <linearGradient id="af-glass" x2=".2" y2="1">
+    <stop stop-color="#d6fcff"/><stop offset=".33" stop-color="#4cacfa"/>
+    <stop offset=".65" stop-color="#097dd6"/><stop offset="1" stop-color="#47faff"/>
+  </linearGradient>
+  <linearGradient id="af-drive">
+    <stop stop-color="#a2ffeb"/><stop offset=".24" stop-color="#38d3ac"/>
+    <stop offset=".7" stop-color="#08665e"/><stop offset="1" stop-color="#48f9bf"/>
+  </linearGradient>
+  <g id="af-bay">
+    <rect width="68" height="15" rx="4" fill="#061322" stroke="#8498ab"/>
+    <rect x="2" y="2" width="64" height="11" rx="3" fill="url(#af-lid)"/>
+    <path d="M9 7.5h16" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
+    <circle cx="51" cy="7.5" r="2" fill="currentColor"/>
+    <circle cx="59" cy="7.5" r="2" fill="currentColor"/>
+  </g>
+  <g id="af-server">
+    <path d="M7 48L22 36H99Q106 36 106 44V78Q106 82 102 85L89 94H12Q5 94 5 87V55Z" fill="url(#af-metal)" stroke="#69849e"/>
+    <path d="M6 52L21 37Q23 35 29 35H99Q106 35 103 40L91 52Z" fill="url(#af-lid)" stroke="#c0dbed"/>
+    <path d="M13 50L25 38H99L88 50Z" fill="#102535" stroke="currentColor" stroke-width="1.6"/>
+    <rect x="5" y="51" width="86" height="43" rx="7" fill="url(#af-metal)" stroke="#94abc4"/>
+    <use href="#af-bay" x="13" y="56"/><use href="#af-bay" x="13" y="74"/>
+    <path d="M95 61l8-7m-8 15 8-7m-8 15 8-7" stroke="#061222" stroke-width="3"/>
+  </g>
+  <g id="af-cpu">
+    <path d="M10 0v44M17 0v44M24 0v44M31 0v44M-2 11h45M-2 18h45M-2 25h45M-2 32h45"
+      stroke="#b6f8ff" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="3" y="7" width="35" height="33" rx="4" fill="#094980" stroke="#36dfff"/>
+    <rect x="3" y="4" width="35" height="33" rx="4" fill="url(#af-glass)" stroke="#c8feff"/>
+    <rect x="7" y="8" width="27" height="25" rx="3" fill="#082d56" stroke="#81faff"/>
+    <text x="20.5" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#e7ffff">CPU</text>
+  </g>
+  <g id="af-stack" stroke="#8dffdb">
+    <path d="M0 8V36a23 7 0 0 0 46 0V8" fill="url(#af-drive)"/>
+    <path d="M0 17a23 7 0 0 0 46 0M0 26a23 7 0 0 0 46 0" fill="none" stroke-width="2"/>
+    <ellipse cx="23" cy="8" rx="23" ry="7" fill="url(#af-lid)" stroke="#caffef"/>
+  </g>
+  <g id="af-storage" color="#47ffbf">
+    <use href="#af-server"/><use href="#af-stack" x="33" y="3"/>
+  </g>
+  <g id="af-hybrid" color="#65faff">
+    <use href="#af-server"/>
+    <use href="#af-cpu" transform="translate(18 9) scale(.84)"/>
+    <use href="#af-stack" transform="translate(57 9) scale(.84)"/>
+  </g>
+
+  <linearGradient id="platform" x2="0" y2="1"><stop stop-color="#246aae"/><stop offset="1" stop-color="#123766"/></linearGradient>
+
+
+
+  <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#79f3d2"/></marker>
+
+</defs>
+<text x="720" y="56" font-size="37" fill="#edf7ff">AcroBK 备份与定时备份</text>
+<text x="1245" y="50" font-size="19" fill="#9bd4ff">瑞红科技股份有限公司</text>
+<rect x="54" y="106" width="575" height="56" rx="16" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/><text x="341.5" y="143" font-size="27" fill="#edf7ff">AcroFlex 虚拟机</text><rect x="811" y="106" width="575" height="56" rx="16" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/><text x="1098.5" y="143" font-size="27" fill="#edf7ff">AcroStor 备份存储设备</text><rect x="54" y="188" width="575" height="234" rx="16" fill="#102741" stroke="#4479aa" stroke-width="2"/><text x="342" y="228" font-size="24" fill="#9bd4ff">应用程序与服务（AP）</text><path d="M82 249H601" fill="none" stroke="#40617f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="342" y="283" font-size="23" fill="#9bd4ff">操作系统（OS）</text><rect x="811" y="188" width="575" height="234" rx="16" fill="#102e3b" stroke="#448c8c" stroke-width="2"/><g transform="translate(1098 209) scale(1.42)"><use href="#af-storage" x="-55" y="0"/></g><text x="1098" y="391" font-size="26" fill="#79f3d2">备份存储空间</text><g transform="translate(119 342)"><g transform="scale(.85)"><rect x="-27" y="-27" width="54" height="54" rx="7" fill="url(#af-lid)" stroke="#9bd4ff" stroke-width="2"/><path d="M-15 -12H14M-15 0H14M-15 12H14" fill="none" stroke="#9bd4ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g><text x="0" y="55" font-size="21" fill="#edf7ff">VM 设置</text></g>
+<g transform="translate(230 342)"><g transform="scale(.85)"><use href="#af-cpu" x="-21" y="-23"/></g><text x="0" y="55" font-size="21" fill="#edf7ff">CPU</text></g>
+<g transform="translate(341 342)"><g transform="scale(.85)"><rect x="-48" y="-20" width="96" height="36" rx="5" fill="#154a4c" stroke="#79f3d2" stroke-width="2"/><rect x="-42" y="-14" width="17" height="23" rx="3" fill="#102438" stroke="#78caba" stroke-width="2"/><rect x="-20" y="-14" width="17" height="23" rx="3" fill="#102438" stroke="#78caba" stroke-width="2"/><rect x="2" y="-14" width="17" height="23" rx="3" fill="#102438" stroke="#78caba" stroke-width="2"/><rect x="24" y="-14" width="17" height="23" rx="3" fill="#102438" stroke="#78caba" stroke-width="2"/><path d="M-40 21H-10M-4 21H41" fill="none" stroke="#ffcf80" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></g><text x="0" y="55" font-size="21" fill="#edf7ff">RAM</text></g>
+<g transform="translate(452 342)"><g transform="scale(.85)"><rect x="-45" y="-26" width="90" height="52" rx="5" fill="url(#af-metal)" stroke="#9bd4ff" stroke-width="2"/><path d="M-51 -34H-46V32M-28 31H30" fill="none" stroke="#ffcf80" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle r="20" fill="#12213b" stroke="#69bdfb" stroke-width="2"/><path d="M1 -3Q-3 -15 9 -15L5 -4Z" fill="#72edff" transform="rotate(0)"/><path d="M1 -3Q-3 -15 9 -15L5 -4Z" fill="#72edff" transform="rotate(60)"/><path d="M1 -3Q-3 -15 9 -15L5 -4Z" fill="#72edff" transform="rotate(120)"/><path d="M1 -3Q-3 -15 9 -15L5 -4Z" fill="#72edff" transform="rotate(180)"/><path d="M1 -3Q-3 -15 9 -15L5 -4Z" fill="#72edff" transform="rotate(240)"/><path d="M1 -3Q-3 -15 9 -15L5 -4Z" fill="#72edff" transform="rotate(300)"/></g><text x="0" y="55" font-size="21" fill="#edf7ff">VGA</text></g>
+<g transform="translate(563 342)"><g transform="scale(.85)"><use href="#af-stack" x="-23" y="-22"/></g><text x="0" y="55" font-size="21" fill="#edf7ff">磁盘</text></g>
+<path marker-end="url(#end)" d="M342 423V480" fill="none" stroke="#79f3d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="113" y="541" font-size="22" fill="#9bd4ff">快照 01</text><rect x="175" y="495" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="212" y="540" font-size="20" fill="#e9f7ff">设置</text><rect x="255" y="495" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="292" y="540" font-size="20" fill="#e9f7ff">CPU</text><rect x="335" y="495" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="372" y="540" font-size="20" fill="#e9f7ff">RAM</text><rect x="415" y="495" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="452" y="540" font-size="20" fill="#e9f7ff">VRAM</text><rect x="495" y="495" width="133" height="74" rx="9" fill="#103f42" stroke="#448f8c" stroke-width="2"/><text x="561.5" y="540" font-size="20" fill="#79f3d2">磁盘数据</text><text x="870" y="541" font-size="22" fill="#9bd4ff">快照 01</text><rect x="932" y="495" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="969" y="540" font-size="20" fill="#e9f7ff">设置</text><rect x="1012" y="495" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="1049" y="540" font-size="20" fill="#e9f7ff">CPU</text><rect x="1092" y="495" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="1129" y="540" font-size="20" fill="#e9f7ff">RAM</text><rect x="1172" y="495" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="1209" y="540" font-size="20" fill="#e9f7ff">VRAM</text><rect x="1252" y="495" width="133" height="74" rx="9" fill="#103f42" stroke="#448f8c" stroke-width="2"/><text x="1318.5" y="540" font-size="20" fill="#79f3d2">磁盘数据</text><text x="720" y="519" font-size="21" fill="#79f3d2">备份</text><path marker-end="url(#end)" d="M650 539H791" fill="none" stroke="#79f3d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="113" y="642" font-size="22" fill="#9bd4ff">快照 02</text><rect x="175" y="596" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="212" y="641" font-size="20" fill="#e9f7ff">设置</text><rect x="255" y="596" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="292" y="641" font-size="20" fill="#e9f7ff">CPU</text><rect x="335" y="596" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="372" y="641" font-size="20" fill="#e9f7ff">RAM</text><rect x="415" y="596" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="452" y="641" font-size="20" fill="#e9f7ff">VRAM</text><rect x="495" y="596" width="100" height="74" rx="9" fill="#103f42" stroke="#448f8c" stroke-width="2"/><text x="545" y="641" font-size="20" fill="#79f3d2">磁盘差异</text><text x="870" y="642" font-size="22" fill="#9bd4ff">快照 02</text><rect x="932" y="596" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="969" y="641" font-size="20" fill="#e9f7ff">设置</text><rect x="1012" y="596" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="1049" y="641" font-size="20" fill="#e9f7ff">CPU</text><rect x="1092" y="596" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="1129" y="641" font-size="20" fill="#e9f7ff">RAM</text><rect x="1172" y="596" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="1209" y="641" font-size="20" fill="#e9f7ff">VRAM</text><rect x="1252" y="596" width="100" height="74" rx="9" fill="#103f42" stroke="#448f8c" stroke-width="2"/><text x="1302" y="641" font-size="20" fill="#79f3d2">磁盘差异</text><text x="720" y="620" font-size="21" fill="#79f3d2">备份</text><path marker-end="url(#end)" d="M650 640H791" fill="none" stroke="#79f3d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="113" y="743" font-size="22" fill="#9bd4ff">快照 03</text><rect x="175" y="697" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="212" y="742" font-size="20" fill="#e9f7ff">设置</text><rect x="255" y="697" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="292" y="742" font-size="20" fill="#e9f7ff">CPU</text><rect x="335" y="697" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="372" y="742" font-size="20" fill="#e9f7ff">RAM</text><rect x="415" y="697" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="452" y="742" font-size="20" fill="#e9f7ff">VRAM</text><rect x="495" y="697" width="100" height="74" rx="9" fill="#103f42" stroke="#448f8c" stroke-width="2"/><text x="545" y="742" font-size="20" fill="#79f3d2">磁盘差异</text><text x="870" y="743" font-size="22" fill="#9bd4ff">快照 03</text><rect x="932" y="697" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="969" y="742" font-size="20" fill="#e9f7ff">设置</text><rect x="1012" y="697" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="1049" y="742" font-size="20" fill="#e9f7ff">CPU</text><rect x="1092" y="697" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="1129" y="742" font-size="20" fill="#e9f7ff">RAM</text><rect x="1172" y="697" width="74" height="74" rx="9" fill="#142d48" stroke="#476d99" stroke-width="2"/><text x="1209" y="742" font-size="20" fill="#e9f7ff">VRAM</text><rect x="1252" y="697" width="100" height="74" rx="9" fill="#103f42" stroke="#448f8c" stroke-width="2"/><text x="1302" y="742" font-size="20" fill="#79f3d2">磁盘差异</text><text x="720" y="721" font-size="21" fill="#79f3d2">备份</text><path marker-end="url(#end)" d="M650 741H791" fill="none" stroke="#79f3d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 810H1380" fill="none" stroke="#375574" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="720" y="865" font-size="26" fill="#9bd4ff">全系统备份示意  ·  将各时间点的快照备份至 AcroStor</text>
+</svg>

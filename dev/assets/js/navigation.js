@@ -5,6 +5,16 @@ const disclosures = [...navigation.querySelectorAll('details')];
 const chineseBrand = document.querySelector('.site-brand-zh');
 const englishBrand = document.querySelector('.site-brand-en');
 
+// Keep the current section when changing Chinese scripts, including after in-page navigation.
+function syncLanguageLinks() {
+  for (const link of navigation.querySelectorAll('.language-picker a')) {
+    link.search = location.search;
+    link.hash = location.hash;
+  }
+}
+syncLanguageLinks();
+window.addEventListener('hashchange', syncLanguageLinks);
+
 function fitBrandWordmark() {
   const chineseWidth = chineseBrand.getBoundingClientRect().width;
   const englishWidth = englishBrand.getBoundingClientRect().width;

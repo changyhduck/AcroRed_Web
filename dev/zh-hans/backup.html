@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据保护 | 瑞红科技 | 快照、备份、AcroBK</title>
+  <meta name="description" content="瑞红科技 AcroFlex 非聚合式超融合虚拟化平台，代替VMware的新选择。">
+  <meta name="keywords" content="代替,replace,alternative,VMware,vSphere,vSAN,集群存储,软件定义存储,SDS,Software Defined Storage,超融合,HCI,Hyper-Converged Infrastructure,非聚合式,Disaggregated,dHCI,虚拟机,VM,Virtual Machine,虚拟桌面,Virtual Desktop,vdi,idv,3D绘图,渲染,GPU,vGPU,计算主机,混合主机,存储主机,computing node,hybrid node,storage node,云基础设施,cloud,云主机,云桌面,快照,snapshot,备份,backup,避风港,Air Gap,离线式备份,停电防护,边缘计算,edge computing,人工智能,AI,瘦客户机,Thin Client,工控,存储设备,Storage,iSCSI,NAS,samba,HA,高可用性,不可变快照,immutable snapshot,USB passthrough,Keypro">
+  <meta property="og:title" content="数据保护软件 | 瑞红科技">
+  <meta property="og:description" content="瑞红科技 AcroFlex 非聚合式超融合虚拟化平台，代替VMware的新选择">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com/"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'acrored-blue': '#1e3a8a',
+            'acrored-light-blue': '#3b82f6',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/css/home.css">
+  <link rel="stylesheet" href="../assets/css/cloud-computing.css">
+  <script src="../assets/js/cloud-computing.js" defer></script>
+  <!-- site:assets -->
+  <link rel="canonical" href="https://www.acrored.com/zh-hans/backup.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.acrored.com/backup.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.acrored.com/zh-hans/backup.html">
+  <link rel="alternate" hreflang="en" href="https://www.acrored.com/en/backup.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.acrored.com/backup.html">
+  <link rel="stylesheet" href="../assets/css/navigation.css">
+  <link rel="stylesheet" href="../assets/css/languages.css">
+  <link rel="stylesheet" href="../assets/css/site-theme.css">
+  <script src="../assets/js/visit-tracking.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script type="module" src="../assets/js/inquiry.js"></script>
+  <!-- /site:assets -->
+</head>
+<body class="site-theme bg-gray-50 text-gray-800">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html" aria-label="瑞红科技首页">
+        <span class="site-brand-zh" lang="zh-Hans">瑞红科技</span>
+        <span class="site-brand-en" lang="en">AcroRed Technologies, Inc.</span>
+      </a>
+      <button id="nav-toggle" class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>菜单</button>
+      <nav id="site-nav" class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+                <a href="news.html">最新动态</a>
+                <details class="site-nav-disclosure">
+          <summary>产品</summary>
+          <div class="site-nav-panel">
+                        <div class="site-nav-category">
+              <a href="cloud_computing.html">云计算</a>
+                                          <a class="site-nav-subitem" href="cloud_computing.html#host-cloud">超融合主机云</a>
+                            <a class="site-nav-subitem" href="cloud_computing.html#smart-desktop-cloud">超融合智能桌面云</a>
+                            <a class="site-nav-subitem" href="cloud_computing.html#desktop-cloud">超融合桌面云</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="cloud_storage.html">云存储</a>
+                                          <a class="site-nav-subitem" href="cloud_storage.html#iscsi">iSCSI存储设备</a>
+                            <a class="site-nav-subitem" href="cloud_storage.html#nas">NAS存储设备</a>
+                            <a class="site-nav-subitem" href="cloud_storage.html#airgap">避风港存储设备</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="edge_computing.html">边缘计算</a>
+                                          <a class="site-nav-subitem" href="edge_computing.html#smart-office-workstation">智能办公工作站</a>
+                            <a class="site-nav-subitem" href="edge_computing.html#smart-graphics-workstation">智能3D绘图工作站</a>
+                            <a class="site-nav-subitem" href="edge_computing.html#smart-industrial-workstation">智能工控工作站</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="client.html">终端设备</a>
+                                          <a class="site-nav-subitem" href="client.html#acroviewer">虚拟桌面连接软件(免费)</a>
+                            <a class="site-nav-subitem" href="client.html#office-thin-client">办公型瘦客户机</a>
+                            <a class="site-nav-subitem" href="client.html#professional-thin-client">3D绘图型瘦客户机</a>
+                            <a class="site-nav-subitem" href="client.html#industrial-thin-client">工控型瘦客户机</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="backup.html" aria-current="page">数据保护</a>
+                                          <a class="site-nav-subitem" href="backup.html#snapshot">快照和定时快照</a>
+                            <a class="site-nav-subitem" href="backup.html#backup">备份和定时备份</a>
+                                        </div>
+                      </div>
+        </details>
+                <details class="site-nav-disclosure">
+          <summary>解决方案</summary>
+          <div class="site-nav-panel">
+            <a href="info_security.html">信息安全解决方案</a>
+          </div>
+        </details>
+        <a href="seeking_distributors.html">招募经销商</a>
+                <div class="nav-language-group">
+                    <a href="about_acrored.html">关于我们</a>
+                    <details class="language-picker">
+            <summary>简体中文</summary>
+            <ul>
+              <li><a href="../backup.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+              <li><span lang="zh-Hans" aria-current="true">简体中文</span></li>
+            </ul>
+          </details>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-10 pb-20 px-4 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h1 class="text-3xl sm:text-5xl font-bold mb-5 text-acrored-blue">数据保护</h1>
+            <p class="text-lg sm:text-xl text-gray-700 max-w-4xl mx-auto leading-relaxed">瑞红科技的数据保护软件：AcroBK，它完全集成于AcroFlex系统内，不需要额外的主机、虚拟机和操作系统来执行备份工作。</p>
+          </div>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/bk_struct.svg" data-title="AcroBK 数据保护架构图" aria-haspopup="dialog">
+              <img src="pic/bk_struct.svg" width="1440" height="920" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看 AcroBK 数据保护架构图</span>
+            </a>
+            <a class="cloud-preview" href="../pic/bk_struct.mp4" data-title="AcroBK 数据保护架构" aria-haspopup="dialog">
+              <span><b aria-hidden="true">▶</b>AcroBK 架构视频</span>
+            </a>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <a class="cloud-card feature-card text-center text-balance" href="#snapshot">
+            <img class="product-card-icon mx-auto" width="256" height="256" src="pic/backup-snapshot.svg" alt="">
+            <h2>快照和定时快照 <span>不可变快照</span></h2>
+            <p>AcroBK的快照和定时快照软件提供虚拟机级的快照，并具备全系统快照、不可变快照、快照保留策略等进阶功能，让用户免于勒索病毒和黑客的威胁。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="cloud-card feature-card text-center text-balance" href="#backup">
+            <img class="product-card-icon mx-auto" width="256" height="256" src="pic/about-backup.svg" alt="">
+            <h2>备份和定时备份 <span>离线备份</span></h2>
+            <p>AcroBK的备份和定时备份软件提供虚拟机级的备份，并具备离线备份、备份同时快照等功能，是用户面对勒索病毒的最后一道防线。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="snapshot" class="cloud-solution section-bg">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2>快照和定时快照</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">本功能集成于AcroFlex系统上，不需要任何其他设备支持，并且操作界面也完成集成于AcroFlex的AcroFlex HCI Administrator软件上，用户可以直接管理，不需要跳到其他管理界面。</p>
+          </div>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/snapshot.svg" data-title="快照与定时快照架构图" aria-haspopup="dialog">
+              <img src="pic/snapshot.svg" width="1440" height="920" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看快照与定时快照架构图</span>
+            </a>
+            <a class="cloud-preview" href="../pic/snapshot.mp4" data-title="快照和定时快照演示" aria-haspopup="dialog">
+              <span><b aria-hidden="true">▶</b>快照和定时快照演示视频</span>
+            </a>
+          </div>
+        </div>
+        <ol class="cloud-features">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">不可变快照</h3>
+                <p class="text-gray-700">不可变快照是防护勒索病毒和黑客的最佳解决方案。用户可以设置快照为不可变快照，该快照再不可变期间内不可以被删除或修改，包含AcroFlex超融合系统不能被移除(摧毁整个AcroFlex)。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">全系统快照</h3>
+              <p class="text-gray-700">AcroBK支持将虚拟机的CPU寄存器、内存、GPU内存和所有磁盘同时快照的功能，让虚拟机可以回到快照时的运行状态；例如、虚拟机播放视频到50秒，通过AcroBK快照，然后恢复虚拟机到该快照，该虚拟机可以从50秒继续播放视频。全系统快照适合快照数据库系统，让数据库系统没有任何毁损的风险。当然、AcroBK也支持只快照虚拟磁盘。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">快照保留策略</h3>
+              <p class="text-gray-700">系统按设定的保留期限管理快照，自动删除过期快照，释放存储空间。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="backup" class="cloud-solution bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2>备份和定时备份</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">本功能集成于AcroFlex系统上，不需要任何其他设备支持，并且操作界面也完成集成于AcroFlex的AcroFlex HCI Administrator软件上，用户可以直接管理，不需要跳到其他管理界面。</p>
+          </div>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/acrobk.svg" data-title="备份与定时备份架构图" aria-haspopup="dialog">
+              <img src="pic/acrobk.svg" width="1440" height="920" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看备份与定时备份架构图</span>
+            </a>
+            <a class="cloud-preview" href="../pic/acrobk.mp4" data-title="备份和定时备份演示" aria-haspopup="dialog">
+              <span><b aria-hidden="true">▶</b>备份和定时备份演示视频</span>
+            </a>
+          </div>
+        </div>
+        <ol class="cloud-features">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">虚拟机级备份软件</h3>
+              <p class="text-gray-700">AcroBK针对虚拟机大文件，并且每日修改小部分的特性设计的虚拟机级备份，提供快速节省空间的备份。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">安全离线备份</h3>
+              <p class="text-gray-700">AcroBK是离线备份软件，提供以下两项特性：</p>
+              <div class="ml-6">
+                <ol class="list-decimal list-outside mt-2 space-y-1 text-gray-700 pl-0">
+                  <li class="!border-0 !pt-0">备份软件运行在AcroFlex的操作系统下，不安装于另一个操作系统上，直接隔离于网络环境之外。</li>
+                  <li class="!border-0 !pt-0">备份数据只能通过AcroFlex HCI Administrator远程操作，不能直接访问备份数据，避免被勒索病毒加密。</li>
+                </ol>
+              </div>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">一键恢复，简单快速</h3>
+              <p class="text-gray-700">AcroBK完全备份虚拟机的任何数据，备份数据可以被一键恢复为虚拟机。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">4</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">两种备份模式</h3>
+              <p class="text-gray-700">AcroBK提供2种备份模式：</p>
+              <div class="ml-6">
+                <ol class="list-decimal list-outside mt-2 space-y-1 text-gray-700 pl-0">
+                  <li class="!border-0 !pt-0">全系统模式：安全可靠，可以支持linux Database备份，保证可以恢复。</li>
+                  <li class="!border-0 !pt-0">数据模式：快速省空间，可以无缝备份虚拟机，并且节省存储空间。</li>
+                </ol>
+              </div>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">5</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">差异备份，节省网络资源和延长磁盘寿命</h3>
+              <p class="text-gray-700">仅备份文件差异部份和新增文件，大幅节省资源和缩短备份时间，同时降低带宽使用、延长磁盘寿命：尤其适合备份虚拟机的数据。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  <section class="hero-gradient text-white py-20">
+    <div class="max-w-4xl mx-auto text-center px-4">
+      <h2 class="text-4xl font-bold mb-6">您需要最新的虚拟机备份软件吗？</h2>
+      <p class="text-xl mb-12 leading-relaxed">立即联系瑞红科技，我们将为您提供专业咨询与实施服务。</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#contact" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
+          <img class="action-icon" src="../pic/contact.svg" alt="" width="44" height="44">
+          联系我们
+        </a>
+        <a href="get_spec.html" class="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white hover:text-acrored-blue transition-colors text-lg inline-flex items-center justify-center">
+          <img class="action-icon" src="../pic/technical-info.svg" alt="" width="44" height="44">
+          索取技术资料
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-20 px-4 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-acrored-blue mb-6">联系我们</h2>
+        <p class="text-xl text-gray-600 leading-relaxed">请填写以下表单，我们将尽快回复您的数据保护需求。</p>
+      </div>
+      <form id="contactForm" data-subject-template="{company}的数据保护需求" data-requirements-label="客户需求" data-message-label="补充说明" class="bg-gray-50 p-5 sm:p-8 rounded-2xl shadow-xl">
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label for="company" class="block text-sm font-medium text-gray-700 mb-2">客户名称</label>
+            <input type="text" id="company" name="company" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="contact-person" class="block text-sm font-medium text-gray-700 mb-2">联系人</label>
+            <input type="text" id="contact-person" name="contact" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">联系电话</label>
+            <input type="tel" id="phone" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="mobile" class="block text-sm font-medium text-gray-700 mb-2">手机</label>
+            <input type="tel" id="mobile" name="mobile" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="email" class="block text-sm font-medium text-gray-700 mb-2">电子邮件</label>
+          <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 mb-2">客户需求 (可多选)</label>
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="主机云(虚拟机)" class="mr-2">
+              主机云(虚拟机)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="桌面云(虚拟桌面)" class="mr-2">
+              桌面云(虚拟桌面)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="智能桌面云(3D绘图虚拟桌面，可离线运行)" class="mr-2">
+              智能桌面云(3D绘图虚拟桌面，可离线运行)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="虚拟机级备份" class="mr-2">
+              虚拟机级备份
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="iSCSI存储设备" class="mr-2">
+              iSCSI存储设备
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="NAS存储设备" class="mr-2">
+              NAS存储设备
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="避风港存储设备" class="mr-2">
+              避风港存储设备
+            </label>
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="message" class="block text-sm font-medium text-gray-700 mb-2">请留言</label>
+          <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent resize-vertical" placeholder="请补充其他数据保护需求..."></textarea>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="bg-acrored-blue text-white font-bold px-8 py-4 rounded-lg hover:bg-acrored-light-blue transition-colors">打开邮件草稿</button>
+        </div>
+      </form>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <div>
+                <p>公司地址：桃园市芦竹区南崁路一段99号11楼之3</p>
+                <p class="footer-phones">
+          <span>公司电话：<a href="tel:+88633527678">886-3-3527678</a></span>
+          <span>服务专线：<a href="tel:+88633526659">886-3-3526659</a></span>
+        </p>
+      </div>
+      <p>&copy; 2007-2027 瑞红科技 | 版权所有</p>
+    </div>
+  </footer>
+
+  <dialog id="cloud-media" aria-labelledby="cloud-media-title">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="cloud-media-title" class="font-semibold"></h2>
+      <form method="dialog"><button aria-label="关闭窗口" autofocus>×</button></form>
+    </div>
+    <div class="vm-viewport">
+      <img alt="" hidden>
+    </div>
+    <video controls playsinline preload="none" hidden></video>
+  </dialog>
+</body>
+</html>

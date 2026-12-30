@@ -52,9 +52,7 @@ $item = static function (string $href, string $label, string $page): string {
           <?php else: ?>
           <?= $item($aboutUrl, $routes['about_acrored.html'][0], $page) . "\n" ?>
           <?php endif; ?>
-          <?php if ($english): ?>
-          <a href="../<?= siteEscape($page) ?>" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
-          <?php endif; ?>
+          <?= languagePicker($page, $english ? 'en' : 'zh-Hant') . "\n" ?>
         </div>
       </nav>
     </div>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-weight="600" role="img" aria-labelledby="title desc">
+<title id="title">办公型瘦客户机架构图</title>
+<desc id="desc">虚拟桌面通过 AcroVDI 在 AcroFlex 桌面云上运行。AcroTC 办公型瘦客户机通过网络连接至 AcroFlex 桌面云，适用于办公室与教室 · 日常办公。ARM 处理器、低功耗设计、小巧省空间。</desc>
+<defs>
+  <linearGradient id="af-metal">
+    <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
+    <stop offset=".19" stop-color="#445973"/><stop offset=".8" stop-color="#172537"/>
+    <stop offset=".85" stop-color="#546984"/><stop offset="1" stop-color="#091323"/>
+  </linearGradient>
+  <linearGradient id="af-lid" x2=".3" y2="1">
+    <stop stop-color="#a7c3de"/><stop offset=".3" stop-color="#435c77"/>
+    <stop offset=".7" stop-color="#192e46"/><stop offset="1" stop-color="#66829c"/>
+  </linearGradient>
+  <linearGradient id="af-glass" x2=".2" y2="1">
+    <stop stop-color="#d6fcff"/><stop offset=".33" stop-color="#4cacfa"/>
+    <stop offset=".65" stop-color="#097dd6"/><stop offset="1" stop-color="#47faff"/>
+  </linearGradient>
+  <linearGradient id="af-drive">
+    <stop stop-color="#a2ffeb"/><stop offset=".24" stop-color="#38d3ac"/>
+    <stop offset=".7" stop-color="#08665e"/><stop offset="1" stop-color="#48f9bf"/>
+  </linearGradient>
+  <g id="af-stack" stroke="#8dffdb">
+    <path d="M0 8V36a23 7 0 0 0 46 0V8" fill="url(#af-drive)"/>
+    <path d="M0 17a23 7 0 0 0 46 0M0 26a23 7 0 0 0 46 0" fill="none" stroke-width="2"/>
+    <ellipse cx="23" cy="8" rx="23" ry="7" fill="url(#af-lid)" stroke="#caffef"/>
+  </g>
+
+  <linearGradient id="platform" x2="0" y2="1"><stop stop-color="#246aae"/><stop offset="1" stop-color="#123766"/></linearGradient>
+  <g id="net">
+    <path d="M-77 28C-128 28 -124 -29 -75 -28C-62 -65 -10 -63 8 -41C40 -68 81 -47 82 -21C127 -17 124 28 78 28Z" fill="url(#platform)" stroke="#60d9ff" stroke-width="3"/>
+  </g>
+
+  <g id="screen">
+    <rect x="-66" y="0" width="132" height="80" rx="9" fill="url(#af-metal)" stroke="#a5c5df" stroke-width="2"/>
+    <rect x="-59" y="7" width="118" height="63" rx="5" fill="url(#platform)" stroke="#46c6ff" stroke-width="2"/>
+    <path d="M-10 80H10L13 91H34V96H-34V91H-13Z" fill="url(#af-lid)" stroke="#b4daf6"/>
+    <circle cx="0" cy="75" r="2" fill="#5effcd"/>
+  </g>
+  <g id="virtual-desktop">
+    <rect x="-100" y="0" width="200" height="150" rx="16" fill="#10233b" stroke="#508ccc" stroke-width="2"/>
+    <use href="#screen" x="0" y="12"/>
+    <path d="M-22 60L-4 43L9 56L18 47L32 63" fill="none" stroke="#9bd4ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="0" y="135" font-size="24" fill="#9bd4ff">虚拟桌面</text>
+    <path d="M0 150V175" fill="none" stroke="#9bd4ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</defs>
+<text x="720" y="54" font-size="37" fill="#edf7ff">办公型瘦客户机架构图</text>
+<text x="1245" y="50" font-size="19" fill="#9bd4ff">瑞红科技股份有限公司</text>
+<g id="cloud-desktops">
+  <use href="#virtual-desktop" transform="translate(354 78) scale(.88)"/>
+  <use href="#virtual-desktop" transform="translate(720 78) scale(.88)"/>
+  <use href="#virtual-desktop" transform="translate(1086 78) scale(.88)"/>
+  <rect x="62" y="232" width="1316" height="64" rx="16" fill="url(#platform)" stroke="#67cafa" stroke-width="2"/>
+  <text x="720" y="274" font-size="30" fill="#edf7ff">AcroFlex 桌面云（AcroVDI） · 虚拟桌面在云端执行</text>
+</g>
+<path d="M354 296V343M354 410V465" fill="none" stroke="#64d6ff" stroke-width="3"/>
+<use href="#net" x="354" y="386"/>
+<text x="354" y="387" font-size="23" fill="#edf7ff">网络连接</text>
+<g transform="translate(537 351)" stroke="#79f3d2" stroke-width="5" stroke-linecap="round" fill="none">
+  <path d="M-11 -16A20 20 0 1 0 11 -16M0 -23V-2"/>
+</g>
+<text x="664" y="360" font-size="23" fill="#9bd4ff">虚拟桌面开关机</text>
+<use href="#af-stack" x="813" y="329"/>
+<text x="962" y="360" font-size="23" fill="#9bd4ff">快照查看与恢复</text>
+<g transform="translate(1135 351)" stroke="#79f3d2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M-21 -14L0 -23L21 -14Q21 15 0 25Q-21 15 -21 -14ZM-10 0L-2 9L13 -8"/>
+</g>
+<text x="1250" y="360" font-size="23" fill="#9bd4ff">双因素认证</text>
+<path d="M563 578H851" fill="none" stroke="#9bd4ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="685" y="550" font-size="22" fill="#9bd4ff">画面输出</text><g transform="translate(84 0)"><path d="M754 568L774 578L754 588Z" fill="#9bd4ff" stroke="#8faec8" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(140 526)"><g transform="scale(1.09)"><path d="M0 0L224 -60L388 -6L162 62Z" fill="url(#af-lid)" stroke="#8faec8" stroke-width="2" stroke-linejoin="round"/><path d="M162 62L388 -6V116L162 190Z" fill="#14273e" stroke="#8faec8" stroke-width="2" stroke-linejoin="round"/><g transform="matrix(1 .38 0 1 0 0)"><rect x="0" y="0" width="162" height="128" rx="9" fill="url(#af-metal)" stroke="#8faec8" stroke-width="2"/><rect x="10" y="43" width="42" height="43" rx="3" fill="#0a1726" stroke="#8faec8" stroke-width="2"/><path d="M16 76H46" fill="none" stroke="#ffcf80" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(60 43)"><rect x="0" y="0" width="38" height="17" rx="2" fill="#030d19" stroke="#8faec8" stroke-width="2"/><path d="M5 6H33" fill="none" stroke="#9bd4ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(60 69)"><rect x="0" y="0" width="38" height="17" rx="2" fill="#030d19" stroke="#8faec8" stroke-width="2"/><path d="M5 6H33" fill="none" stroke="#9bd4ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(110 43)"><rect x="0" y="0" width="38" height="17" rx="2" fill="#030d19" stroke="#8faec8" stroke-width="2"/><path d="M5 6H33" fill="none" stroke="#becadc" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(110 69)"><rect x="0" y="0" width="38" height="17" rx="2" fill="#030d19" stroke="#8faec8" stroke-width="2"/><path d="M5 6H33" fill="none" stroke="#becadc" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></g>
+<path d="M27 4v17" fill="none" stroke="#051527" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 4v17" fill="none" stroke="#051527" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M49 4v17" fill="none" stroke="#051527" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 4v17" fill="none" stroke="#051527" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M71 4v17" fill="none" stroke="#051527" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M82 4v17" fill="none" stroke="#051527" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M93 4v17" fill="none" stroke="#051527" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M104 4v17" fill="none" stroke="#051527" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M115 4v17" fill="none" stroke="#051527" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M126 4v17" fill="none" stroke="#051527" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M221 95v16" fill="none" stroke="#050f20" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M232 91.6v16" fill="none" stroke="#050f20" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M243 88.2v16" fill="none" stroke="#050f20" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M254 84.8v16" fill="none" stroke="#050f20" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M265 81.4v16" fill="none" stroke="#050f20" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M276 78v16" fill="none" stroke="#050f20" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M287 74.6v16" fill="none" stroke="#050f20" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M298 71.2v16" fill="none" stroke="#050f20" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M309 67.8v16" fill="none" stroke="#050f20" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M320 64.4v16" fill="none" stroke="#050f20" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M331 61v16" fill="none" stroke="#050f20" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M342 57.6v16" fill="none" stroke="#050f20" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M353 54.2v16" fill="none" stroke="#050f20" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M182 162L365 103" fill="none" stroke="#9bd4ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g></g>
+<g transform="translate(1083 410)"><g transform="scale(3.15)"><use href="#screen" x="0" y="0"/><rect x="-18" y="15" width="36" height="47" rx="3" fill="#184572" stroke="#c2edff" stroke-width="2"/><path d="M-11 25H11M-11 33H11M-11 41H6M-11 49H9" fill="none" stroke="#9bd4ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g></g>
+<text x="354" y="782" font-size="29" fill="#9bd4ff">AcroTC 办公型瘦客户机</text><text x="1083" y="782" font-size="27" fill="#9bd4ff">办公室与教室 · 日常办公</text><path d="M64 816H1376" fill="none" stroke="#375573" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="260" y="873" font-size="26" fill="#9bd4ff">ARM 处理器</text><text x="720" y="873" font-size="26" fill="#9bd4ff">低功耗设计</text><text x="1180" y="873" font-size="26" fill="#9bd4ff">小巧省空间</text>
+</svg>

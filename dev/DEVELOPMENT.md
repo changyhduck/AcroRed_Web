@@ -46,11 +46,12 @@
 
 ## 多語系架構
 
-- `index.html` 與根目錄公開頁保留繁中網址，頁面使用 `lang="zh-Hant"`。英文頁放在 `en/`，使用 `lang="en"`。語言由網址決定，英文校對期間暫停顯示語言選單，英文頁保留返回對應繁中頁的連結。
-- `templates/site.php` 維護頁面與語系對應。雙語頁各自有 `canonical`，並互列 `zh-Hant`、`en` 及 `x-default`。[Google Search Central 多語版本指南](https://developers.google.com/search/docs/specialty/international/localized-versions)
+- `index.html` 與根目錄公開頁保留繁中網址，頁面使用 `lang="zh-Hant"`。英文頁放在 `en/`，使用 `lang="en"`。語言由網址決定。`zh-hans/` 的簡中頁使用 `lang="zh-Hans"`，選單只提供繁中與簡中，英文仍保留原網址。
+- 在根目錄執行 `php dev/scripts/render-site.php` 從繁中原稿與含中文的 SVG 產生簡中版本。`dev/scripts/simplified.php` 使用本機 OpenCC 字典，保留網址、表單欄位名稱與原始下載檔名。字形轉換後由 `dev/scripts/mainland-terms.php` 套用簡體版專用詞表，完整詞組優先，比方「精简型电脑」改為「瘦客户机」，「技术资料」則保留。不要手改 `dev/zh-hans/`。新增公開頁或含中文的 SVG 時將對應的 `zh-hans/` 路徑加入 `dev/scripts/release-assets.txt`。
+- `templates/site.php` 維護頁面與語系對應。每頁各自有 `canonical`，並互列 `zh-Hant`、`zh-Hans`、`x-default` 與已有的 `en` 版本。[Google Search Central 多語版本指南](https://developers.google.com/search/docs/specialty/international/localized-versions)
 - 翻譯產品或技術資料頁時，調整 `templates/english.php` 的內容及語系對應，並執行 `php scripts/render-site.php` 產生公開 HTML。英文首頁正文在 `en/index.html` 維護。新頁面需核對正文、SEO 欄位、替代文字及表單標籤。
 - `templates/header.php` 與 `templates/footer.php` 提供共用版型。`assets/js/inquiry.js` 依表單欄位標籤、`data-subject-template`、`data-requirements-label` 及 `data-message-label` 產生各語系草稿。
-- 部署後確認 `/`、`/en/` 與各組 `canonical`、`hreflang` 指向的正式網址均可取得所屬語言的內容。
+- 部署後確認 `/`、`/zh-hans/`、`/en/` 與各組 `canonical`、`hreflang` 指向的正式網址均可取得所屬語言的內容。
 
 ## 修改與驗證
 

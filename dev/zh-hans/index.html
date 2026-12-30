@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+
+<head>
+
+  <script src="../assets/js/home-entry.js"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>替代VMware的新选择 | 瑞红科技 超融合、非聚合式架构专家</title>
+  <meta name="description" content="瑞红科技 AcroFlex 非聚合式超融合虚拟化平台，代替VMware的新选择。">
+  <meta name="keywords" content="代替,replace,alternative,VMware,vSphere,vSAN,集群存储,软件定义存储,SDS,Software Defined Storage,超融合,HCI,Hyper-Converged Infrastructure,非聚合式,Disaggregated,dHCI,虚拟机,VM,Virtual Machine,虚拟桌面,Virtual Desktop,vdi,idv,3D绘图,渲染,GPU,vGPU,计算主机,混合主机,存储主机,computing node,hybrid node,storage node,云基础设施,cloud,云主机,云桌面,快照,snapshot,备份,backup,避风港,Air Gap,离线式备份,停电防护,边缘计算,edge computing,人工智能,AI,瘦客户机,Thin Client,工控,存储设备,Storage,iSCSI,NAS,samba,HA,高可用性,不可变快照,immutable snapshot,USB passthrough,Keypro">
+  <meta property="og:title" content="瑞红科技解决方案概述 | 超融合、非聚合式架构">
+  <meta property="og:description" content="瑞红科技 AcroFlex 非聚合式超融合虚拟化平台，代替VMware的新选择">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com/"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'acrored-blue': '#1e3a8a',
+            'acrored-light-blue': '#3b82f6',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/css/home.css">
+  <script src="../assets/js/home.js" defer></script>
+  <!-- site:assets -->
+  <link rel="canonical" href="https://www.acrored.com/zh-hans/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.acrored.com/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.acrored.com/zh-hans/">
+  <link rel="alternate" hreflang="en" href="https://www.acrored.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://www.acrored.com/">
+  <link rel="stylesheet" href="../assets/css/navigation.css">
+  <link rel="stylesheet" href="../assets/css/languages.css">
+  <link rel="stylesheet" href="../assets/css/site-theme.css">
+  <script src="../assets/js/visit-tracking.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script type="module" src="../assets/js/inquiry.js"></script>
+  <link rel="stylesheet" href="../assets/css/architecture.css">
+  <script src="../assets/js/architecture.js" defer></script>
+  <!-- /site:assets -->
+</head>
+<body class="site-theme bg-gray-50 text-gray-800">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html" aria-label="瑞红科技首页">
+        <span class="site-brand-zh" lang="zh-Hans">瑞红科技</span>
+        <span class="site-brand-en" lang="en">AcroRed Technologies, Inc.</span>
+      </a>
+      <button id="nav-toggle" class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>菜单</button>
+      <nav id="site-nav" class="site-nav" aria-label="主导航">
+        <a href="index.html" aria-current="page">首页</a>
+                <a href="news.html">最新动态</a>
+                <details class="site-nav-disclosure">
+          <summary>产品</summary>
+          <div class="site-nav-panel">
+                        <div class="site-nav-category">
+              <a href="cloud_computing.html">云计算</a>
+                                          <a class="site-nav-subitem" href="cloud_computing.html#host-cloud">超融合主机云</a>
+                            <a class="site-nav-subitem" href="cloud_computing.html#smart-desktop-cloud">超融合智能桌面云</a>
+                            <a class="site-nav-subitem" href="cloud_computing.html#desktop-cloud">超融合桌面云</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="cloud_storage.html">云存储</a>
+                                          <a class="site-nav-subitem" href="cloud_storage.html#iscsi">iSCSI存储设备</a>
+                            <a class="site-nav-subitem" href="cloud_storage.html#nas">NAS存储设备</a>
+                            <a class="site-nav-subitem" href="cloud_storage.html#airgap">避风港存储设备</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="edge_computing.html">边缘计算</a>
+                                          <a class="site-nav-subitem" href="edge_computing.html#smart-office-workstation">智能办公工作站</a>
+                            <a class="site-nav-subitem" href="edge_computing.html#smart-graphics-workstation">智能3D绘图工作站</a>
+                            <a class="site-nav-subitem" href="edge_computing.html#smart-industrial-workstation">智能工控工作站</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="client.html">终端设备</a>
+                                          <a class="site-nav-subitem" href="client.html#acroviewer">虚拟桌面连接软件(免费)</a>
+                            <a class="site-nav-subitem" href="client.html#office-thin-client">办公型瘦客户机</a>
+                            <a class="site-nav-subitem" href="client.html#professional-thin-client">3D绘图型瘦客户机</a>
+                            <a class="site-nav-subitem" href="client.html#industrial-thin-client">工控型瘦客户机</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="backup.html">数据保护</a>
+                                          <a class="site-nav-subitem" href="backup.html#snapshot">快照和定时快照</a>
+                            <a class="site-nav-subitem" href="backup.html#backup">备份和定时备份</a>
+                                        </div>
+                      </div>
+        </details>
+                <details class="site-nav-disclosure">
+          <summary>解决方案</summary>
+          <div class="site-nav-panel">
+            <a href="info_security.html">信息安全解决方案</a>
+          </div>
+        </details>
+        <a href="seeking_distributors.html">招募经销商</a>
+                <div class="nav-language-group">
+                    <a href="about_acrored.html">关于我们</a>
+                    <details class="language-picker">
+            <summary>简体中文</summary>
+            <ul>
+              <li><a href="../index.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+              <li><span lang="zh-Hans" aria-current="true">简体中文</span></li>
+            </ul>
+          </details>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-10 pb-20 px-4 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-10">
+          <h1 class="text-3xl sm:text-5xl font-bold mb-5 leading-tight text-acrored-blue">替代VMware的新选择</h1>
+          <p class="mx-auto max-w-2xl text-lg sm:text-xl text-gray-700 leading-relaxed">面对 VMware 授权与计费方式改变，企业如何兼顾成本与运营稳定？瑞红科技自研的 AcroFlex 采用买断制，让计算与存储可按需分别扩容。原厂本地服务团队协助迁移与部署，并提供虚拟机恢复支持，帮助企业降低运维成本与运营中断风险。<button id="migration-info" type="button" aria-label="详细说明" title="详细说明" aria-haspopup="dialog" aria-controls="migration-dialog" hidden>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><path d="M11 11h1v6m-1.5 0h3"/><circle cx="12" cy="7" r="1.25" fill="currentColor" stroke="none"/>
+              </svg>
+            </button></p>
+          <div class="mt-6 flex flex-col sm:flex-row justify-center gap-3">
+            <a href="#contact" class="inline-flex justify-center items-center rounded-lg bg-acrored-blue px-6 py-3 font-bold text-white hover:bg-blue-800">咨询迁移方案</a>
+            <a href="../download/瑞紅科技_替代 VMware 的新選擇.pdf" download class="inline-flex justify-center items-center rounded-lg border border-acrored-blue px-6 py-3 font-bold text-acrored-blue hover:bg-blue-50">下载产品简介（繁体中文 PDF）</a>
+          </div>
+          <details id="migration-fallback" class="mt-6 text-left">
+            <summary>了解 VMware 迁移背景与 AcroFlex 特色</summary>
+            <div class="migration-copy">
+              <p>随著博通(Broadcom)并购 VMware 后的一系列政策变动，引发企业市场广泛关注，主要变动包括：</p>
+              <ol>
+                <li>永久授权软件支持服务到期。</li>
+                <li>改为订阅制授权。</li>
+                <li>虚拟化平台改依CPU核数计费。</li>
+                <li>集群存储(SAN)改依容量计费。</li>
+              </ol>
+              <p>这些政策调整导致企业面临成本上升、授权受限的挑战。特别是永久授权用户，在支持服务到期后无法再更新，造成运营风险。因此，越来越多企业正积极寻找可行的 VMware 替代方案，以确保运营稳定并降低 IT 成本。</p>
+              <h3>为何选择瑞红科技？</h3>
+              <p>瑞红科技的 AcroFlex 平台可降低授权与运维成本、顺利替代 VMware、实现平滑迁移与快速部署、结合原厂技术支持与本地实时服务、确保数据安全与运营不中断，是 您值得信赖的 VMware 替代方案。具备下面五大核心特色：</p>
+              <ol>
+                <li><strong>市场取代优势：</strong>提供高性能、具竞争力价格、平滑迁移与快速部署能力的VMware替代方案。</li>
+                <li><strong>核心技术突破：</strong>自主研发AcroFlex，以灵活、高效的非聚合式超融合架构(dHCI)打破传统限制。</li>
+                <li><strong>平台特色完整：</strong>专注信息安全、管理、性能、方便和离线运行，全面满足企业多元需求。</li>
+                <li><strong>产品全面布局：</strong>涵盖云端、边缘、端点三大应用场景，完整推出五大类、14项前瞻IT产品。</li>
+                <li><strong>信息安全解决方案：</strong>以「恢复」为基础的全方位信息安全解决方案，确保企业运营稳定不中断。</li>
+              </ol>
+            </div>
+          </details>
+          <dialog id="migration-dialog" aria-labelledby="migration-title">
+            <div class="migration-heading">
+              <h2 id="migration-title">替代VMware的新选择</h2>
+              <form method="dialog">
+                <button type="submit" aria-label="关闭详细说明" autofocus>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+                </button>
+              </form>
+            </div>
+          </dialog>
+        </div>
+        <!-- 产品种类 开始 -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-8">
+          <a href="cloud_computing.html" class="block">
+            <div class="feature-card h-full text-center text-balance px-2 py-4">
+              <img src="pic/partner-cloud.svg" alt="" width="256" height="256" class="product-card-icon mx-auto">
+              <div>
+                <h3 class="text-xl font-semibold mb-3 text-blue-600">云计算</h3>
+                <p class="text-gray-700">超融合主机云(VM)、超融合智能桌面云(IDV)、超融合桌面云(VDI)。</p>
+              </div>
+            </div>
+          </a>
+          <a href="cloud_storage.html" class="block">
+            <div class="feature-card h-full text-center text-balance px-2 py-4">
+              <img src="pic/about-storage.svg" alt="" width="256" height="256" class="product-card-icon mx-auto">
+              <div>
+                <h3 class="text-xl font-semibold mb-3 text-blue-600">云存储</h3>
+                <p class="text-gray-700">iSCSI存储设备、NAS存储设备。</p>
+              </div>
+            </div>
+          </a>
+          <a href="edge_computing.html" class="block">
+            <div class="feature-card h-full text-center text-balance px-2 py-4">
+              <img src="pic/about-edge.svg" alt="" width="256" height="256" class="product-card-icon mx-auto">
+              <div>
+                <h3 class="text-xl font-semibold mb-3 text-blue-600">边缘计算</h3>
+                <p class="text-gray-700">智能办公工作站、智能绘图工作站、智能工控工作站等。</p>
+              </div>
+            </div>
+          </a>
+          <a href="client.html" class="block">
+            <div class="feature-card h-full text-center text-balance px-2 py-4">
+              <img src="pic/about-client.svg" alt="" width="256" height="256" class="product-card-icon mx-auto">
+              <div>
+                <h3 class="text-xl font-semibold mb-3 text-blue-600">终端设备</h3>
+                <p class="text-gray-700">瘦客户机等轻量级终端设备。</p>
+              </div>
+            </div>
+          </a>
+          <a href="backup.html" class="block">
+            <div class="feature-card h-full text-center text-balance px-2 py-4">
+              <img src="pic/about-backup.svg" alt="" width="256" height="256" class="product-card-icon mx-auto">
+              <div>
+                <h3 class="text-xl font-semibold mb-3 text-blue-600">数据保护</h3>
+                <p class="text-gray-700">虚拟机级快照、定时快照、备份、定时备份等功能。</p>
+              </div>
+            </div>
+          </a>
+        <!-- 产品种类 结束 -->
+        </div>
+      </div>
+    </section>
+<!-- 非聚合式超融合架构 开始 -->
+    <section class="py-20 px-4 section-bg">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)] gap-10 items-center">
+        <div>
+          <h2 class="text-4xl font-bold mb-8 text-acrored-blue">AcroFlex非聚合式超融合架构(dHCI)</h2>
+          <p class="text-lg mb-8 text-gray-700 leading-relaxed">瑞红科技的AcroFlex实现非聚合式超融合架构(Disaggregated HCI，dHCI)，这是一种新一代的数据中心设计理念。不同于传统超融合(HCI)将计算、存储与网络强制绑定在同一节点，非聚合式超融合可将计算资源与存储资源拆开，再通过高速网络与软件定义技术集成，形成「逻辑一致、物理分离」的弹性架构。</p>
+          <ul class="space-y-6">
+            <h3 class="text-2xl font-bold mb-6 text-acrored-blue">核心特色</h3>
+            <li class="flex items-start">
+              <div class="step-number mr-6">1</div>
+              <div>
+                <h4 class="text-xl font-semibold mb-2 text-acrored-blue">资源可独立伸缩</h4>
+                <p class="text-gray-700">计算与存储可分别扩容，需要什么就加什么，避免浪费并提升效益。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-6">2</div>
+              <div>
+                <h4 class="text-xl font-semibold mb-2 text-acrored-blue">性能优化</h4>
+                <p class="text-gray-700">高速网络搭配软件定义存储，让VM访问性能媲美本地磁盘，同时保有分布式存储的稳定性与可扩展性。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-6">3</div>
+              <div>
+                <h4 class="text-xl font-semibold mb-2 text-acrored-blue">高可用与容错能力</h4>
+                <p class="text-gray-700">存储采分布式冗余机制，并支持跨节点自动故障转移，即使单一硬件发生故障，也能持续提供不中断的服务。</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-6">4</div>
+              <div>
+                <h4 class="text-xl font-semibold mb-2 text-acrored-blue">更高的TCO效益</h4>
+                <p class="text-gray-700">通过「按需扩容」降低过度投资，显著减少采购与运维成本，整体TCO优于传统HCI。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <!-- site:architecture -->
+        <section class="architecture-card" data-architecture data-compute-hosts="0" data-storage-hosts="0" aria-labelledby="architecture-title"
+          data-counts="混合主机 2 台 · 计算主机 {compute} 台 · 存储主机 {storage} 台"
+          data-initial="初始配置由两台混合主机共同提供计算与存储。" data-compute-state="已加入计算主机。AcroServer 扩容后可支持更多虚拟机，AcroSAN 存储容量维持原状。"
+          data-storage-state="已加入存储主机。AcroSAN 扩容后可提供更多虚拟机磁盘容量，AcroServer 计算资源维持原状。" data-both="计算与存储已分别扩容。AcroServer 可支持更多虚拟机，AcroSAN 可提供更多磁盘容量。">
+          <h3 id="architecture-title">AcroFlex交互式架构图</h3>
+
+          <p class="text-balance">AcroFlex 是软硬件套装产品，集成 AcroServer（Hypervisor）、AcroSAN（SDN）与 AcroCube 超融合主机，并包含负责虚拟机备份的 AcroBK，以及配合 UPS 提供停电防护的 AcroPFP。</p>
+          <div class="architecture-diagram" aria-hidden="true">
+            <svg width="0" height="0" style="position:absolute" focusable="false">
+              <defs>
+                <linearGradient id="af-metal">
+                  <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
+                  <stop offset=".19" stop-color="#445973"/><stop offset=".8" stop-color="#172537"/>
+                  <stop offset=".85" stop-color="#546984"/><stop offset="1" stop-color="#091323"/>
+                </linearGradient>
+                <linearGradient id="af-lid" x2=".3" y2="1">
+                  <stop stop-color="#a7c3de"/><stop offset=".3" stop-color="#435c77"/>
+                  <stop offset=".7" stop-color="#192e46"/><stop offset="1" stop-color="#66829c"/>
+                </linearGradient>
+                <linearGradient id="af-glass" x2=".2" y2="1">
+                  <stop stop-color="#d6fcff"/><stop offset=".33" stop-color="#4cacfa"/>
+                  <stop offset=".65" stop-color="#097dd6"/><stop offset="1" stop-color="#47faff"/>
+                </linearGradient>
+                <linearGradient id="af-drive">
+                  <stop stop-color="#a2ffeb"/><stop offset=".24" stop-color="#38d3ac"/>
+                  <stop offset=".7" stop-color="#08665e"/><stop offset="1" stop-color="#48f9bf"/>
+                </linearGradient>
+                <g id="af-bay">
+                  <rect width="68" height="15" rx="4" fill="#061322" stroke="#8498ab"/>
+                  <rect x="2" y="2" width="64" height="11" rx="3" fill="url(#af-lid)"/>
+                  <path d="M9 7.5h16" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
+                  <circle cx="51" cy="7.5" r="2" fill="currentColor"/>
+                  <circle cx="59" cy="7.5" r="2" fill="currentColor"/>
+                </g>
+                <g id="af-server">
+                  <path d="M7 48L22 36H99Q106 36 106 44V78Q106 82 102 85L89 94H12Q5 94 5 87V55Z" fill="url(#af-metal)" stroke="#69849e"/>
+                  <path d="M6 52L21 37Q23 35 29 35H99Q106 35 103 40L91 52Z" fill="url(#af-lid)" stroke="#c0dbed"/>
+                  <path d="M13 50L25 38H99L88 50Z" fill="#102535" stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="5" y="51" width="86" height="43" rx="7" fill="url(#af-metal)" stroke="#94abc4"/>
+                  <use href="#af-bay" x="13" y="56"/><use href="#af-bay" x="13" y="74"/>
+                  <path d="M95 61l8-7m-8 15 8-7m-8 15 8-7" stroke="#061222" stroke-width="3"/>
+                </g>
+                <g id="af-cpu">
+                  <path d="M10 0v44M17 0v44M24 0v44M31 0v44M-2 11h45M-2 18h45M-2 25h45M-2 32h45"
+                    stroke="#b6f8ff" stroke-width="3.5" stroke-linecap="round"/>
+                  <rect x="3" y="7" width="35" height="33" rx="4" fill="#094980" stroke="#36dfff"/>
+                  <rect x="3" y="4" width="35" height="33" rx="4" fill="url(#af-glass)" stroke="#c8feff"/>
+                  <rect x="7" y="8" width="27" height="25" rx="3" fill="#082d56" stroke="#81faff"/>
+                  <text x="20.5" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#e7ffff">CPU</text>
+                </g>
+                <g id="af-platter" stroke="#9bffde" stroke-width="1.5">
+                  <path d="M1 8V22a23 7 0 0 0 46 0V8" fill="url(#af-drive)"/>
+                  <ellipse cx="24" cy="8" rx="23" ry="7" fill="url(#af-lid)"/>
+                </g>
+                <g id="af-stack" stroke="#8dffdb">
+                  <path d="M0 8V36a23 7 0 0 0 46 0V8" fill="url(#af-drive)"/>
+                  <path d="M0 17a23 7 0 0 0 46 0M0 26a23 7 0 0 0 46 0" fill="none" stroke-width="2"/>
+                  <ellipse cx="23" cy="8" rx="23" ry="7" fill="url(#af-lid)" stroke="#caffef"/>
+                </g>
+                <g id="af-compute" color="#32edff">
+                  <use href="#af-server"/><use href="#af-cpu" x="36" y="3"/>
+                </g>
+                <g id="af-storage" color="#47ffbf">
+                  <use href="#af-server"/><use href="#af-stack" x="33" y="3"/>
+                </g>
+                <g id="af-hybrid" color="#65faff">
+                  <use href="#af-server"/>
+                  <use href="#af-cpu" transform="translate(18 9) scale(.84)"/>
+                  <use href="#af-stack" transform="translate(57 9) scale(.84)"/>
+                </g>
+              </defs>
+            </svg>
+            <div class="architecture-workloads">
+              <span class="architecture-layer-title">虚拟机</span>
+              <div class="architecture-vms architecture-vms-base">
+                <span class="architecture-vm">VM<svg class="architecture-disk" viewBox="0 0 48 54"><use href="#af-platter" y="24"/><use href="#af-platter" y="24"/><use href="#af-platter" y="24"/></svg></span>
+                <span class="architecture-vm">VM<svg class="architecture-disk" viewBox="0 0 48 54"><use href="#af-platter" y="24"/><use href="#af-platter" y="24"/><use href="#af-platter" y="24"/></svg></span>
+              </div>
+              <div class="architecture-vms architecture-vms-extra">
+                <span class="architecture-vm architecture-compute-first">VM<svg class="architecture-disk" viewBox="0 0 48 54"><use href="#af-platter" y="24"/><use href="#af-platter" y="24"/><use href="#af-platter" y="24"/></svg></span>
+                <span class="architecture-vm architecture-compute-second">VM<svg class="architecture-disk" viewBox="0 0 48 54"><use href="#af-platter" y="24"/><use href="#af-platter" y="24"/><use href="#af-platter" y="24"/></svg></span>
+              </div>
+            </div>
+            <div class="architecture-layer architecture-layer-compute"><span>AcroServer</span></div>
+            <div class="architecture-layer architecture-layer-storage"><span>AcroSAN</span></div>
+            <div class="architecture-hosts">
+              <div class="architecture-host-group architecture-host-storage">
+                <div class="architecture-host">
+                  <strong>存储主机</strong>
+                  <div class="architecture-host-units">
+                    <svg class="architecture-host-icon architecture-storage-unit" viewBox="0 0 112 100"><use href="#af-storage"/></svg>
+                    <svg class="architecture-host-icon architecture-storage-unit" viewBox="0 0 112 100"><use href="#af-storage"/></svg>
+                  </div>
+                </div>
+              </div>
+              <div class="architecture-host-group architecture-host-hybrid">
+                <div class="architecture-host">
+                  <strong>混合主机</strong>
+                  <div class="architecture-host-units">
+                    <svg class="architecture-host-icon" viewBox="0 0 112 100"><use href="#af-hybrid"/></svg>
+                    <svg class="architecture-host-icon" viewBox="0 0 112 100"><use href="#af-hybrid"/></svg>
+                  </div>
+                </div>
+              </div>
+              <div class="architecture-host-group architecture-host-compute">
+                <div class="architecture-host">
+                  <strong>计算主机</strong>
+                  <div class="architecture-host-units">
+                    <svg class="architecture-host-icon architecture-compute-first" viewBox="0 0 112 100"><use href="#af-compute"/></svg>
+                    <svg class="architecture-host-icon architecture-compute-second" viewBox="0 0 112 100"><use href="#af-compute"/></svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="architecture-feedback" role="status" aria-atomic="true">
+            <p class="architecture-counts" data-architecture-counts>混合主机 2 台 · 计算主机 0 台 · 存储主机 0 台</p>
+            <p class="architecture-status" data-architecture-status>初始配置由两台混合主机共同提供计算与存储。</p>
+          </div>
+          <div class="architecture-controls" data-architecture-controls hidden>
+            <p class="architecture-rule">计算主机每次加入 1 台，最多 2 台。存储主机一次加入 2 台。</p>
+            <button type="button" data-architecture-action="compute" class="architecture-primary">增加计算主机</button>
+            <button type="button" data-architecture-action="storage" class="architecture-primary">增加存储主机</button>
+            <button type="button" data-architecture-action="reset">恢复初始状态</button>
+          </div>
+          <a href="../pic/expansion.mp4" id="open-video" aria-haspopup="dialog" aria-controls="videoModal" class="architecture-video">AcroFlex架构图视频</a>
+        </section>
+        <!-- /site:architecture -->
+      </div>
+    </section>
+    <!-- 非聚合式超融合架构 结束 -->
+<!-- 比较表格 开始 -->
+    <section class="bg-white py-16 px-4">
+      <div class="max-w-7xl mx-auto">
+        <h2 id="comparison-heading" class="text-3xl font-bold text-center mb-4">AcroFlex、VMware 与其他 HCI 方案比较</h2>
+        <p id="comparison-scope" class="text-gray-700 mb-5">比较范围为企业虚拟化与存储选型。各产品的功能与授权条件依版本、套装及合约而异，评估时请以供应商的规格与报价为准。</p>
+        <div class="overflow-x-auto" role="region" aria-labelledby="comparison-heading" tabindex="0">
+          <table aria-describedby="comparison-scope" class="w-full min-w-max comparison-table bg-white shadow-lg rounded-lg">
+            <thead>
+              <tr class="bg-gray-100">
+                <th class="w-1/10">序号</th>
+                <th class="w-3/10">功能</th>
+                <th class="w-2/10">VMware</th>
+                <th class="w-2/10">其他品牌HCI</th>
+                <th class="w-2/10 highlight text-blue-600">AcroRed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-semibold text-center">1.</td>
+                <td class="font-semibold text-left">授权模式</td>
+                <td>订阅制</td>
+                <td>订阅制</td>
+                <td class="highlight text-blue-600">买断制+延保 <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">2.</td>
+                <td class="font-semibold text-left">VMware 平滑迁移</td>
+                <td>不需要</td>
+                <td>无</td>
+                <td class="highlight text-blue-600">内置 <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">3.</td>
+                <td class="font-semibold text-left">超融合架构</td>
+                <td>聚合式</td>
+                <td>聚合式</td>
+                <td class="highlight text-blue-600">非聚合式 <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+            </tbody>
+            <tbody id="comparison-details">
+              <tr>
+                <td class="font-semibold text-center">4.</td>
+                <td class="font-semibold text-left">核心架构</td>
+                <td>多个独立软件</td>
+                <td>多个独立软件</td>
+                <td class="highlight text-blue-600">单一集成OS <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">5.</td>
+                <td class="font-semibold text-left">管理平台</td>
+                <td>vCenter + 其他元件</td>
+                <td>多个管理工具</td>
+                <td class="highlight text-blue-600">单一管理界面 <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">6.</td>
+                <td class="font-semibold text-left">虚拟机级备份</td>
+                <td>需额外采购</td>
+                <td>需额外采购</td>
+                <td class="highlight text-blue-600">内置(选购) <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">7.</td>
+                <td class="font-semibold text-left">勒索病毒防护</td>
+                <td>依赖备份方案</td>
+                <td>依赖备份方案</td>
+                <td class="highlight text-blue-600">不可变快照 <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">8.</td>
+                <td class="font-semibold text-left">Virtual SAN 架构</td>
+                <td>写3</td>
+                <td>写3</td>
+                <td class="highlight text-blue-600">写2+磁盘阵列 <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">9.</td>
+                <td class="font-semibold text-left">双因素认证</td>
+                <td>需额外采购</td>
+                <td>需额外采购</td>
+                <td class="highlight text-blue-600">内置 <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">10.</td>
+                <td class="font-semibold text-left">安全网关、安全连接</td>
+                <td>需额外采购</td>
+                <td>需额外采购</td>
+                <td class="highlight text-blue-600">内置 <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">11.</td>
+                <td class="font-semibold text-left">支持Keypro</td>
+                <td>无</td>
+                <td>无</td>
+                <td class="highlight text-blue-600">内置 <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">12.</td>
+                <td class="font-semibold text-left">停电防护</td>
+                <td>无</td>
+                <td>无</td>
+                <td class="highlight text-blue-600">内置(选购) <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">13.</td>
+                <td class="font-semibold text-left">用户管理</td>
+                <td>无</td>
+                <td>无</td>
+                <td class="highlight text-blue-600">内置 <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">14.</td>
+                <td class="font-semibold text-left">VDI桌面云</td>
+                <td>需额外采购</td>
+                <td>需额外采购</td>
+                <td class="highlight text-blue-600">内置(选购) <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-center">15.</td>
+                <td class="font-semibold text-left">IDV高性能桌面云</td>
+                <td>无</td>
+                <td>无</td>
+                <td class="highlight text-blue-600">内置(选购) <i class="fas fa-thumbs-up text-blue-600 ml-2"></i></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button id="comparison-toggle" type="button" aria-controls="comparison-details" aria-expanded="false" data-collapse-label="收起完整比较" class="comparison-toggle mt-4 rounded-lg border border-acrored-blue px-4 py-2 font-semibold text-acrored-blue" hidden>展开完整比较</button>
+      </div>
+    </section>
+    <section class="py-20 px-4 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div>
+          <h2 class="text-4xl font-bold mb-8 text-acrored-blue text-center">瑞红科技的核心优势</h2>
+          <p class="text-lg mb-8 text-gray-700 leading-relaxed text-left">瑞红科技致力于以自主研发的创新技术，打造新一代企业级IT基础架构。我们以高速性能、高韧性、安全零信任、不中断运营为核心理念，提供涵盖非聚合式超融合架构、软件定义存储、离线备份与避风港存储设备的完整解决方案。</p>
+          <p class="text-lg mb-8 text-gray-700 leading-relaxed text-left">从计算、存储到备份防护，瑞红科技不仅确保数据的高性能与高可用，更通过零停机扩容、一键恢复、差异备份、不可变快照、AirGap 隔离防护等技术，协助企业有效降低成本、强化信息安全防御，并大幅提升运营韧性。瑞红科技让IT基础架构更快、更稳、更安全、更灵活。</p>
+          <ul class="space-y-6">
+            <li class="flex items-start">
+              <div class="step-number mr-4">1</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AcroFlex非聚合式超融合架构(dHCI)：弹性灵活</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">超融合混合主机：计算+存储。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">超融合计算主机：计算。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">C.</span>
+                    <span class="text-gray-700">超融合存储主机：存储。</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">2</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AcroSAN（SDN）的存储特色：高速性能 + 高韧性</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">写2技术：1份数据存放于2台主机，性能优于传统写3。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">集成RAID：支持RAID 5/6/7，加快访问并强化容错。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">C.</span>
+                    <span class="text-gray-700">磁盘容错：允许同时损坏3~7颗磁盘(优于写3技术只能同时损坏2颗)，韧性再提升。</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">3</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">零停机扩容：不中断服务</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">主机、存储空间零停机扩容：三种类型的主机和存储空间皆可零停机扩容，不会中断服务。</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">4</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">零信任安全防护：提升信息安全</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">认证：双因素认证，确保身份正确无误。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">授权：安全网关，精准管控访问。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">C.</span>
+                    <span class="text-gray-700">追踪：将事件日志上报至Syslog和SNMP服务器。</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">5</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">加密锁(KeyPro/USB Key)支持：方便热迁移和故障转移</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">加密锁绑定应用程序：虚拟机(VM)可绑定加密锁应用程序。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">无需重新插拔：热迁移或故障转移无需重新插拔。</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">6</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AcroBK(虚拟机级备份软件)的安全离线备份：不会中毒</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">AcroBK不会中毒：AcroBK运行在Linux OS，防止勒索病毒感染备份软件。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">备份数据不会中毒：备份数据只有备份软件能访问，避免因外部威胁而受感染。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">C.</span>
+                    <span class="text-gray-700">不需额外的服务器：AcroBK集成于AcroFlex系统中，不需额外的服务器，可以节省成本。</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">7</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AcroBK的一键恢复+两种备份模式：恢复快速、简单</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">一键恢复：一个动作完成虚拟机恢复，快速和简单。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">全系统备份模式：备份虚拟机的状态和磁盘数据，可恢复到备份时的状态。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">C.</span>
+                    <span class="text-gray-700">数据备份模式：仅备份虚拟机的磁盘数据。</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">8</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">AcroBK的差异备份：节省网络资源和延长磁盘寿命</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">大幅节省资源：仅备份文件差异部份和新增文件，大幅节省资源和缩短备份时间。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">降低带宽使用、延长磁盘寿命：尤其适合备份虚拟机的数据。</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">9</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">备份存储设备的核心优势</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">严密权限管理：仅被授权的用户可访问，降低信息安全风险。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">块级快照保护：备份存储设备具备块级快照保护，并以只读方式读取，确保数据完整性。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">C.</span>
+                    <span class="text-gray-700">不可变快照：快照数据于不可变期间内不可删除，防止恶意破坏。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">D.</span>
+                    <span class="text-gray-700">审计和合规性：将事件日志上报至Syslog和SNMP服务器，协助制作信息安全审计报表，符合法规要求。</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <div class="step-number mr-4">10</div>
+              <div>
+                <h4 class="text-lg font-semibold mb-1 text-acrored-blue">避风港存储设备的核心优势</h4>
+                <ul class="space-y-2 mt-2">
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">A.</span>
+                    <span class="text-gray-700">严密权限管理：仅被授权的用户可访问，降低信息安全风险。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">B.</span>
+                    <span class="text-gray-700">块级快照保护：备份存储设备具备块级快照保护，并以只读方式读取，确保数据完整性。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">C.</span>
+                    <span class="text-gray-700">不可变快照：快照数据于不可变期间内不可删除，防止恶意破坏。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">D.</span>
+                    <span class="text-gray-700">审计和合规性：将事件日志上报至Syslog和SNMP服务器，协助制作信息安全审计报表，符合法规要求。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">E.</span>
+                    <span class="text-gray-700">目标端读取设计：由目标端主动读取源端数据，不在源端留存记录，实现安全隔离，降低风险。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">F.</span>
+                    <span class="text-gray-700">AirGap等级隔离防护：即使在备份期间内也全面阻断外部连接，并支持定时网络管理。</span>
+                  </li>
+                  <li class="flex items-start">
+                    <span class="text-acrored-blue font-semibold mr-2">G.</span>
+                    <span class="text-gray-700">异地差异备份与加密：支持差异备份机制，并在异地备份过程中启用端到端加密，确保数据的高度安全性。</span>
+                  </li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section-bg py-20 px-4">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-bold text-acrored-blue mb-6">具竞争力的买断制+延保</h2>
+          <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">瑞红科技产品坚持采用买断制，并提供优惠的延保政策，让客户能以经济的价格长期使用瑞红科技的一系列产品。</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8 text-center">
+          <div class="feature-card px-4 py-3 text-center text-balance">
+            <img src="pic/partner-pricing.svg" alt="" width="256" height="256" loading="lazy" class="product-card-icon mx-auto">
+            <h3 class="text-xl font-semibold mb-4 text-acrored-blue">具竞争力的计费原则</h3>
+            <p class="text-gray-700 leading-relaxed">以处理器数量为计费原则，并且不限制用户存储使用量。</p>
+          </div>
+          <div class="feature-card px-4 py-3 text-center text-balance">
+            <img src="pic/home-upgrade.svg" alt="" width="256" height="256" loading="lazy" class="product-card-icon mx-auto">
+            <h3 class="text-xl font-semibold mb-4 text-acrored-blue">简易的授权升级</h3>
+            <p class="text-gray-700 leading-relaxed">用户告知新的授权需求后，直接远程升级授权。</p>
+          </div>
+          <div class="feature-card px-4 py-3 text-center text-balance">
+            <img src="pic/home-procurement.svg" alt="" width="256" height="256" loading="lazy" class="product-card-icon mx-auto">
+            <h3 class="text-xl font-semibold mb-4 text-acrored-blue">一站式采购</h3>
+            <p class="text-gray-700 leading-relaxed">瑞红科技提供完整的超融合解决方案，一次完成所有采购。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- 买断制 结束 -->
+
+    <section class="py-16 px-4">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-10">瑞红科技适用场景</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="feature-card px-4 py-3 text-center text-balance">
+            <img src="pic/home-health.svg" alt="" width="256" height="256" loading="lazy" class="product-card-icon mx-auto">
+            <h4 class="text-xl font-semibold mb-2">政府/医疗</h4>
+            <p class="text-left leading-relaxed">提供符合 HIPAA、FISMA 等法规的解决方案，并支持 Zero Trust 安全架构。内置的灾难恢复与不可变快照功能，确保敏感数据的安全与业务连续性。</p>
+          </div>
+          <div class="feature-card px-4 py-3 text-center text-balance">
+            <img src="pic/home-education.svg" alt="" width="256" height="256" loading="lazy" class="product-card-icon mx-auto">
+            <h4 class="text-xl font-semibold mb-2">研究/教育</h4>
+            <p class="text-left leading-relaxed">支持建立独立的虚拟数据中心并能弹性回收资源。强大的 GPU 虚拟化功能，可将昂贵的 GPU 资源分享给多个研究项目，满足 AI/ML 等高性能计算需求。</p>
+          </div>
+          <div class="feature-card px-4 py-3 text-center text-balance">
+            <img src="pic/home-msp.svg" alt="" width="256" height="256" loading="lazy" class="product-card-icon mx-auto">
+            <h4 class="text-xl font-semibold mb-2">企业/云服务商 (MSP)</h4>
+            <p class="text-left leading-relaxed">强大的多租户功能，可通过 API 进行自动化部署与管理。支持白牌定制，协助 MSP 打造自有品牌的云端服务，并提供按用量计费的依据。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero-gradient text-white py-20">
+      <div class="max-w-4xl mx-auto text-center px-4">
+        <h2 class="text-4xl font-bold mb-6">准备好体验最新的非聚合式基础架构了吗？</h2>
+        <p class="text-xl mb-12 leading-relaxed">立即联系瑞红科技，我们将为您提供专业咨询与实施服务。</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#contact" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
+            <img src="../pic/contact.svg" alt="" width="44" height="44" class="action-icon">
+            联系我们
+          </a>
+          <a href="get_spec.html" class="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white hover:text-acrored-blue transition-colors text-lg inline-flex items-center justify-center">
+            <img src="../pic/technical-info.svg" alt="" width="44" height="44" class="action-icon">
+            索取技术资料
+          </a>
+        </div>
+      </div>
+    </section>
+  <section id="contact" class="py-20 px-4 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-acrored-blue mb-6">联系我们</h2>
+        <p class="text-xl text-gray-600 leading-relaxed">填写表单后可打开邮件草稿，请从您的邮件客户端发送。</p>
+        <p class="mt-3 text-gray-700">也可直接来信 <a href="mailto:sales@acrored.com" class="text-acrored-blue underline">sales@acrored.com</a>。</p>
+      </div>
+      <form id="contactForm" data-subject-template="{company}的联系信息和需求" data-requirements-label="客户需求" data-message-label="补充说明" class="bg-gray-50 p-8 rounded-2xl shadow-xl">
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label for="company" class="block text-sm font-medium text-gray-700 mb-2">客户名称</label>
+            <input type="text" id="company" name="company" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="contact-person" class="block text-sm font-medium text-gray-700 mb-2">联系人</label>
+            <input type="text" id="contact-person" name="contact" autocomplete="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">联系电话</label>
+            <input type="tel" id="phone" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="mobile" class="block text-sm font-medium text-gray-700 mb-2">手机</label>
+            <input type="tel" id="mobile" name="mobile" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="email" class="block text-sm font-medium text-gray-700 mb-2">电子邮件</label>
+          <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 mb-2">客户需求 (可多选)</label>
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="主机云(虚拟机)" class="mr-2">
+              主机云(虚拟机)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="桌面云(虚拟桌面)" class="mr-2">
+              桌面云(虚拟桌面)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="智能桌面云(3D绘图虚拟桌面，可离线运行)" class="mr-2">
+              智能桌面云(3D绘图虚拟桌面，可离线运行)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="虚拟机级备份" class="mr-2">
+              虚拟机级备份
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="iSCSI存储设备" class="mr-2">
+              iSCSI存储设备
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="NAS存储设备" class="mr-2">
+              NAS存储设备
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="避风港存储设备" class="mr-2">
+              避风港存储设备
+            </label>
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="message" class="block text-sm font-medium text-gray-700 mb-2">请留言</label>
+          <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent resize-vertical" placeholder="请补充其他要求..."></textarea>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="bg-acrored-blue text-white font-bold px-8 py-4 rounded-lg hover:bg-acrored-light-blue transition-colors">打开邮件草稿</button>
+        </div>
+      </form>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <div>
+                <p>公司地址：桃园市芦竹区南崁路一段99号11楼之3</p>
+                <p class="footer-phones">
+          <span>公司电话：<a href="tel:+88633527678">886-3-3527678</a></span>
+          <span>服务专线：<a href="tel:+88633526659">886-3-3526659</a></span>
+        </p>
+      </div>
+      <p>&copy; 2007-2027 瑞红科技 | 版权所有</p>
+    </div>
+  </footer>
+
+  <dialog id="videoModal" aria-labelledby="video-title" class="rounded-xl bg-slate-900 p-4 text-white">
+    <div class="flex items-center justify-between gap-3 pb-3">
+      <h2 id="video-title" class="font-semibold">AcroFlex 非聚合式超融合架构</h2>
+      <form method="dialog"><button type="submit" class="rounded border border-white px-3 py-2" autofocus>关闭视频</button></form>
+    </div>
+    <video id="modalVideo" data-src="../pic/expansion.mp4" controls preload="none" playsinline poster="../pic/expansion.png"></video>
+  </dialog>
+
+</body>
+</html>

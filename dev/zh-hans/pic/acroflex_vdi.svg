@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-weight="600" role="img" aria-labelledby="title desc">
+<title id="title">AcroFlex 桌面云（VDI）移动办公架构图</title>
+<desc id="desc">AcroVDI 是 AcroServer 的桌面云选购功能。云桌面与云主机（虚拟机）在数据中心的 AcroCube 超融合主机上运行。用户可通过 AcroViewer 软件或 AcroTC 瘦客户机连接，数据集中存放于机房。</desc>
+<defs>
+  <linearGradient id="af-metal">
+    <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
+    <stop offset=".19" stop-color="#445973"/><stop offset=".8" stop-color="#172537"/>
+    <stop offset=".85" stop-color="#546984"/><stop offset="1" stop-color="#091323"/>
+  </linearGradient>
+  <linearGradient id="af-lid" x2=".3" y2="1">
+    <stop stop-color="#a7c3de"/><stop offset=".3" stop-color="#435c77"/>
+    <stop offset=".7" stop-color="#192e46"/><stop offset="1" stop-color="#66829c"/>
+  </linearGradient>
+  <linearGradient id="af-glass" x2=".2" y2="1">
+    <stop stop-color="#d6fcff"/><stop offset=".33" stop-color="#4cacfa"/>
+    <stop offset=".65" stop-color="#097dd6"/><stop offset="1" stop-color="#47faff"/>
+  </linearGradient>
+  <linearGradient id="af-drive">
+    <stop stop-color="#a2ffeb"/><stop offset=".24" stop-color="#38d3ac"/>
+    <stop offset=".7" stop-color="#08665e"/><stop offset="1" stop-color="#48f9bf"/>
+  </linearGradient>
+  <g id="af-bay">
+    <rect width="68" height="15" rx="4" fill="#061322" stroke="#8498ab"/>
+    <rect x="2" y="2" width="64" height="11" rx="3" fill="url(#af-lid)"/>
+    <path d="M9 7.5h16" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
+    <circle cx="51" cy="7.5" r="2" fill="currentColor"/>
+    <circle cx="59" cy="7.5" r="2" fill="currentColor"/>
+  </g>
+  <g id="af-server">
+    <path d="M7 48L22 36H99Q106 36 106 44V78Q106 82 102 85L89 94H12Q5 94 5 87V55Z" fill="url(#af-metal)" stroke="#69849e"/>
+    <path d="M6 52L21 37Q23 35 29 35H99Q106 35 103 40L91 52Z" fill="url(#af-lid)" stroke="#c0dbed"/>
+    <path d="M13 50L25 38H99L88 50Z" fill="#102535" stroke="currentColor" stroke-width="1.6"/>
+    <rect x="5" y="51" width="86" height="43" rx="7" fill="url(#af-metal)" stroke="#94abc4"/>
+    <use href="#af-bay" x="13" y="56"/><use href="#af-bay" x="13" y="74"/>
+    <path d="M95 61l8-7m-8 15 8-7m-8 15 8-7" stroke="#061222" stroke-width="3"/>
+  </g>
+  <g id="af-cpu">
+    <path d="M10 0v44M17 0v44M24 0v44M31 0v44M-2 11h45M-2 18h45M-2 25h45M-2 32h45"
+      stroke="#b6f8ff" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="3" y="7" width="35" height="33" rx="4" fill="#094980" stroke="#36dfff"/>
+    <rect x="3" y="4" width="35" height="33" rx="4" fill="url(#af-glass)" stroke="#c8feff"/>
+    <rect x="7" y="8" width="27" height="25" rx="3" fill="#082d56" stroke="#81faff"/>
+    <text x="20.5" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#e7ffff">CPU</text>
+  </g>
+  <g id="af-stack" stroke="#8dffdb">
+    <path d="M0 8V36a23 7 0 0 0 46 0V8" fill="url(#af-drive)"/>
+    <path d="M0 17a23 7 0 0 0 46 0M0 26a23 7 0 0 0 46 0" fill="none" stroke-width="2"/>
+    <ellipse cx="23" cy="8" rx="23" ry="7" fill="url(#af-lid)" stroke="#caffef"/>
+  </g>
+  <g id="af-hybrid" color="#65faff">
+    <use href="#af-server"/>
+    <use href="#af-cpu" transform="translate(18 9) scale(.84)"/>
+    <use href="#af-stack" transform="translate(57 9) scale(.84)"/>
+  </g>
+
+  <linearGradient id="platform" x2="0" y2="1"><stop stop-color="#246aae"/><stop offset="1" stop-color="#123766"/></linearGradient>
+  <g id="net">
+    <path d="M-77 28C-128 28 -124 -29 -75 -28C-62 -65 -10 -63 8 -41C40 -68 81 -47 82 -21C127 -17 124 28 78 28Z" fill="url(#platform)" stroke="#60d9ff" stroke-width="3"/>
+  </g>
+
+  <g id="screen">
+    <rect x="-66" y="0" width="132" height="80" rx="9" fill="url(#af-metal)" stroke="#a5c5df" stroke-width="2"/>
+    <rect x="-59" y="7" width="118" height="63" rx="5" fill="url(#platform)" stroke="#46c6ff" stroke-width="2"/>
+    <path d="M-10 80H10L13 91H34V96H-34V91H-13Z" fill="url(#af-lid)" stroke="#b4daf6"/>
+    <circle cx="0" cy="75" r="2" fill="#5effcd"/>
+  </g>
+  <g id="lock">
+    <path d="M-11 0V-7A11 11 0 0 1 11 -7V0" fill="none" stroke="#79f3d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="-18" y="-2" width="36" height="25" rx="5" fill="url(#af-drive)" stroke="#79f3d2" stroke-width="2"/>
+    <path d="M0 7V14" fill="none" stroke="#0b2742" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g id="cloud-vm" stroke-linejoin="round">
+    <path d="M-51 78L0 55 51 78 0 104Z" fill="#0d4a51" stroke="#4bbcae" stroke-width="2"/>
+    <path d="M-51 70L0 47 51 70 0 96Z" fill="#166c70" stroke="#6ce9d8" stroke-width="2"/>
+    <path d="M-40 28L0 9 40 28 0 47Z" fill="url(#af-glass)" stroke="#befeff" stroke-width="2"/>
+    <path d="M-40 28L0 47V86L-40 66Z" fill="#13507d" stroke="#70dfff" stroke-width="2"/>
+    <path d="M40 28L0 47V86L40 66Z" fill="#086961" stroke="#80f9d0" stroke-width="2"/>
+    <rect x="-30" y="40" width="60" height="34" rx="7" fill="#092840" stroke="#8effdb" stroke-width="2"/>
+    <text x="0" y="65" font-size="24" fill="#e2fff6">VM</text>
+  </g>
+</defs>
+<text x="720" y="54" font-size="36" fill="#edf7ff">AcroFlex 桌面云（VDI）移动办公架构图</text>
+<text x="1250" y="49" font-size="18" fill="#9bd4ff">瑞红科技股份有限公司</text>
+<text x="720" y="106" font-size="27" fill="#9bd4ff">AcroVDI 桌面云  ·  AcroServer 选购功能</text><g transform="translate(170 128)"><rect x="-100" y="0" width="200" height="150" rx="16" fill="#10233b" stroke="#508ccc" stroke-width="2"/><use href="#screen" x="0" y="12"/><path d="M-22 60L-4 43L9 56L18 47L32 63" fill="none" stroke="#9bd4ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="0" y="135" font-size="24" fill="#9bd4ff">云桌面</text><path d="M0 150V175" fill="none" stroke="#9bd4ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(390 128)"><rect x="-100" y="0" width="200" height="150" rx="16" fill="#10233b" stroke="#508ccc" stroke-width="2"/><use href="#screen" x="0" y="12"/><path d="M-22 60L-4 43L9 56L18 47L32 63" fill="none" stroke="#9bd4ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="0" y="135" font-size="24" fill="#9bd4ff">云桌面</text><path d="M0 150V175" fill="none" stroke="#9bd4ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(610 128)"><rect x="-100" y="0" width="200" height="150" rx="16" fill="#10233b" stroke="#508ccc" stroke-width="2"/><use href="#screen" x="0" y="12"/><path d="M-22 60L-4 43L9 56L18 47L32 63" fill="none" stroke="#9bd4ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="0" y="135" font-size="24" fill="#9bd4ff">云桌面</text><path d="M0 150V175" fill="none" stroke="#9bd4ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(830 128)"><rect x="-100" y="0" width="200" height="150" rx="16" fill="#10233b" stroke="#408879" stroke-width="2"/><use href="#cloud-vm"/><text x="0" y="135" font-size="24" fill="#79f3d2">云主机（VM）</text><path d="M0 150V175" fill="none" stroke="#79f3d2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(1050 128)"><rect x="-100" y="0" width="200" height="150" rx="16" fill="#10233b" stroke="#408879" stroke-width="2"/><use href="#cloud-vm"/><text x="0" y="135" font-size="24" fill="#79f3d2">云主机（VM）</text><path d="M0 150V175" fill="none" stroke="#79f3d2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g transform="translate(1270 128)"><rect x="-100" y="0" width="200" height="150" rx="16" fill="#10233b" stroke="#408879" stroke-width="2"/><use href="#cloud-vm"/><text x="0" y="135" font-size="24" fill="#79f3d2">云主机（VM）</text><path d="M0 150V175" fill="none" stroke="#79f3d2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>
+<rect x="64" y="302" width="1312" height="58" rx="16" fill="url(#platform)" stroke="#69dfff" stroke-width="2"/><text x="720" y="341" font-size="30" fill="#edf7ff">AcroServer（Hypervisor）　＋　AcroSAN（SDN）</text><path d="M530 361V391M910 361V391M530 425H910M720 425V511" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(530 374)"><use href="#af-hybrid" x="-55" y="-9"/><text x="0" y="114" font-size="22" fill="#edf7ff">AcroCube 超融合主机</text></g>
+<g transform="translate(910 374)"><use href="#af-hybrid" x="-55" y="-9"/><text x="0" y="114" font-size="22" fill="#edf7ff">AcroCube 超融合主机</text></g>
+<g transform="translate(245 414)"><use href="#lock" x="0" y="0"/><text x="0" y="66" font-size="23" fill="#79f3d2">所有数据都锁在机房内</text></g>
+<g transform="translate(1195 414)"><path d="M-36 0H-15L-6 -19L7 19L18 0H36" fill="none" stroke="#79f3d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="0" y="66" font-size="23" fill="#79f3d2">HA 永不停机服务</text></g>
+<rect x="240" y="512" width="960" height="56" rx="16" fill="#163963" stroke="#508cc3" stroke-width="2"/><text x="720" y="549" font-size="26" fill="#9bd4ff">跨境、跨组织可于单一平台作业</text><path d="M720 568V590M176 590H1264" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(176 617)"><path d="M0 -27V0" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-126" y="0" width="252" height="179" rx="16" fill="#10233b" stroke="#527fb0" stroke-width="2"/><use href="#screen" x="0" y="13"/><text x="0" y="61" font-size="18" fill="#edf7ff">AcroViewer</text><text x="0" y="137" font-size="23" fill="#9bd4ff">老旧电脑</text><text x="0" y="164" font-size="19" fill="#edf7ff">老旧电脑性能升级</text></g>
+<g transform="translate(448 617)"><path d="M0 -27V0" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-126" y="0" width="252" height="179" rx="16" fill="#10233b" stroke="#527fb0" stroke-width="2"/><use href="#screen" x="0" y="13"/><text x="0" y="61" font-size="21" fill="#edf7ff">AcroTC</text><text x="0" y="137" font-size="23" fill="#9bd4ff">瘦客户机</text><text x="0" y="164" font-size="19" fill="#edf7ff">新进员工 1 分钟内可使用</text></g>
+<g transform="translate(720 617)"><path d="M0 -27V0" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-126" y="0" width="252" height="179" rx="16" fill="#10233b" stroke="#348980" stroke-width="2"/><use href="#screen" x="0" y="13"/><use href="#lock" x="0" y="48"/><text x="0" y="137" font-size="23" fill="#79f3d2">日本</text><text x="0" y="164" font-size="19" fill="#edf7ff">帐号密码登录</text></g>
+<g transform="translate(992 617)"><path d="M0 -27V0" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-126" y="0" width="252" height="179" rx="16" fill="#10233b" stroke="#348980" stroke-width="2"/><use href="#screen" x="0" y="13"/><use href="#lock" x="0" y="48"/><text x="0" y="137" font-size="23" fill="#79f3d2">美国</text><text x="0" y="164" font-size="19" fill="#edf7ff">帐号密码登录</text></g>
+<g transform="translate(1264 617)"><path d="M0 -27V0" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="-126" y="0" width="252" height="179" rx="16" fill="#10233b" stroke="#348980" stroke-width="2"/><use href="#screen" x="0" y="13"/><use href="#lock" x="0" y="48"/><text x="0" y="137" font-size="23" fill="#79f3d2">台湾</text><text x="0" y="164" font-size="19" fill="#edf7ff">帐号密码登录</text></g>
+<path d="M55 815H1385" fill="none" stroke="#345276" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="260" y="872" font-size="25" fill="#9bd4ff">数据集中于机房</text>
+<text x="720" y="872" font-size="25" fill="#79f3d2">高可用性（HA）</text>
+<text x="1180" y="872" font-size="25" fill="#9bd4ff">跨境移动办公</text>
+</svg>

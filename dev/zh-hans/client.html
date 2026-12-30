@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>终端设备 | 瑞红科技 | 瘦客户机等轻量级终端设备</title>
+  <meta name="description" content="瑞红科技 AcroFlex 非聚合式超融合虚拟化平台，代替VMware的新选择。">
+  <meta name="keywords" content="代替,replace,alternative,VMware,vSphere,vSAN,集群存储,软件定义存储,SDS,Software Defined Storage,超融合,HCI,Hyper-Converged Infrastructure,非聚合式,Disaggregated,dHCI,虚拟机,VM,Virtual Machine,虚拟桌面,Virtual Desktop,vdi,idv,3D绘图,渲染,GPU,vGPU,计算主机,混合主机,存储主机,computing node,hybrid node,storage node,云基础设施,cloud,云主机,云桌面,快照,snapshot,备份,backup,避风港,Air Gap,离线式备份,停电防护,边缘计算,edge computing,人工智能,AI,瘦客户机,Thin Client,工控,存储设备,Storage,iSCSI,NAS,samba,HA,高可用性,不可变快照,immutable snapshot,USB passthrough,Keypro">
+  <meta property="og:title" content="终端设备解决方案 | 瑞红科技">
+  <meta property="og:description" content="瑞红科技 AcroFlex 非聚合式超融合虚拟化平台，代替VMware的新选择">
+  <meta property="og:type" content="website">
+  <script src="https://cdn.tailwindcss.com/"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'acrored-blue': '#1e3a8a',
+            'acrored-light-blue': '#3b82f6',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/css/home.css">
+  <link rel="stylesheet" href="../assets/css/cloud-computing.css">
+  <script src="../assets/js/cloud-computing.js" defer></script>
+  <!-- site:assets -->
+  <link rel="canonical" href="https://www.acrored.com/zh-hans/client.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.acrored.com/client.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.acrored.com/zh-hans/client.html">
+  <link rel="alternate" hreflang="en" href="https://www.acrored.com/en/client.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.acrored.com/client.html">
+  <link rel="stylesheet" href="../assets/css/navigation.css">
+  <link rel="stylesheet" href="../assets/css/languages.css">
+  <link rel="stylesheet" href="../assets/css/site-theme.css">
+  <script src="../assets/js/visit-tracking.js" defer></script>
+  <script src="../assets/js/navigation.js" defer></script>
+  <script type="module" src="../assets/js/inquiry.js"></script>
+  <!-- /site:assets -->
+</head>
+<body class="site-theme bg-gray-50 text-gray-800">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html" aria-label="瑞红科技首页">
+        <span class="site-brand-zh" lang="zh-Hans">瑞红科技</span>
+        <span class="site-brand-en" lang="en">AcroRed Technologies, Inc.</span>
+      </a>
+      <button id="nav-toggle" class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>菜单</button>
+      <nav id="site-nav" class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+                <a href="news.html">最新动态</a>
+                <details class="site-nav-disclosure">
+          <summary>产品</summary>
+          <div class="site-nav-panel">
+                        <div class="site-nav-category">
+              <a href="cloud_computing.html">云计算</a>
+                                          <a class="site-nav-subitem" href="cloud_computing.html#host-cloud">超融合主机云</a>
+                            <a class="site-nav-subitem" href="cloud_computing.html#smart-desktop-cloud">超融合智能桌面云</a>
+                            <a class="site-nav-subitem" href="cloud_computing.html#desktop-cloud">超融合桌面云</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="cloud_storage.html">云存储</a>
+                                          <a class="site-nav-subitem" href="cloud_storage.html#iscsi">iSCSI存储设备</a>
+                            <a class="site-nav-subitem" href="cloud_storage.html#nas">NAS存储设备</a>
+                            <a class="site-nav-subitem" href="cloud_storage.html#airgap">避风港存储设备</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="edge_computing.html">边缘计算</a>
+                                          <a class="site-nav-subitem" href="edge_computing.html#smart-office-workstation">智能办公工作站</a>
+                            <a class="site-nav-subitem" href="edge_computing.html#smart-graphics-workstation">智能3D绘图工作站</a>
+                            <a class="site-nav-subitem" href="edge_computing.html#smart-industrial-workstation">智能工控工作站</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="client.html" aria-current="page">终端设备</a>
+                                          <a class="site-nav-subitem" href="client.html#acroviewer">虚拟桌面连接软件(免费)</a>
+                            <a class="site-nav-subitem" href="client.html#office-thin-client">办公型瘦客户机</a>
+                            <a class="site-nav-subitem" href="client.html#professional-thin-client">3D绘图型瘦客户机</a>
+                            <a class="site-nav-subitem" href="client.html#industrial-thin-client">工控型瘦客户机</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="backup.html">数据保护</a>
+                                          <a class="site-nav-subitem" href="backup.html#snapshot">快照和定时快照</a>
+                            <a class="site-nav-subitem" href="backup.html#backup">备份和定时备份</a>
+                                        </div>
+                      </div>
+        </details>
+                <details class="site-nav-disclosure">
+          <summary>解决方案</summary>
+          <div class="site-nav-panel">
+            <a href="info_security.html">信息安全解决方案</a>
+          </div>
+        </details>
+        <a href="seeking_distributors.html">招募经销商</a>
+                <div class="nav-language-group">
+                    <a href="about_acrored.html">关于我们</a>
+                    <details class="language-picker">
+            <summary>简体中文</summary>
+            <ul>
+              <li><a href="../client.html" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></li>
+              <li><span lang="zh-Hans" aria-current="true">简体中文</span></li>
+            </ul>
+          </details>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="pt-10 pb-20 px-4 bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-10">
+          <h1 class="text-3xl sm:text-5xl font-bold mb-5 text-acrored-blue">终端设备</h1>
+          <p class="text-lg sm:text-xl text-gray-700 max-w-4xl mx-auto leading-relaxed">AcroTC 是瑞红科技的硬件瘦客户机（Thin Client），提供 x86 与 ARM 版本。搭配超融合智能桌面云和边缘计算工作站，可提供高性能、高安全性的虚拟桌面解决方案。</p>
+        </div>
+        <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+          <a class="cloud-card feature-card text-center text-balance" href="#acroviewer">
+            <img class="product-card-icon mx-auto" width="256" height="256" src="pic/client-viewer.svg" alt="">
+            <h2 class="sm:min-h-[3.5em]">AcroViewer <br>虚拟桌面连接软件 <span>免费</span></h2>
+            <p>免费的 Thin Client 软件。Windows 安装版可连接云主机与云桌面，也支持 Linux 与浏览器平台。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="cloud-card feature-card text-center text-balance" href="#office-thin-client">
+            <img class="product-card-icon mx-auto" width="256" height="256" src="pic/client-office.svg" alt="">
+            <h2 class="sm:min-h-[3.5em]">办公型瘦客户机 <span>ARM</span></h2>
+            <p>采用低功耗 ARM 处理器，响应快、占用桌面空间小，适合使用 Office、编写代码和操作 ERP 系统。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="cloud-card feature-card text-center text-balance" href="#professional-thin-client">
+            <img class="product-card-icon mx-auto" width="256" height="256" src="pic/client-graphics.svg" alt="">
+            <h2 class="sm:min-h-[3.5em]">3D绘图型瘦客户机 <span>x86</span></h2>
+            <p>采用高性能 x86 处理器，适合图像编辑、3D 绘图与渲染、音视频剪辑，也能满足 Office 办公、编程和使用 ERP 系统的需求。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="cloud-card feature-card text-center text-balance" href="#industrial-thin-client">
+            <img class="product-card-icon mx-auto" width="256" height="256" src="pic/client-industrial.svg" alt="">
+            <h2 class="sm:min-h-[3.5em]">工控型瘦客户机 <span>无风扇</span></h2>
+            <p>采用无风扇设计，防尘、耐油污、耐高温，适合在工厂车间使用。</p>
+            <span class="cloud-more">查看方案 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="acroviewer" class="cloud-solution section-bg">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2 class="text-balance">AcroViewer <wbr><b class="whitespace-nowrap">虚拟桌面连接软件</b> <span>免费</span></h2>
+            <p class="text-lg text-gray-700 leading-relaxed">AcroViewer 是免费的 Thin Client 软件，安装于 Windows 操作系统后即可连接云主机与云桌面。另支持 Linux 与浏览器平台。无论是桌上型电脑、笔记本电脑、Chromebook、平板电脑或智能型手机，皆可轻松连接、快速使用。</p>
+          </div>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/acroviewer.svg" data-title="AcroViewer 虚拟桌面连接架构图" aria-haspopup="dialog">
+              <img src="pic/acroviewer.svg" width="1440" height="920" alt="AcroViewer 可从 Windows、Linux 或浏览器连接 AcroFlex 主机云与桌面云" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看 AcroViewer 架构图</span>
+            </a>
+            <a class="cloud-preview" href="../pic/acroviewer.mp4" data-title="AcroViewer 操作演示" aria-haspopup="dialog">
+              <span><b aria-hidden="true">▶</b>AcroViewer 操作演示视频</span>
+            </a>
+          </div>
+        </div>
+        <ol class="cloud-features break-words">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">支持三大平台</h3>
+              <p class="text-gray-700 mb-3">AcroViewer同时支持Windows平台、Linux平台与浏览器(Browser)平台，满足不同应用场景：</p>
+              <dl class="text-gray-700">
+                <dt class="mt-3 font-semibold text-blue-600">Windows 安装版</dt>
+                <dd>支持Windows XP、7、10、11 等版本，提供稳定、高效的虚拟桌面体验。</dd>
+                <dt class="mt-3 font-semibold text-blue-600">Linux平台</dt>
+                <dd>支持 Fedora、Ubuntu 等主流 Linux 发行版，让开源环境用户也能轻松连接。</dd>
+                <dt class="mt-3 font-semibold text-blue-600">浏览器 (Browser)平台</dt>
+                <dd>可直接通过Chrome、Firefox、Safari、Edge等主流浏览器使用，并完全兼容于iPhone、iPad、Chromebook、Android平板/手机。免安装、随开即用，提供最高便利性与可携性。</dd>
+              </dl>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">多种连接协议，灵活高效</h3>
+              <p class="text-gray-700 mb-3">AcroViewer支持Spice、RDP、HTTP/HTTPS协议，能依不同系统与网络环境提供最佳性能与安全性：</p>
+              <dl class="text-gray-700">
+                <dt class="mt-3 font-semibold text-blue-600">Spice协议</dt>
+                <dd>提供高性能图像传输与低延迟操作体验，适合需要实时响应的应用场景。</dd>
+                <dt class="mt-3 font-semibold text-blue-600">RDP协议</dt>
+                <dd>兼容性高，适用于企业、教育机构及3D绘图应用。</dd>
+                <dt class="mt-3 font-semibold text-blue-600">HTTP/HTTPS协议</dt>
+                <dd>采用标准网页通信协议，支持安全加密连接，可直接通过浏览器快速连接虚拟桌面，最适合远程与移动办公场景。</dd>
+              </dl>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">实时、流畅的操作体验</h3>
+              <p class="text-gray-700">AcroViewer采用高效传输与图像优化技术，让用户在虚拟桌面中操作应用程序、播放视频或进行多任务处理时，皆能维持顺畅稳定的性能表现，仿佛操作本机电脑般自然。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">4</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">免费下载与使用</h3>
+              <p class="text-gray-700">AcroViewer完全免费，无需任何授权或订阅费用。立即下载，体验灵活、安全、跨平台的云端虚拟桌面环境！</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="office-thin-client" class="cloud-solution bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2 class="text-balance">办公型瘦客户机</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">瑞红科技的办公型瘦客户机采用高性能 ARM 处理器，可接入瑞红科技桌面云，适用于办公室和教室。</p>
+          </div>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/arm_tc.svg" data-title="办公型瘦客户机架构图" aria-haspopup="dialog">
+              <img src="pic/arm_tc.svg" width="1440" height="920" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看办公型瘦客户机架构图</span>
+            </a>
+          </div>
+        </div>
+        <ol class="cloud-features break-words">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">高度集成</h3>
+              <p class="text-gray-700">与瑞红科技超融合桌面云集成，支持虚拟桌面开关机、快照查看与恢复、双因素认证和用户密码修改。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">省电设计</h3>
+              <p class="text-gray-700">采用低功耗处理器和元件，降低瘦客户机的能耗，节省电费支出。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">小体积</h3>
+              <p class="text-gray-700">具备小巧的体积，容易安装，不占空间。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="professional-thin-client" class="cloud-solution section-bg">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2 class="text-balance">3D绘图型瘦客户机</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">瑞红科技的 3D 绘图型瘦客户机采用高性能 x86 处理器，可接入瑞红科技桌面云，适用于图像编辑、3D 绘图与渲染、音视频剪辑。</p>
+          </div>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/tc_pro.svg" data-title="3D绘图型瘦客户机架构图" aria-haspopup="dialog">
+              <img src="pic/tc_pro.svg" width="1440" height="920" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看3D绘图型瘦客户机架构图</span>
+            </a>
+          </div>
+        </div>
+        <ol class="cloud-features break-words">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">高度集成</h3>
+              <p class="text-gray-700">与瑞红科技超融合桌面云集成，支持虚拟桌面开关机、快照查看与恢复、双因素认证和用户密码修改。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">支持双屏显示</h3>
+              <p class="text-gray-700">支持2个屏幕同时输出画面，提升用户工作效率。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">3</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">响应迅速</h3>
+                <p class="text-gray-700">采用高性能处理器，提升瘦客户机操作速度，并提升显示性能，降低画面延迟。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">4</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">小体积</h3>
+              <p class="text-gray-700">具备小巧的体积，容易安装，不占空间。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="industrial-thin-client" class="cloud-solution bg-white">
+      <div class="max-w-7xl mx-auto">
+        <div class="cloud-intro">
+          <div>
+            <h2 class="text-balance">工控型瘦客户机</h2>
+            <p class="text-lg text-gray-700 leading-relaxed">瑞红科技的工控型瘦客户机可接入瑞红科技桌面云，适合在环境恶劣的工业现场使用。</p>
+          </div>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/tc_indu.svg" data-title="工控型瘦客户机架构图" aria-haspopup="dialog">
+              <img src="pic/tc_indu.svg" width="1440" height="920" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看工控型瘦客户机架构图</span>
+            </a>
+          </div>
+        </div>
+        <ol class="cloud-features break-words">
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">1</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">高度集成</h3>
+              <p class="text-gray-700">与瑞红科技超融合桌面云集成，支持虚拟桌面开关机、快照查看与恢复、双因素认证和用户密码修改。</p>
+            </div>
+          </li>
+          <li class="flex items-start">
+            <span class="step-number mr-4" aria-hidden="true">2</span>
+            <div>
+              <h3 class="text-lg font-semibold mb-1 text-acrored-blue">环境适应性强</h3>
+              <p class="text-gray-700">采用无风扇设计，避免灰尘和油污导致瘦客户机损坏，并采用耐热型电子元件，提升瘦客户机的耐热性。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  <section class="hero-gradient text-white py-20">
+    <div class="max-w-4xl mx-auto text-center px-4">
+      <h2 class="text-4xl font-bold mb-6">您需要最新的终端设备产品吗？</h2>
+      <p class="text-xl mb-12 leading-relaxed">立即联系瑞红科技，我们将为您提供专业咨询与实施服务。</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#contact" class="bg-white text-acrored-blue font-bold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors text-lg inline-flex items-center justify-center">
+          <img class="action-icon" src="../pic/contact.svg" alt="" width="44" height="44">
+          联系我们
+        </a>
+        <a href="get_spec.html" class="bg-transparent border-2 border-white text-white font-bold px-8 py-4 rounded-lg hover:bg-white hover:text-acrored-blue transition-colors text-lg inline-flex items-center justify-center">
+          <img class="action-icon" src="../pic/technical-info.svg" alt="" width="44" height="44">
+          索取技术资料
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-20 px-4 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-acrored-blue mb-6">联系我们</h2>
+        <p class="text-xl text-gray-600 leading-relaxed">请填写以下表单，我们将尽快回复您的终端设备需求。</p>
+      </div>
+      <form id="contactForm" data-subject-template="{company}的终端设备需求" data-requirements-label="客户需求" data-message-label="补充说明" class="bg-gray-50 p-5 sm:p-8 rounded-2xl shadow-xl">
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label for="company" class="block text-sm font-medium text-gray-700 mb-2">客户名称</label>
+            <input type="text" id="company" name="company" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="contact-person" class="block text-sm font-medium text-gray-700 mb-2">联系人</label>
+            <input type="text" id="contact-person" name="contact" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">联系电话</label>
+            <input type="tel" id="phone" name="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+          <div>
+            <label for="mobile" class="block text-sm font-medium text-gray-700 mb-2">手机</label>
+            <input type="tel" id="mobile" name="mobile" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="email" class="block text-sm font-medium text-gray-700 mb-2">电子邮件</label>
+          <input type="email" id="email" name="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent">
+        </div>
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-gray-700 mb-2">客户需求 (可多选)</label>
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="主机云(虚拟机)" class="mr-2">
+              主机云(虚拟机)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="桌面云(虚拟桌面)" class="mr-2">
+              桌面云(虚拟桌面)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="智能桌面云(3D绘图虚拟桌面，可离线运行)" class="mr-2">
+              智能桌面云(3D绘图虚拟桌面，可离线运行)
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="虚拟机级备份" class="mr-2">
+              虚拟机级备份
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="iSCSI存储设备" class="mr-2">
+              iSCSI存储设备
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="NAS存储设备" class="mr-2">
+              NAS存储设备
+            </label>
+            <label class="flex items-center">
+              <input type="checkbox" name="requirements" value="避风港存储设备" class="mr-2">
+              避风港存储设备
+            </label>
+          </div>
+        </div>
+        <div class="mb-6">
+          <label for="message" class="block text-sm font-medium text-gray-700 mb-2">请留言</label>
+          <textarea id="message" name="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-acrored-blue focus:border-transparent resize-vertical" placeholder="请补充其他要求..."></textarea>
+        </div>
+        <div class="text-center">
+          <button type="submit" class="bg-acrored-blue text-white font-bold px-8 py-4 rounded-lg hover:bg-acrored-light-blue transition-colors">打开邮件草稿</button>
+        </div>
+      </form>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <div>
+                <p>公司地址：桃园市芦竹区南崁路一段99号11楼之3</p>
+                <p class="footer-phones">
+          <span>公司电话：<a href="tel:+88633527678">886-3-3527678</a></span>
+          <span>服务专线：<a href="tel:+88633526659">886-3-3526659</a></span>
+        </p>
+      </div>
+      <p>&copy; 2007-2027 瑞红科技 | 版权所有</p>
+    </div>
+  </footer>
+
+  <dialog id="cloud-media" aria-labelledby="cloud-media-title">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="cloud-media-title" class="font-semibold"></h2>
+      <form method="dialog"><button aria-label="关闭窗口" autofocus>×</button></form>
+    </div>
+    <div class="vm-viewport">
+      <img alt="" hidden>
+    </div>
+    <video controls playsinline preload="none" hidden></video>
+  </dialog>
+</body>
+</html>

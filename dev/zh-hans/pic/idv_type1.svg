@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-weight="600" role="img" aria-labelledby="title desc">
+<title id="title">智能办公工作站架构图</title>
+<desc id="desc">虚拟机数据集中存储在桌面云，智能办公工作站在本机运行虚拟机，支持日常办公。不需 3D 显卡或控制卡，本地缓存为选购。需要离线运行时，可选购本地缓存（Cache）。</desc>
+<defs>
+  <linearGradient id="af-metal">
+    <stop stop-color="#30465f"/>
+<stop offset=".08" stop-color="#90a6bf"/>
+    <stop offset=".19" stop-color="#445973"/>
+<stop offset=".8" stop-color="#172537"/>
+    <stop offset=".85" stop-color="#546984"/>
+<stop offset="1" stop-color="#091323"/>
+  </linearGradient>
+  <linearGradient id="af-lid" x2=".3" y2="1">
+    <stop stop-color="#a7c3de"/>
+<stop offset=".3" stop-color="#435c77"/>
+    <stop offset=".7" stop-color="#192e46"/>
+<stop offset="1" stop-color="#66829c"/>
+  </linearGradient>
+  <linearGradient id="af-glass" x2=".2" y2="1">
+    <stop stop-color="#d6fcff"/>
+<stop offset=".33" stop-color="#4cacfa"/>
+    <stop offset=".65" stop-color="#097dd6"/>
+<stop offset="1" stop-color="#47faff"/>
+  </linearGradient>
+  <linearGradient id="af-drive">
+    <stop stop-color="#a2ffeb"/>
+<stop offset=".24" stop-color="#38d3ac"/>
+    <stop offset=".7" stop-color="#08665e"/>
+<stop offset="1" stop-color="#48f9bf"/>
+  </linearGradient>
+  <g id="af-bay">
+    <rect width="68" height="15" rx="4" fill="#061322" stroke="#8498ab"/>
+    <rect x="2" y="2" width="64" height="11" rx="3" fill="url(#af-lid)"/>
+    <path d="M9 7.5h16" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
+    <circle cx="51" cy="7.5" r="2" fill="currentColor"/>
+    <circle cx="59" cy="7.5" r="2" fill="currentColor"/>
+  </g>
+  <g id="af-server">
+    <path d="M7 48L22 36H99Q106 36 106 44V78Q106 82 102 85L89 94H12Q5 94 5 87V55Z" fill="url(#af-metal)" stroke="#69849e"/>
+    <path d="M6 52L21 37Q23 35 29 35H99Q106 35 103 40L91 52Z" fill="url(#af-lid)" stroke="#c0dbed"/>
+    <path d="M13 50L25 38H99L88 50Z" fill="#102535" stroke="currentColor" stroke-width="1.6"/>
+    <rect x="5" y="51" width="86" height="43" rx="7" fill="url(#af-metal)" stroke="#94abc4"/>
+    <use href="#af-bay" x="13" y="56"/>
+<use href="#af-bay" x="13" y="74"/>
+    <path d="M95 61l8-7m-8 15 8-7m-8 15 8-7" stroke="#061222" stroke-width="3"/>
+  </g>
+  <g id="af-cpu">
+    <path d="M10 0v44M17 0v44M24 0v44M31 0v44M-2 11h45M-2 18h45M-2 25h45M-2 32h45"
+      stroke="#b6f8ff" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="3" y="7" width="35" height="33" rx="4" fill="#094980" stroke="#36dfff"/>
+    <rect x="3" y="4" width="35" height="33" rx="4" fill="url(#af-glass)" stroke="#c8feff"/>
+    <rect x="7" y="8" width="27" height="25" rx="3" fill="#082d56" stroke="#81faff"/>
+    <text x="20.5" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#e7ffff">CPU</text>
+  </g>
+  <g id="af-stack" stroke="#8dffdb">
+    <path d="M0 8V36a23 7 0 0 0 46 0V8" fill="url(#af-drive)"/>
+    <path d="M0 17a23 7 0 0 0 46 0M0 26a23 7 0 0 0 46 0" fill="none" stroke-width="2"/>
+    <ellipse cx="23" cy="8" rx="23" ry="7" fill="url(#af-lid)" stroke="#caffef"/>
+  </g>
+  <g id="af-storage" color="#47ffbf">
+    <use href="#af-server"/>
+<use href="#af-stack" x="33" y="3"/>
+  </g>
+  <linearGradient id="platform" x2="0" y2="1">
+<stop stop-color="#246aae"/>
+<stop offset="1" stop-color="#123766"/>
+</linearGradient>
+
+
+  <g id="screen">
+    <rect x="-66" y="0" width="132" height="80" rx="9" fill="url(#af-metal)" stroke="#a5c5df" stroke-width="2"/>
+    <rect x="-59" y="7" width="118" height="63" rx="5" fill="url(#platform)" stroke="#46c6ff" stroke-width="2"/>
+    <path d="M-10 80H10L13 91H34V96H-34V91H-13Z" fill="url(#af-lid)" stroke="#b4daf6"/>
+    <circle cx="0" cy="75" r="2" fill="#5effcd"/>
+  </g>
+</defs>
+<text x="720" y="54" font-size="37" fill="#edf7ff">智能办公工作站架构图</text>
+<text x="1245" y="50" font-size="19" fill="#9bd4ff">瑞红科技股份有限公司</text>
+<rect x="62" y="95" width="1316" height="60" rx="16" fill="url(#platform)" stroke="#67cafa" stroke-width="2"/>
+<text x="720" y="135" font-size="29" fill="#edf7ff">AcroIDV 智能桌面云  ·  集中管理</text>
+<use href="#af-storage" x="222" y="172"/>
+<text x="515" y="211" font-size="28" fill="#79f3d2">虚拟机数据</text>
+<text x="515" y="253" font-size="24" fill="#9bd4ff">集中存储在 AcroCube</text>
+<path d="M720 184V259" fill="none" stroke="#395e83" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="982" y="211" font-size="28" fill="#79f3d2">桌面设置与信息安全管控</text>
+<text x="982" y="253" font-size="24" fill="#9bd4ff">统一部署与版本更新</text>
+<path d="M720 259V313" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="62" y="313" width="1316" height="60" rx="16" fill="url(#platform)" stroke="#67cafa" stroke-width="2"/>
+<text x="720" y="353" font-size="29" fill="#edf7ff">智能办公工作站  ·  本机运行虚拟机</text>
+<g transform="translate(287 430)">
+<g transform="scale(2.92)">
+<use href="#screen" x="0" y="0"/>
+<rect x="-18" y="15" width="36" height="47" rx="3" fill="#0c2e55" stroke="#b7f5ff" stroke-width="2"/>
+<path d="M-11 25H11M-11 33H11M-11 41H6M-11 49H9" fill="none" stroke="#9bd4ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<g transform="translate(550.5 449)">
+<g transform="scale(1)">
+<path d="M0 0l34 -19.040000000000003h125v255l-34 19.040000000000003Z" fill="url(#af-lid)" stroke="#95aec8" stroke-width="2"/>
+<path d="M125 0l34 -19.040000000000003" fill="none" stroke="#c0daed" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="0" y="0" width="125" height="255" rx="6" fill="url(#af-metal)" stroke="#839cb7" stroke-width="2"/>
+<rect x="5" y="5" width="115" height="245" rx="4" fill="url(#af-lid)" stroke="#1d2d40" stroke-width="2"/>
+<g transform="translate(22 23)">
+<circle r="9" fill="#0b182b" stroke="#5cf4ff" stroke-width="2"/>
+<path d="M0 -3V-11" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<path d="M65 239V129L119 76V249H65Z" fill="#15273e" stroke="#84b6dd"/>
+<rect x="79" y="164" width="10" height="23" rx="2" fill="#051327" stroke="#94bad7" stroke-width="2"/>
+<path d="M83 168v14" fill="none" stroke="#389ff9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M84 141v9" fill="none" stroke="#9bd4ff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="91" y="232" font-size="12" fill="#edf7ff">AcroRed</text>
+</g>
+</g>
+
+<text x="418" y="761" font-size="31" fill="#79f3d2">日常办公</text>
+<text x="418" y="796" font-size="22" fill="#9bd4ff">工作站使用本机 CPU 运行虚拟机</text>
+<g transform="translate(1080 460)">
+<rect x="-290" y="-56" width="580" height="112" rx="16" fill="#10233b" stroke="#446a93" stroke-width="2"/>
+<g transform="translate(-202 0)">
+<g transform="scale(1.5)">
+<use href="#af-cpu" x="-21" y="-22"/>
+</g>
+</g>
+<text x="6" y="-4" font-size="27" fill="#edf7ff">虚拟机（VM）</text>
+<text x="7" y="32" font-size="21" fill="#9bd4ff">执行办公应用程序</text>
+<rect x="156" y="-23" width="110" height="46" rx="14" fill="#102c40" stroke="#9bd4ff" stroke-width="2"/>
+<text x="211" y="9" font-size="24" fill="#9bd4ff">本机</text>
+</g>
+<g transform="translate(1080 600)">
+<rect x="-290" y="-56" width="580" height="112" rx="16" fill="#10233b" stroke="#446a93" stroke-width="2"/>
+<g transform="translate(-202 0)">
+<rect x="-32" y="-35" width="60" height="70" rx="6" fill="#104470" stroke="#9bd4ff" stroke-width="2"/>
+<path d="M-20 -18H15M-20 -3H15M-20 12H0" fill="none" stroke="#9bd4ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M5 22L15 32 38 3" fill="none" stroke="#79f3d2" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="6" y="-4" font-size="27" fill="#edf7ff">扩展卡</text>
+<text x="7" y="32" font-size="21" fill="#9bd4ff">3D 显卡、控制卡</text>
+<rect x="156" y="-23" width="110" height="46" rx="14" fill="#102c40" stroke="#9bd4ff" stroke-width="2"/>
+<text x="211" y="9" font-size="24" fill="#9bd4ff">不需要</text>
+</g>
+<g transform="translate(1080 740)">
+<rect x="-290" y="-56" width="580" height="112" rx="16" fill="#10233b" stroke="#446a93" stroke-width="2"/>
+<g transform="translate(-202 0)">
+<g transform="translate(0 0)">
+<rect x="-49" y="-31" width="98" height="62" rx="8" fill="url(#af-metal)" stroke="#6fb8de" stroke-width="2"/>
+<rect x="-42" y="-23" width="84" height="46" rx="6" fill="#14273d" stroke="#243854" stroke-width="2"/>
+<text x="0" y="8" font-size="22" fill="#9bd4ff">缓存</text>
+<path d="M-29 34H24" fill="none" stroke="#ffcf80" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+</g>
+<text x="6" y="-4" font-size="27" fill="#edf7ff">本地缓存（Cache）</text>
+<text x="7" y="32" font-size="21" fill="#9bd4ff">依离线需求选配</text>
+<rect x="156" y="-23" width="110" height="46" rx="14" fill="#102c40" stroke="#9bd4ff" stroke-width="2"/>
+<text x="211" y="9" font-size="24" fill="#9bd4ff">选购</text>
+</g>
+<path d="M64 825H1376" fill="none" stroke="#385376" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="720" y="877" font-size="26" fill="#9bd4ff">需要离线运行时，可选购本地缓存（Cache）。</text></svg>

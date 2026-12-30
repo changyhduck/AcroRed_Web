@@ -43,17 +43,19 @@ function siteEscape(string $value): string
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-function siteLocaleTags(string $page, bool $english): string
+function siteLocaleTags(string $page, bool $english, bool $simplified = false): string
 {
-    if (siteRoutes()[$page][1] === null) return '';
     $suffix = $page === 'index.html' ? '' : $page;
     $zh = 'https://www.acrored.com/' . $suffix;
     $en = 'https://www.acrored.com/en/' . $suffix;
-    $canonical = $english ? $en : $zh;
+    $hans = 'https://www.acrored.com/zh-hans/' . $suffix;
+    $canonical = $simplified ? $hans : ($english ? $en : $zh);
+    $alternate = siteRoutes()[$page][1] === null ? '' :
+        "\n  <link rel=\"alternate\" hreflang=\"en\" href=\"$en\">";
     return <<<HTML
       <link rel="canonical" href="$canonical">
       <link rel="alternate" hreflang="zh-Hant" href="$zh">
-      <link rel="alternate" hreflang="en" href="$en">
+      <link rel="alternate" hreflang="zh-Hans" href="$hans">$alternate
       <link rel="alternate" hreflang="x-default" href="$zh">
     HTML;
 }
@@ -63,4 +65,26 @@ function renderSitePartial(string $partial, string $page, bool $english): string
     ob_start();
     require __DIR__ . '/' . $partial . '.php';
     return rtrim(ob_get_clean());
+}
+
+function languagePicker(string $page, string $locale): string
+{
+    $labels = ['zh-Hant' => '繁體中文', 'zh-Hans' => '简体中文'];
+    $prefix = $locale === 'zh-Hant' ? '' : '../';
+    $summary = $labels[$locale] ?? 'English';
+    $items = '';
+    foreach ($labels as $lang => $label) {
+        $href = $prefix . ($lang === 'zh-Hans' ? 'zh-hans/' : '') . siteEscape($page);
+        $item = $lang === $locale
+            ? '<span lang="' . $lang . '" aria-current="true">' . $label . '</span>'
+            : '<a href="' . $href . '" lang="' . $lang . '" hreflang="' . $lang . '">' . $label . '</a>';
+        $items .= "\n              <li>" . $item . '</li>';
+    }
+    return <<<HTML
+    <details class="language-picker">
+                <summary>$summary</summary>
+                <ul>$items
+                </ul>
+              </details>
+    HTML;
 }
