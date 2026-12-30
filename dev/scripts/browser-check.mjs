@@ -240,7 +240,16 @@ async function checkPages(origin) {
     assert.equal(await evaluate('location.hash'), '#acroviewer');
     assert.equal(await evaluate("document.querySelectorAll('#acroviewer .step-number').length"), 4);
     assert.equal(await evaluate("document.querySelector('#cloud-media video').hasAttribute('src')"), false);
-    await click('#acroviewer .cloud-preview');
+    await click('#acroviewer .cloud-preview[href$=".svg"]');
+    await waitFor(() => evaluate(`document.querySelector('#cloud-media[open] img')?.naturalWidth === 1440 &&
+      document.querySelector('#cloud-media img').src.endsWith('/pic/acroviewer.svg')`), 'AcroViewer diagram');
+    assert.equal(await evaluate(`['#acroviewer .cloud-preview[href$=".svg"]', '#cloud-media'].every(selector => {
+      const style = getComputedStyle(document.querySelector(selector));
+      return style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.borderWidth === '0px';
+    })`), true);
+    await click('#cloud-media button');
+    await click('#acroviewer .cloud-preview[href$=".mp4"]');
+    assert.equal(await evaluate("document.querySelector('#cloud-media video').poster"), origin + '/pic/acroviewer.png');
     assert.equal(await evaluate("document.querySelector('#cloud-media[open] video').src"), origin + '/pic/acroviewer.mp4');
     await click('#cloud-media button');
     await waitFor(() => evaluate("!document.querySelector('#cloud-media video').hasAttribute('src')"), 'AcroViewer video released');
