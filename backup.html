@@ -109,12 +109,20 @@
   <main>
     <section class="pt-10 pb-20 px-4 bg-white">
       <div class="max-w-7xl mx-auto">
-        <div class="text-center mb-10">
-          <h1 class="text-3xl sm:text-5xl font-bold mb-5 text-acrored-blue">資料保全</h1>
-          <p class="text-lg sm:text-xl text-gray-700 max-w-4xl mx-auto leading-relaxed">瑞紅科技之資料保全軟體：AcroBK，它完全整合於AcroFlex系統內，不需要額外的主機、虛擬機器和作業系統來執行備份工作。</p>
-          <a class="cloud-preview inline-block mt-6 px-6" href="pic/bk_struct.mp4" data-title="AcroBK 資料保全架構" aria-haspopup="dialog">
-            <span><b aria-hidden="true">▶</b>觀看 AcroBK 架構影片</span>
-          </a>
+        <div class="cloud-intro">
+          <div>
+            <h1 class="text-3xl sm:text-5xl font-bold mb-5 text-acrored-blue">資料保全</h1>
+            <p class="text-lg sm:text-xl text-gray-700 max-w-4xl mx-auto leading-relaxed">瑞紅科技之資料保全軟體：AcroBK，它完全整合於AcroFlex系統內，不需要額外的主機、虛擬機器和作業系統來執行備份工作。</p>
+          </div>
+          <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/bk_struct.svg" data-title="AcroBK 資料保全架構圖" aria-haspopup="dialog">
+              <img src="pic/bk_struct.svg" width="1440" height="920" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看 AcroBK 資料保全架構圖</span>
+            </a>
+            <a class="cloud-preview" href="pic/bk_struct.mp4" data-title="AcroBK 資料保全架構" aria-haspopup="dialog">
+              <span><b aria-hidden="true">▶</b>觀看 AcroBK 架構影片</span>
+            </a>
+          </div>
         </div>
         <div class="grid md:grid-cols-2 gap-6">
           <a class="cloud-card feature-card bg-gradient-to-br" href="#snapshot">
@@ -141,8 +149,11 @@
             <p class="text-lg text-gray-700 leading-relaxed">本功能整合於AcroFlex系統上，不需要任何其他設備支援，並且操作介面也完成整合於AcroFlex的AcroFlex HCI Administrator軟體上，使用者可以直接管理，不需要跳到其他管理介面。</p>
           </div>
           <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/snapshot.svg" data-title="快照與排程快照架構圖" aria-haspopup="dialog">
+              <img src="pic/snapshot.svg" width="1440" height="920" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看快照與排程快照架構圖</span>
+            </a>
             <a class="cloud-preview" href="pic/snapshot.mp4" data-title="快照和排程快照示範" aria-haspopup="dialog">
-              <img src="pic/snapshot.png" alt="" loading="lazy">
               <span><b aria-hidden="true">▶</b>播放快照和排程快照示範</span>
             </a>
           </div>
@@ -181,8 +192,11 @@
             <p class="text-lg text-gray-700 leading-relaxed">本功能整合於AcroFlex系統上，不需要任何其他設備支援，並且操作介面也完成整合於AcroFlex的AcroFlex HCI Administrator軟體上，使用者可以直接管理，不需要跳到其他管理介面。</p>
           </div>
           <div class="cloud-gallery">
+            <a class="cloud-preview" href="pic/acrobk.svg" data-title="備份與排程備份架構圖" aria-haspopup="dialog">
+              <img src="pic/acrobk.svg" width="1440" height="920" alt="" loading="lazy">
+              <span><b aria-hidden="true">⤢</b>放大查看備份與排程備份架構圖</span>
+            </a>
             <a class="cloud-preview" href="pic/acrobk.mp4" data-title="備份和排程備份示範" aria-haspopup="dialog">
-              <img src="pic/acrobk.png" alt="" loading="lazy">
               <span><b aria-hidden="true">▶</b>播放備份和排程備份示範</span>
             </a>
           </div>
@@ -341,7 +355,9 @@
       <h2 id="cloud-media-title" class="font-semibold"></h2>
       <form method="dialog"><button aria-label="關閉視窗" autofocus>×</button></form>
     </div>
-    <img alt="" hidden>
+    <div class="vm-viewport">
+      <img alt="" hidden>
+    </div>
     <video controls playsinline preload="none" hidden></video>
   </dialog>
 </body>

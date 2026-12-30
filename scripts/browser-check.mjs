@@ -168,11 +168,9 @@ async function checkPages(origin) {
         await click('#' + id + ' .cloud-preview');
         await waitFor(() => evaluate(`document.querySelector('#cloud-media[open] img')?.naturalWidth > 0 &&
           document.querySelector('#cloud-media img').src === document.querySelector('#${id} .cloud-preview').href`), id);
-        if (path === '/cloud_storage.html' || path === '/edge_computing.html') {
-          assert.equal(await evaluate("document.querySelector('#cloud-media img').naturalWidth"), 1440);
-          assert.equal(await evaluate("document.querySelector('#cloud-media img').src.endsWith('.svg')"), true);
-          assert.equal(await evaluate("getComputedStyle(document.querySelector('#cloud-media')).borderWidth"), '0px');
-        }
+        assert.equal(await evaluate("document.querySelector('#cloud-media img').naturalWidth"), 1440);
+        assert.equal(await evaluate("document.querySelector('#cloud-media img').src.endsWith('.svg')"), true);
+        assert.equal(await evaluate("getComputedStyle(document.querySelector('#cloud-media')).borderWidth"), '0px');
         await click('#cloud-media button');
         assert.equal(await evaluate("document.querySelector('#cloud-media').open"), false);
       }
@@ -234,6 +232,11 @@ async function checkPages(origin) {
     await ready('/backup.html');
     assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.cloud-card'), a => document.querySelector(a.hash).querySelectorAll('.step-number').length)"), [3, 5]);
     for (const clip of ['bk_struct', 'snapshot', 'acrobk']) {
+      const diagram = 'pic/' + clip + '.svg';
+      await click('.cloud-preview[href="' + diagram + '"]');
+      await waitFor(() => evaluate("document.querySelector('#cloud-media[open] img')?.naturalWidth === 1440 && document.querySelector('#cloud-media img').currentSrc === location.origin + '/" + diagram + "'"), diagram);
+      assert.equal(await evaluate("getComputedStyle(document.querySelector('#cloud-media')).borderWidth"), '0px');
+      await click('#cloud-media button');
       assert.equal(await evaluate("document.querySelector('#cloud-media video').hasAttribute('src')"), false);
       await click(`.cloud-preview[href="pic/${clip}.mp4"]`);
       assert.equal(await evaluate("document.querySelector('#cloud-media[open] video').src"), origin + '/pic/' + clip + '.mp4');

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-weight="600" role="img" aria-labelledby="title desc">
+<title id="title">AcroBK 快照與排程快照</title>
+<desc id="desc">全系統快照保留虛擬機器設定、CPU 暫存器、主記憶體、顯示記憶體與磁碟資料。磁碟資料從第二次快照起只記錄差異。</desc>
+<defs>
+  <linearGradient id="af-metal">
+    <stop stop-color="#30465f"/><stop offset=".08" stop-color="#90a6bf"/>
+    <stop offset=".19" stop-color="#445973"/><stop offset=".8" stop-color="#172537"/>
+    <stop offset=".85" stop-color="#546984"/><stop offset="1" stop-color="#091323"/>
+  </linearGradient>
+  <linearGradient id="af-lid" x2=".3" y2="1">
+    <stop stop-color="#a7c3de"/><stop offset=".3" stop-color="#435c77"/>
+    <stop offset=".7" stop-color="#192e46"/><stop offset="1" stop-color="#66829c"/>
+  </linearGradient>
+  <linearGradient id="af-glass" x2=".2" y2="1">
+    <stop stop-color="#d6fcff"/><stop offset=".33" stop-color="#4cacfa"/>
+    <stop offset=".65" stop-color="#097dd6"/><stop offset="1" stop-color="#47faff"/>
+  </linearGradient>
+  <linearGradient id="af-drive">
+    <stop stop-color="#a2ffeb"/><stop offset=".24" stop-color="#38d3ac"/>
+    <stop offset=".7" stop-color="#08665e"/><stop offset="1" stop-color="#48f9bf"/>
+  </linearGradient>
+  <g id="af-bay">
+    <rect width="68" height="15" rx="4" fill="#061322" stroke="#8498ab"/>
+    <rect x="2" y="2" width="64" height="11" rx="3" fill="url(#af-lid)"/>
+    <path d="M9 7.5h16" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>
+    <circle cx="51" cy="7.5" r="2" fill="currentColor"/>
+    <circle cx="59" cy="7.5" r="2" fill="currentColor"/>
+  </g>
+  <g id="af-server">
+    <path d="M7 48L22 36H99Q106 36 106 44V78Q106 82 102 85L89 94H12Q5 94 5 87V55Z" fill="url(#af-metal)" stroke="#69849e"/>
+    <path d="M6 52L21 37Q23 35 29 35H99Q106 35 103 40L91 52Z" fill="url(#af-lid)" stroke="#c0dbed"/>
+    <path d="M13 50L25 38H99L88 50Z" fill="#102535" stroke="currentColor" stroke-width="1.6"/>
+    <rect x="5" y="51" width="86" height="43" rx="7" fill="url(#af-metal)" stroke="#94abc4"/>
+    <use href="#af-bay" x="13" y="56"/><use href="#af-bay" x="13" y="74"/>
+    <path d="M95 61l8-7m-8 15 8-7m-8 15 8-7" stroke="#061222" stroke-width="3"/>
+  </g>
+  <g id="af-cpu">
+    <path d="M10 0v44M17 0v44M24 0v44M31 0v44M-2 11h45M-2 18h45M-2 25h45M-2 32h45"
+      stroke="#b6f8ff" stroke-width="3.5" stroke-linecap="round"/>
+    <rect x="3" y="7" width="35" height="33" rx="4" fill="#094980" stroke="#36dfff"/>
+    <rect x="3" y="4" width="35" height="33" rx="4" fill="url(#af-glass)" stroke="#c8feff"/>
+    <rect x="7" y="8" width="27" height="25" rx="3" fill="#082d56" stroke="#81faff"/>
+    <text x="20.5" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="12" fill="#e7ffff">CPU</text>
+  </g>
+  <g id="af-stack" stroke="#8dffdb">
+    <path d="M0 8V36a23 7 0 0 0 46 0V8" fill="url(#af-drive)"/>
+    <path d="M0 17a23 7 0 0 0 46 0M0 26a23 7 0 0 0 46 0" fill="none" stroke-width="2"/>
+    <ellipse cx="23" cy="8" rx="23" ry="7" fill="url(#af-lid)" stroke="#caffef"/>
+  </g>
+  <g id="af-storage" color="#47ffbf">
+    <use href="#af-server"/><use href="#af-stack" x="33" y="3"/>
+  </g>
+  <g id="af-hybrid" color="#65faff">
+    <use href="#af-server"/>
+    <use href="#af-cpu" transform="translate(18 9) scale(.84)"/>
+    <use href="#af-stack" transform="translate(57 9) scale(.84)"/>
+  </g>
+
+  <linearGradient id="platform" x2="0" y2="1"><stop stop-color="#246aae"/><stop offset="1" stop-color="#123766"/></linearGradient>
+
+
+
+  <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#79f3d2"/></marker>
+
+</defs>
+<text x="720" y="56" font-size="37" fill="#edf7ff">AcroBK 快照與排程快照</text>
+<text x="1245" y="50" font-size="19" fill="#9bd4ff">瑞紅科技股份有限公司</text>
+<rect x="68" y="103" width="1304" height="56" rx="16" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/><text x="720" y="140" font-size="27" fill="#edf7ff">應用程式與服務（AP）</text><rect x="68" y="175" width="1304" height="56" rx="16" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/><text x="720" y="212" font-size="27" fill="#edf7ff">作業系統（OS）</text><rect x="68" y="247" width="1304" height="204" rx="16" fill="#102741" stroke="#4379ac" stroke-width="2"/><text x="720" y="289" font-size="28" fill="#9bd4ff">虛擬機器（VM）</text><g transform="translate(296 357)"><rect x="-27" y="-27" width="54" height="54" rx="7" fill="url(#af-lid)" stroke="#9bd4ff" stroke-width="2"/><path d="M-15 -12H14M-15 0H14M-15 12H14" fill="none" stroke="#9bd4ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><text x="0" y="66" font-size="23" fill="#edf7ff">虛擬機器設定</text></g>
+<path marker-end="url(#end)" d="M296 453v53" fill="none" stroke="#79f3d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(528 357)"><use href="#af-cpu" x="-21" y="-23"/><text x="0" y="66" font-size="23" fill="#edf7ff">處理器（CPU）</text></g>
+<path marker-end="url(#end)" d="M528 453v53" fill="none" stroke="#79f3d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(760 357)"><rect x="-48" y="-20" width="96" height="36" rx="5" fill="#154a4c" stroke="#79f3d2" stroke-width="2"/><rect x="-42" y="-14" width="17" height="23" rx="3" fill="#102438" stroke="#78caba" stroke-width="2"/><rect x="-20" y="-14" width="17" height="23" rx="3" fill="#102438" stroke="#78caba" stroke-width="2"/><rect x="2" y="-14" width="17" height="23" rx="3" fill="#102438" stroke="#78caba" stroke-width="2"/><rect x="24" y="-14" width="17" height="23" rx="3" fill="#102438" stroke="#78caba" stroke-width="2"/><path d="M-40 21H-10M-4 21H41" fill="none" stroke="#ffcf80" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><text x="0" y="66" font-size="23" fill="#edf7ff">主記憶體（RAM）</text></g>
+<path marker-end="url(#end)" d="M760 453v53" fill="none" stroke="#79f3d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(992 357)"><rect x="-45" y="-26" width="90" height="52" rx="5" fill="url(#af-metal)" stroke="#9bd4ff" stroke-width="2"/><path d="M-51 -34H-46V32M-28 31H30" fill="none" stroke="#ffcf80" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle r="20" fill="#12213b" stroke="#69bdfb" stroke-width="2"/><path d="M1 -3Q-3 -15 9 -15L5 -4Z" fill="#72edff" transform="rotate(0)"/><path d="M1 -3Q-3 -15 9 -15L5 -4Z" fill="#72edff" transform="rotate(60)"/><path d="M1 -3Q-3 -15 9 -15L5 -4Z" fill="#72edff" transform="rotate(120)"/><path d="M1 -3Q-3 -15 9 -15L5 -4Z" fill="#72edff" transform="rotate(180)"/><path d="M1 -3Q-3 -15 9 -15L5 -4Z" fill="#72edff" transform="rotate(240)"/><path d="M1 -3Q-3 -15 9 -15L5 -4Z" fill="#72edff" transform="rotate(300)"/><text x="0" y="66" font-size="23" fill="#edf7ff">顯示卡（VGA）</text></g>
+<path marker-end="url(#end)" d="M992 453v53" fill="none" stroke="#79f3d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(1224 357)"><use href="#af-stack" x="-23" y="-22"/><text x="0" y="66" font-size="23" fill="#edf7ff">磁碟（HDD）</text></g>
+<path marker-end="url(#end)" d="M1224 453v53" fill="none" stroke="#79f3d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="102" y="566" font-size="24" fill="#9bd4ff">快照 01</text><rect x="186" y="522" width="220" height="70" rx="12" fill="#142d48" stroke="#446991" stroke-width="2"/><text x="296" y="566" font-size="22" fill="#ebf6ff">VM 設定</text><rect x="418" y="522" width="220" height="70" rx="12" fill="#142d48" stroke="#446991" stroke-width="2"/><text x="528" y="566" font-size="22" fill="#ebf6ff">CPU 暫存器</text><rect x="650" y="522" width="220" height="70" rx="12" fill="#142d48" stroke="#446991" stroke-width="2"/><text x="760" y="566" font-size="22" fill="#ebf6ff">RAM 資料</text><rect x="882" y="522" width="220" height="70" rx="12" fill="#142d48" stroke="#446991" stroke-width="2"/><text x="992" y="566" font-size="22" fill="#ebf6ff">VRAM 資料</text><rect x="1114" y="522" width="220" height="70" rx="12" fill="#103f42" stroke="#489f97" stroke-width="2"/><text x="1224" y="566" font-size="22" fill="#79f3d2">磁碟資料</text><text x="102" y="654" font-size="24" fill="#9bd4ff">快照 02</text><rect x="186" y="610" width="220" height="70" rx="12" fill="#142d48" stroke="#446991" stroke-width="2"/><text x="296" y="654" font-size="22" fill="#ebf6ff">VM 設定</text><rect x="418" y="610" width="220" height="70" rx="12" fill="#142d48" stroke="#446991" stroke-width="2"/><text x="528" y="654" font-size="22" fill="#ebf6ff">CPU 暫存器</text><rect x="650" y="610" width="220" height="70" rx="12" fill="#142d48" stroke="#446991" stroke-width="2"/><text x="760" y="654" font-size="22" fill="#ebf6ff">RAM 資料</text><rect x="882" y="610" width="220" height="70" rx="12" fill="#142d48" stroke="#446991" stroke-width="2"/><text x="992" y="654" font-size="22" fill="#ebf6ff">VRAM 資料</text><rect x="1114" y="610" width="220" height="70" rx="12" fill="#103f42" stroke="#489f97" stroke-width="2"/><text x="1224" y="654" font-size="22" fill="#79f3d2">磁碟差異資料</text><text x="102" y="742" font-size="24" fill="#9bd4ff">快照 03</text><rect x="186" y="698" width="220" height="70" rx="12" fill="#142d48" stroke="#446991" stroke-width="2"/><text x="296" y="742" font-size="22" fill="#ebf6ff">VM 設定</text><rect x="418" y="698" width="220" height="70" rx="12" fill="#142d48" stroke="#446991" stroke-width="2"/><text x="528" y="742" font-size="22" fill="#ebf6ff">CPU 暫存器</text><rect x="650" y="698" width="220" height="70" rx="12" fill="#142d48" stroke="#446991" stroke-width="2"/><text x="760" y="742" font-size="22" fill="#ebf6ff">RAM 資料</text><rect x="882" y="698" width="220" height="70" rx="12" fill="#142d48" stroke="#446991" stroke-width="2"/><text x="992" y="742" font-size="22" fill="#ebf6ff">VRAM 資料</text><rect x="1114" y="698" width="220" height="70" rx="12" fill="#103f42" stroke="#489f97" stroke-width="2"/><text x="1224" y="742" font-size="22" fill="#79f3d2">磁碟差異資料</text><path d="M65 810H1375" fill="none" stroke="#375574" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text x="720" y="866" font-size="25" fill="#9bd4ff">全系統快照保留虛擬機器的執行狀態。磁碟資料從第二次快照起只記錄差異。</text>
+</svg>
