@@ -308,6 +308,11 @@ async function checkPages(origin) {
     await command('Page.navigate', { url: origin + '/' });
     await ready('/');
     await checkCardMotion(11);
+    assert.equal(await evaluate("document.querySelectorAll('.feature-card img[src$=svg]').length"), 11);
+    assert.equal(await evaluate(`[...document.querySelectorAll('.feature-card')].every(card => {
+      const style = getComputedStyle(card);
+      return style.backgroundColor === 'rgba(0, 0, 0, 0)' && style.backgroundImage === 'none' && style.boxShadow === 'none';
+    })`), true);
     const homeSections = () => evaluate(`['main > section', '.step-number', '.comparison-table tbody tr',
       '#migration-dialog li', '#contactForm [name=requirements]'].map(selector => document.querySelectorAll(selector).length)`);
     const chineseHome = await homeSections();
