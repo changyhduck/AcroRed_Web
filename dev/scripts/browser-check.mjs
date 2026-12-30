@@ -104,10 +104,13 @@ async function checkPages(origin) {
   const click = selector => evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
   const checkBrand = label => waitFor(() => evaluate(`(() => {
     const header = document.querySelector('.site-header');
-    const chinese = document.querySelector('.site-brand-zh').getBoundingClientRect();
-    const english = document.querySelector('.site-brand-en').getBoundingClientRect();
-    return chinese.width > 0 && Math.abs(chinese.width - english.width) <= .35 &&
-      chinese.bottom <= english.top && chinese.height > english.height && header.scrollWidth === header.clientWidth;
+    const brand = header.querySelector('.site-brand');
+    const logo = brand.querySelector('img');
+    return logo.complete && logo.naturalWidth === 136 && logo.naturalHeight === 48 &&
+      new URL(logo.src).pathname === '/pic/acrored-wordmark.svg' &&
+      logo.alt === '瑞紅科技 AcroRed Technologies, Inc.' && !logo.translate &&
+      brand.classList.contains('notranslate') && brand.getAttribute('href') === 'index.html' &&
+      header.querySelector('nav').translate && header.scrollWidth === header.clientWidth;
   })()`), label);
   try {
     await command('Network.enable');
@@ -509,6 +512,7 @@ async function checkPages(origin) {
       const path = '/zh-hans/' + page;
       await command('Page.navigate', { url: origin + path + '?test=1' });
       await ready(path);
+      await checkBrand('fixed wordmark on ' + page);
       assert.equal(await evaluate('document.documentElement.lang'), 'zh-Hans');
       assert.equal(await evaluate("document.querySelector('.language-picker summary').textContent"), '简体中文');
       assert.equal(await evaluate("document.querySelector('.language-picker a').href"), origin + '/' + page + '?test=1');

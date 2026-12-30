@@ -2,8 +2,6 @@ const navToggle = document.getElementById('nav-toggle');
 const navigation = document.getElementById('site-nav');
 const compactLayout = window.matchMedia('(width < 64rem)');
 const disclosures = [...navigation.querySelectorAll('details')];
-const chineseBrand = document.querySelector('.site-brand-zh');
-const englishBrand = document.querySelector('.site-brand-en');
 
 // Keep the current section when changing Chinese scripts, including after in-page navigation.
 function syncLanguageLinks() {
@@ -14,19 +12,6 @@ function syncLanguageLinks() {
 }
 syncLanguageLinks();
 window.addEventListener('hashchange', syncLanguageLinks);
-
-function fitBrandWordmark() {
-  const chineseWidth = chineseBrand.getBoundingClientRect().width;
-  const englishWidth = englishBrand.getBoundingClientRect().width;
-  if (chineseWidth > 0 && englishWidth > 0 && Math.abs(chineseWidth - englishWidth) > .1) {
-    const fontSize = parseFloat(getComputedStyle(englishBrand).fontSize);
-    englishBrand.style.fontSize = `${fontSize * chineseWidth / englishWidth}px`;
-  }
-}
-
-fitBrandWordmark();
-document.fonts.ready.then(fitBrandWordmark);
-new ResizeObserver(fitBrandWordmark).observe(chineseBrand);
 
 function setMobileNavigation(open) {
   navToggle.setAttribute('aria-expanded', String(open));

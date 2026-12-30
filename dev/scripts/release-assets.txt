@@ -38,6 +38,7 @@ pic/acroflex_vdi.mp4
 pic/acroflex_vdi.png
 pic/acroflex_vdi.svg
 pic/acroflex_vm.svg
+pic/acrored-wordmark.svg
 pic/acroviewer.mp4
 pic/acroviewer.png
 pic/acroviewer.svg

@@ -9,9 +9,8 @@ $item = static function (string $href, string $label, string $page): string {
 ?>
   <header class="site-header">
     <div class="site-header-inner">
-      <a class="site-brand" href="index.html" aria-label="<?= $english ? 'AcroRed Technologies, Inc. home' : '瑞紅科技首頁' ?>">
-        <span class="site-brand-zh" lang="zh-Hant">瑞紅科技</span>
-        <span class="site-brand-en" lang="en">AcroRed Technologies, Inc.</span>
+      <a class="site-brand notranslate" translate="no" href="index.html" aria-label="<?= $english ? 'AcroRed Technologies, Inc. home' : '瑞紅科技首頁' ?>">
+        <img src="<?= $english ? '../' : '' ?>pic/acrored-wordmark.svg" width="136" height="48" alt="瑞紅科技 AcroRed Technologies, Inc.">
       </a>
       <button id="nav-toggle" class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden><?= $english ? 'Menu' : '選單' ?></button>
       <nav id="site-nav" class="site-nav" aria-label="<?= $english ? 'Main navigation' : '主要導覽' ?>">

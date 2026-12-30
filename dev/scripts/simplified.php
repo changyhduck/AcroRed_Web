@@ -22,8 +22,8 @@ function simplifiedText(string $source): string
 
 function simplifiedPage(string $html, string $page, array $assets): string
 {
-    // Preserve filenames (including Chinese PDF names), fragment IDs and URL parameters.
-    $html = preg_replace_callback('~\b(?:href|src|poster|id)="[^"]*"(*SKIP)(*F)|\p{Han}[^<>"\r\n]*~u',
+    // Skip non-translatable links and filenames, but still rebase their URLs below.
+    $html = preg_replace_callback('~(?:<a\b[^>]*\btranslate="no"[^>]*>.*?</a>|\b(?:href|src|poster|id)="[^"]*")(*SKIP)(*F)|\p{Han}[^<>"\r\n]*~us',
         static fn ($match) => simplifiedText($match[0]), $html);
     $html = preg_replace_callback('~\b(href|src|poster)="((?:assets|pic|download)/[^"]+)"~',
         static function ($match) use ($assets) {
@@ -32,6 +32,7 @@ function simplifiedPage(string $html, string $page, array $assets): string
         }, $html);
     $html = preg_replace('/^[ \t]+$/m', '', $html);
     return strtr($html, [
+        'aria-label="瑞紅科技首頁"' => 'aria-label="瑞紅科技首页"',
         ' lang="zh-Hant"' => ' lang="zh-Hans"',
         siteLocaleTags($page, false) => siteLocaleTags($page, false, true),
         simplifiedText(languagePicker($page, 'zh-Hant')) => languagePicker($page, 'zh-Hans'),

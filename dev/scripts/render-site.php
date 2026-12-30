@@ -26,6 +26,8 @@ $save = static function (string $path, string $contents) use ($root, $check, &$f
     if (file_put_contents($file, $contents) === false) $failed = true;
 };
 foreach ($manifest as $asset => $_) {
+    // All locales share the original brand artwork.
+    if ($asset === 'pic/acrored-wordmark.svg') continue;
     if (!preg_match('~^pic/[\w-]+\.svg$~D', $asset)) continue;
     $source = file_get_contents($root . '/' . $asset);
     if (!preg_match('/\p{Han}/u', $source)) continue;
