@@ -109,3 +109,5 @@ legacy.html 沿用 solution.css。legacy.js 以 data-stage 切換五種示意狀
 ## 搜尋引擎探索與語系驗證
 
 依 siteRoutes() 的既有路徑與 HTML 語系配對維護網站地圖。調整公開路徑後用 `php dev/scripts/check-seo.php --write` 更新 dev/robots.txt 與 dev/sitemap.xml。執行 `php dev/scripts/check-seo.php` 僅驗證，不寫入頁面。發布會再次驗證暫存網站。搜尋規劃見 [SEO.md](SEO.md)。
+
+平台搜尋資料集中於 `templates/platform-search.php`，只在 `render-site.php` 按語系輸出時替換 head 內的 site:search 區段。更新後執行產生器與 SEO 檢查。分頁標題亦用於訪問紀錄，新舊標題可能分開統計。

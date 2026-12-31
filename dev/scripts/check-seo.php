@@ -11,6 +11,7 @@ $base = 'https://www.acrored.com/';
 $xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
     . "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n";
 $urls = [];
+$platformTitles = $platformDescriptions = [];
 foreach (siteRoutes() as $page => [, $english]) {
     if ($page === 'coming_soon.html') continue;
     $folders = ['zh-Hant'=>'', 'zh-Hans'=>'zh-hans/'];
@@ -36,6 +37,32 @@ foreach (siteRoutes() as $page => [, $english]) {
         };
         $matches('/html/@lang', $lang);
         $matches('//link[@rel="canonical"]/@href', $url);
+        if (in_array($page, ['index.html', 'vmware.html'], true)) {
+            $title = trim($xp->evaluate('string(//head/title)'));
+            $summary = trim($xp->evaluate('string(//head/meta[@name="description"]/@content)'));
+            $matches('//head/title', $title);
+            $matches('//head/meta[@name="description"]/@content', $summary);
+            $matches('//head/meta[@property="og:title"]/@content', $title);
+            $matches('//head/meta[@property="og:description"]/@content', $summary);
+            $matches('//head/meta[@property="og:url"]/@content', $url);
+            if (isset($platformTitles[$title]) || isset($platformDescriptions[$summary])) {
+                throw new RuntimeException("重複的搜尋標題或摘要 $path");
+            }
+            $platformTitles[$title] = $platformDescriptions[$summary] = true;
+            $terms = ($page === 'vmware.html' || $lang === 'en') ? ['VMware','Hyper-V'] : ['VMware'];
+            foreach ($terms as $term) {
+                if (!str_contains($title, $term) || !str_contains($summary, $term)) {
+                    throw new RuntimeException("搜尋主題缺少 $term $path");
+                }
+            }
+            $json = $xp->query('//head/script[@type="application/ld+json"]');
+            if ($json->length !== 1) throw new RuntimeException("JSON-LD 數量異常 $path");
+            $data = json_decode($json[0]->textContent, true, 32, JSON_THROW_ON_ERROR);
+            if ($data['@type'] !== 'WebPage' || $data['name'] !== $title ||
+                $data['url'] !== $url || $data['inLanguage'] !== $lang) {
+                throw new RuntimeException("搜尋資料與頁面不符 $path");
+            }
+        }
         if (isset($urls[$url]) || $xp->query('//meta[@name="robots" and contains(@content,"noindex")]')->length) {
             throw new RuntimeException("網址重複或不應收錄 $url");
         }

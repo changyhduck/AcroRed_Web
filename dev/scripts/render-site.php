@@ -11,6 +11,7 @@ $root = dirname(__DIR__);
 require_once $root . '/templates/site.php';
 $check = ($argv[1] ?? '') === '--check';
 require_once __DIR__ . '/simplified.php';
+require_once $root . '/templates/platform-search.php';
 $manifest = array_fill_keys(file(__DIR__ . '/release-assets.txt', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES), true);
 $count = 0;
 $failed = false;
@@ -86,11 +87,11 @@ foreach (siteRoutes() as $page => [, $translation]) {
             continue;
         }
 
-        $save($path, $html);
+        $save($path, platformSearchHead($html, $path));
         if (!$english) {
             $localized = 'zh-hans/' . $page;
             if (!isset($manifest[$localized])) throw new RuntimeException("Missing simplified page: $page");
-            $save($localized, simplifiedPage($html, $page, $manifest));
+            $save($localized, platformSearchHead(simplifiedPage($html, $page, $manifest), $localized));
             $count++;
         }
         $count++;
