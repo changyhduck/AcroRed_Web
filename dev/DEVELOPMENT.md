@@ -41,7 +41,7 @@
 
 - [發布程式](scripts/publish.php) 從 siteRoutes 取得雙語頁面，另列管理頁、網站端點與 app 執行檔。公開靜態檔逐行列於 [資源清單](scripts/release-assets.txt)，路徑相對於 dev。新增、改名或移除檔案時，同步維護清單及頁面引用。影片與同名 PNG、CSS 背景及下載檔均須列入。
 - 每次先建立獨立暫存網站，檢查檔案雜湊、PHP、HTML、錨點、影片封面及背景資源。驗證失敗時維持舊版。若內容改變，舊版會移入 `.release-history/` 的時間戳記目錄，新版網站移至 `../release/public_html/`。瀏覽器測試在切換後執行，若失敗須先修正再部署。前版可供回復，確認不再需要後可自行清理。
-- 開發與發布目錄不共用執行資料。首次安裝上傳 `../release/public_html/` 的內容，並依 [單目錄設定](VISIT_SETUP.md) 初始化 log/。更新只同步 public_html，不上傳專案根目錄、備份與工具。部署時另行核對遠端舊檔，避免殘留已下架的頁面。
+- 開發與發布目錄不共用執行資料。依 [單目錄設定](VISIT_SETUP.md) 初始化本機 release/public_html/log/。發布會從舊版逐檔保留 config.php 與 index.html，驗證內容一致。其他 log/ 檔案僅保留於前版備份，不進入新版。合併上傳 public_html 內容，不刪除遠端紀錄。發布版與備份包含管理設定，勿提交 Git。部署時另行核對遠端舊檔，避免殘留已下架的頁面。
 
 1. 將網頁伺服器文件根目錄指向發布內容。拒絕直接以 HTTP 存取 `app/`（PHP 端點仍從檔案系統讀取），並從公開清單排除 `log/`、`templates/`、`scripts/`、Git 設定、Markdown 及測試或診斷檔。舊主機若有 `log/`，切換前先保留私有備份並阻擋原路徑的 HTTP 存取。[OWASP 紀錄指引](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 2. 單目錄主機不要求 .htaccess，請確認 log/ 內的 PHP 檔案由 PHP 執行。四個端點以 app/visit-mode.php 從程式所在位置解析與 index.html 同層的 log/。目錄缺失時回傳 503，不搜尋父目錄。以下外部儲存及匯入僅適用明確設定 ACRORED_DATA_DIR 且未建立 log/ 的舊站。舊站在網站與文件根目錄外建立 `ACRORED_DATA_DIR`，僅授予 PHP 執行帳號所需的讀寫權限。依 [Apache 與 Nginx 管理設定](VISIT_SETUP.md) 建立雜湊帳密、選用純檔案或 SQLite。正式站需提供 HTTPS，並確保 PHP 收到正確的 HTTPS 狀態。表單登入無須轉送 Basic Authentication。部署後驗證管理頁與匯出拒絕匿名存取、清除需要表單權杖。沒有管理憑證時，管理端點維持停用。[OWASP 授權指引](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [OWASP CSRF 指引](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)

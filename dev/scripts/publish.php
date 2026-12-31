@@ -93,9 +93,6 @@ try {
         $extra = array_diff(scandir($output), ['.', '..', 'public_html', 'private']);
         if ($extra) throw new RuntimeException('請先移出 release 根目錄的額外檔案，避免誤上傳。');
     }
-    if (file_exists($public . '/log') || is_link($public . '/log')) {
-        throw new RuntimeException('發布目錄內有 log，請先安全移出保管，避免替換帳密與紀錄。');
-    }
     foreach ($files as $name) {
         $source = $dev . '/' . $name;
         $target = $web . '/' . $name;
@@ -109,7 +106,35 @@ try {
             throw new RuntimeException("複製驗證失敗：$name");
         }
     }
+    // Only carry forward the local hosting settings, never data or sessions.
+    $log = $public . '/log';
+    $kept = [];
+    if (is_link($log) || (file_exists($log) && (!is_dir($log) || !is_readable($log)))) {
+        throw new RuntimeException('無法安全讀取發布版 log 目錄，保留原版本。');
+    }
+    foreach (['config.php', 'index.html'] as $name) {
+        $source = $log . '/' . $name;
+        if (!is_link($source) && !file_exists($source)) continue;
+        $hash = is_file($source) && !is_link($source) && is_readable($source)
+            ? hash_file('sha256', $source) : false;
+        if ($hash === false || str_replace('\\', '/', realpath($source)) !== str_replace('\\', '/', $source)) {
+            throw new RuntimeException("不可保留連結或無法讀取的 log/$name。");
+        }
+        $target = $web . '/log/' . $name;
+        if (!is_dir(dirname($target)) && !mkdir(dirname($target), 0700)) {
+            throw new RuntimeException('無法建立暫存 log 目錄。');
+        }
+        if (!copy($source, $target) || !chmod($target, 0600) || hash_file('sha256', $target) !== $hash) {
+            throw new RuntimeException("無法保留 log/$name，保留原版本。");
+        }
+        $kept[$name] = $hash;
+    }
     runCheck('scripts/check.php', '--site', $web);
+    foreach ($kept as $name => $hash) {
+        if (hash_file('sha256', "$log/$name") !== $hash) {
+            throw new RuntimeException("發布期間 log/$name 已改動，請重新發布。");
+        }
+    }
     $backup = null;
     if (is_dir($release) && inventory($stage) === inventory($release)) {
         echo "發布內容相同，保留原目錄。\n";
@@ -126,8 +151,9 @@ try {
         }
         $stage = null;
     }
-    echo "首次使用單目錄模式請依 dev/VISIT_SETUP.md 另外初始化 log。更新時請保留遠端 log。\n";
-    printf("發布驗證完成：%s，共 %d 個公開檔案。\n", $public, count($files));
+    if ($kept) echo '已保留 log/ 內的 ' . implode('、', array_keys($kept)) . "，內容驗證一致。\n";
+    if (!isset($kept['config.php'])) echo "尚無 log/config.php，首次啟用訪問管理請依 dev/VISIT_SETUP.md 初始化。\n";
+    printf("發布驗證完成：%s，共 %d 個上傳檔案。\n", $public, count($files) + count($kept));
 } catch (Throwable $error) {
     fwrite(STDERR, $error->getMessage() . "\n");
     $failed = true;

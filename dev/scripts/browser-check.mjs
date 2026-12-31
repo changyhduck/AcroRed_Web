@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -9,8 +9,9 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const site = process.argv.includes('--release') ? join(root, '..', 'release', 'public_html') : root;
+const release = process.argv.includes('--release') ? fileURLToPath(new URL('../../release/public_html', import.meta.url)) : null;
 const workspace = mkdtempSync(join(tmpdir(), 'acrored-check-'));
+const site = release ? join(workspace, 'public_html') : root;
 const php = process.env.PHP_CLI || 'php';
 const windows = process.platform === 'win32';
 const chrome = process.env.CHROME_BIN || (windows
@@ -673,6 +674,11 @@ async function checkVisitAdmin(origin, requestHeaders, env) {
 }
 
 try {
+  if (release) {
+    // Never serve or modify the local hosting credentials during automated tests.
+    cpSync(release, site, { recursive: true, filter: source => source !== join(release, 'log') });
+    assert.equal(existsSync(join(site, 'log')), false);
+  }
   const password = randomBytes(24).toString('hex');
   const hash = execFileSync(php, ['-r', 'if (!in_array("sqlite", PDO::getAvailableDrivers(), true)) { fwrite(STDERR, "pdo_sqlite is required.\n"); exit(1); } echo password_hash(trim(stream_get_contents(STDIN)), PASSWORD_DEFAULT);'], {
     input: password, encoding: 'utf8',

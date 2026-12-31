@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as tmp:
     public = root / "public_html"
     private = root / "private"
     private.mkdir()
-    shutil.copytree(repo / "release/public_html", public, ignore=shutil.ignore_patterns("pic", "download"))
+    shutil.copytree(repo / "release/public_html", public, ignore=shutil.ignore_patterns("pic", "download", "log"))
     # CGI can ignore command-line options when the query has no '='.
     (root / "php.ini").write_text('short_open_tag=0\nlog_errors=1\ndisplay_errors=0\nsession.save_path="' +
                                   root.as_posix() + '"\n', encoding="utf8")

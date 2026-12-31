@@ -7,7 +7,7 @@
 | 目錄 | 用途 |
 | --- | --- |
 | [dev/](dev/) | 維護網站、版型、文件、素材與測試的工作目錄。 |
-| [release/](release/) | 分為公開網站 public_html 和同層的私人設定 private。初次下載專案後請先產生，Git 不保存副本。 |
+| [release/](release/) | public_html 為可整批合併上傳的網站，含本機已初始化的 log/ 設定。初次下載專案後請先產生，Git 不保存副本。 |
 
 在 Codex 輸入「請使用 $acrored-release 產生並驗證發布版」，或在儲存庫根目錄執行下列命令。
 
@@ -18,7 +18,7 @@ node dev/scripts/browser-check.mjs --release
 
 程式會先核對共用版型，逐檔複製並驗證暫存網站。檔案相同時保留現有發布版，有變更時將前版保存在 `dev/.release-history/`。新素材需登記在 [發布資源清單](dev/scripts/release-assets.txt)。影片要一併登記同名 PNG 封面。新增測試頁或草稿無須加入清單。
 
-首次安裝請依[租用主機設定](dev/VISIT_SETUP.md)準備管理帳密，將 `release/public_html/` 與 `release/private/` 上傳到主機帳戶目錄下的對應位置。網站根目錄只指向 public_html，更新時僅同步 public_html。發布命令只建立本機檔案。正式環境的資料目錄、金鑰、管理權限及伺服器規則須另行設定。詳見 [發布操作](.agents/skills/acrored-release/SKILL.md) 與 [部署說明](dev/DEVELOPMENT.md#部署與資料遷移)。
+首次安裝請依[租用主機設定](dev/VISIT_SETUP.md)準備管理帳密。發布保留現有 `release/public_html/log/config.php` 和 `log/index.html`。將 `release/public_html/` 的內容合併上傳，不刪除遠端多出的檔案。若需保留不同的線上帳密，略過 log/config.php。發布命令只建立本機檔案。正式環境的資料目錄、金鑰、管理權限及伺服器規則須另行設定。詳見 [發布操作](.agents/skills/acrored-release/SKILL.md) 與 [部署說明](dev/DEVELOPMENT.md#部署與資料遷移)。
 
 ## 測試站部署
 

@@ -25,7 +25,7 @@ os.umask(0o077)
 with tempfile.TemporaryDirectory(prefix="ar-qa-") as folder, ExitStack() as stack:
     base = Path(folder)
     web = base / "httpdoc"
-    shutil.copytree(source, web, ignore=shutil.ignore_patterns("pic", "download"))
+    shutil.copytree(source, web, ignore=shutil.ignore_patterns("pic", "download", "log"))
     assert not (web / "log").exists()
     password = secrets.token_hex(20) + "'繁"
     init = ["php", "-n", str(repo / "dev/scripts/init-visit.php"), "qa", "--public-log", str(web)]
@@ -40,8 +40,6 @@ with tempfile.TemporaryDirectory(prefix="ar-qa-") as folder, ExitStack() as stac
     config = log / "config.php"
     guard = config.read_bytes().splitlines(keepends=True)[0]
     assert b"__halt_compiler" in guard and password.encode() not in config.read_bytes()
-    for name in ("config.php", "visits.php"):
-        assert name not in [p.name for p in source.rglob("*")]
     (web / "runtime.php").write_text("""<?php
     echo json_encode(array(PHP_VERSION, ini_get('open_basedir'), get_loaded_extensions(),
          @file_get_contents(dirname(dirname(__FILE__)).'/outside.txt') === false));

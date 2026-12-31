@@ -7,12 +7,11 @@
 ### 首次安裝
 
 1. 備份網站。如果遠端已有 log/，先停止寫入與公開下載，另行保管舊資料。舊 JSON、SQLite、JSONL 不能直接改名為 visits.php。請先處理既有資料，勿直接覆蓋。
-2. 在本機專案根目錄執行 `php dev/scripts/publish.php`。透過 SFTP 二進位模式，將 `release/public_html/` 的內容合併至遠端 index.html 所在目錄，包含 app/。不要上傳工具、暫存目錄、舊設定或整個儲存庫。
+2. 在本機專案根目錄執行 `php dev/scripts/publish.php`。如已有 `release/public_html/log/config.php`，發布會原樣保留，直接進入第 4 步。
 3. 在本機 PowerShell 以 PHP 8.4 以上執行下列命令。登入密碼須為 12 至 72 個 UTF-8 位元組。此步驟只建立首次上傳用的 log/，不在正式站執行。產生的 config.php 含雜湊，仍要保密。重複初始化同一路徑會拒絕覆寫。
 
 ```powershell
-$dest = Join-Path $env:LOCALAPPDATA 'AcroRed/hosted-no-htaccess'
-New-Item -ItemType Directory -Force -Path $dest | Out-Null
+$dest = (Resolve-Path 'release/public_html').Path
 $cred = Get-Credential -UserName 'admin' -Message '建立租用主機的管理帳密'
 if ($cred) {
     $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
@@ -23,14 +22,14 @@ if ($cred) {
 }
 ```
 
-4. 在遠端 index.html 旁建立普通資料夾 `log`，上傳 `log/index.html` 與 `log/config.php`。不需要任何隱藏檔案或目錄，也不必使用 .htaccess。使用二進位傳輸，保留主機的 PHP Session 設定，讓 PHP 能讀寫 log/。若已有有效的 config.php 請保留原檔。
+4. 將 `release/public_html/` 的全部內容合併上傳至遠端 index.html 所在目錄，包含 app/ 和 log/。不需要任何隱藏檔案或目錄，也不必使用 .htaccess。使用二進位傳輸，保留主機的 PHP Session 設定，讓 PHP 能讀寫 log/。若已有有效的 config.php 請保留原檔。
 5. 以 HTTPS 開啟 visit.html，登入後瀏覽首頁並重新整理管理頁。程式會自動建立 log/visits.php。確認直接請求 log/config.php 與 log/visits.php 回傳 403 或 404。若伺服器會提供 PHP 原始碼下載，立即停用並請主機商修正。不要在 log/ 內放置設定或紀錄的備份副本。
 
 ### 運作與更新
 
 四個入口由 app/visit-mode.php 共用模式判斷。未指定 ACRORED_DATA_DIR 就使用 log/，即使目錄不存在也不回退。存在 log/ 時優先使用它，缺設定時停止服務，不改讀其他資料。config.php 和 visits.php 第一行會終止直接 PHP 請求，後續資料以檔案方式讀取，不作為 PHP 程式載入。visits.php 自動建立，每行一筆 JSON，讀寫使用檔案鎖，清除只移除資料列。顯示最近 250 筆，匯出包含全部紀錄。IP 查詢另見 [IP 查詢說明](ip_location.md)。
 
-日後只合併更新公開檔案，**排除遠端 log/，勿使用刪除遠端額外檔案的同步模式**。更新前備份 log/ 至受保護的離線位置。資料夾若放入本機發布目錄，發布工具會停止以免遺失資料。既有使用外部目錄的站台保留相容性，不需要在單目錄主機執行下方舊版設定。
+每次重建保留本機 log/config.php 與 log/index.html，不帶入訪問紀錄、工作階段或匯出檔。更新前備份遠端 log/，整批合併上傳時不要刪除遠端額外檔案。若遠端已改密碼，先同步本機設定或略過 log/config.php，否則會套用本機設定。既有使用外部目錄的站台保留相容性，不需要在單目錄主機執行下方舊版設定。
 
 PHP 5.2 已停止安全維護，應規劃升級。[PHP 官方版本狀態](https://www.php.net/eol.php)
 

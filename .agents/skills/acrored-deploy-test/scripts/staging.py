@@ -29,6 +29,9 @@ def inventory():
             raise SystemExit(f"Unexpected symlink: {name}")
         if path.is_dir():
             continue
+        # Preserve the staging host's own log directory and credentials.
+        if name in {"log/config.php", "log/index.html"}:
+            continue
         if not path.is_file() or not (name in assets or re.fullmatch(
             r"(?:en/)?[a-z_]+\.html|(?:app/)?[a-z_-]+\.php", name
         )):
