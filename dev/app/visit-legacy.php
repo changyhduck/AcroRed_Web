@@ -29,15 +29,25 @@ function legacyInput($fields, $key)
 function legacyDirectory()
 {
     if (!function_exists('json_decode') || !function_exists('json_encode')) legacyStop(503, '需要 PHP JSON 擴充。');
+    if (VISIT_HOSTED) {
+        $dir = VISIT_LOG_DIR;
+        if (is_link($dir) || !is_dir($dir)) {
+            legacyStop(503, '請在 index.html 所在目錄建立 log/，並放入 config.php。');
+        }
+        if (!is_writable($dir)) legacyStop(503, '請允許 PHP 讀寫 log/ 目錄。');
+        if (is_link($dir.'/config.php') || !is_file($dir.'/config.php')) {
+            legacyStop(503, '請上傳首次安裝的 log/config.php。');
+        }
+        if (@file_get_contents($dir.'/config.php', false, null, 0, strlen(VISIT_GUARD)) !== VISIT_GUARD) {
+            legacyStop(503, '無法讀取 log/config.php 或格式錯誤，請檢查權限並使用二進位模式上傳。');
+        }
+        return $dir;
+    }
     $root = !empty($_SERVER['DOCUMENT_ROOT']) ? realpath($_SERVER['DOCUMENT_ROOT']) : false;
     $path = getenv('ACRORED_DATA_DIR');
-    if ($path === false && $root) {
-        $parent = dirname($root);
-        $path = @is_dir($parent.'/acrored-private') ? $parent.'/acrored-private' : $parent.'/private';
-    }
     $dir = $path ? @realpath($path) : false;
     if (!$root || !$dir || !is_dir($dir) || !is_writable($dir)) {
-        legacyStop(503, '請確認網站根目錄同層的 private 目錄存在，並允許 PHP 讀寫。');
+        legacyStop(503, '請確認指定的 ACRORED_DATA_DIR 可讀寫，或取消此設定以使用 log/。');
     }
     $dir = str_replace('\\', '/', $dir);
     foreach (array($root, dirname(dirname(__FILE__))) as $public) {
@@ -53,16 +63,28 @@ function legacyDirectory()
 
 function legacyLog($lock)
 {
-    $path = legacyDirectory().'/visits.jsonl';
+    $path = legacyDirectory().(VISIT_HOSTED ? '/visits.php' : '/visits.jsonl');
     if (is_link($path) || (file_exists($path) && !is_file($path))) legacyStop(503, '訪問紀錄路徑無效。');
+    if (VISIT_HOSTED && !file_exists($path)) $lock = LOCK_EX;
     $fp = @fopen($path, 'a+b');
     if (!$fp || !flock($fp, $lock) || !rewind($fp)) legacyStop(503, '無法開啟或鎖定訪問紀錄。');
+    if (VISIT_HOSTED) {
+        // Only the exclusive writer initializes the file. Never parse or append
+        // to an existing file unless the non-executable prefix matches exactly.
+        $prefix = fgets($fp, strlen(VISIT_GUARD)+1);
+        if ($prefix === false && feof($fp) && ftell($fp) === 0) {
+            if ($lock === LOCK_EX && (fwrite($fp, VISIT_GUARD) !== strlen(VISIT_GUARD) || !fflush($fp))) {
+                legacyStop(503, '無法建立紀錄保護標頭。');
+            }
+        } elseif ($prefix !== VISIT_GUARD) legacyStop(503, '紀錄保護標頭錯誤。');
+    }
     return $fp;
 }
 
 function legacyCollect()
 {
     header('Cache-Control: no-store');
+    if (!function_exists('filter_var')) legacyStop(503, '需要 PHP Filter。');
     if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
         header('Allow: GET');
         legacyStop(405, 'Only GET allowed');
@@ -77,6 +99,7 @@ function legacyCollect()
         'domain'=>($domain && $domain !== $ip) ? $domain : '', 'title'=>$title));
     if (!$json) legacyStop(503, '無法編碼紀錄。');
     $fp = legacyLog(LOCK_EX);
+    if (VISIT_HOSTED) $json = str_replace('<', '\\u003c', $json);
     $line = $json."\n";
     if (fseek($fp, 0, SEEK_END) !== 0 || ($offset = ftell($fp)) === false) legacyStop(503, '無法寫入紀錄。');
     if (fwrite($fp, $line) !== strlen($line) || !fflush($fp)) {
@@ -161,30 +184,37 @@ function legacyAdmin($interactive)
         legacyStop(503, '需要 PHP Hash、SHA-256 及 Session。');
     }
     $dir = legacyDirectory();
-    $file = $dir.'/visit-admin.json';
+    $file = $dir.(VISIT_HOSTED ? '/config.php' : '/visit-admin.json');
     if (is_link($file) || !is_file($file)) legacyStop(503, '找不到管理帳密設定。');
     if (getenv('ACRORED_ADMIN_USER') !== false || getenv('ACRORED_ADMIN_PASSWORD_HASH') !== false) {
-        legacyStop(503, '相容模式僅接受 private/visit-admin.json，請先確認主機帳密設定。');
+        legacyStop(503, '相容模式僅接受檔案帳密，請先確認主機帳密設定。');
     }
-    $cfg = json_decode(@file_get_contents($file), true);
+    $raw = @file_get_contents($file);
+    if (VISIT_HOSTED) {
+        if (strpos((string)$raw, VISIT_GUARD) !== 0) legacyStop(503, '管理設定保護標頭錯誤。');
+        $raw = substr($raw, strlen(VISIT_GUARD));
+    }
+    $cfg = json_decode($raw, true);
     if (!is_array($cfg) || !isset($cfg['username'], $cfg['hash'], $cfg['pbkdf2_sha256_600000']) ||
         !is_string($cfg['username']) || $cfg['username']==='' || !is_string($cfg['hash']) ||
         strlen($cfg['hash'])<60 || !is_string($cfg['pbkdf2_sha256_600000']) || !preg_match('/^[a-f0-9]{64}$/D', $cfg['pbkdf2_sha256_600000'])) {
-        legacyStop(503, '請更新 private/visit-admin.json 為雙版本管理設定。');
+        legacyStop(503, '請更新管理設定檔 為雙版本管理設定。');
     }
-    // Keep old PHP sessions separate from other sites. Accept only signed session IDs.
-    $sessions = $dir.'/sessions';
-    if (is_link($sessions) || (!is_dir($sessions) && !@mkdir($sessions, 0700) && !is_dir($sessions))) legacyStop(503, '無法建立工作階段目錄。');
+    // Hosted sessions use the provider's configured session storage.
+    if (!VISIT_HOSTED) {
+        $sessions = $dir.'/sessions';
+        if (is_link($sessions) || (!is_dir($sessions) && !@mkdir($sessions, 0700) && !is_dir($sessions))) legacyStop(503, '無法建立工作階段目錄。');
+        ini_set('session.save_handler', 'files');
+        session_save_path($sessions);
+    }
     ini_set('session.use_trans_sid', '0');
     ini_set('session.use_only_cookies', '1');
     ini_set('session.use_cookies', '0');
-    ini_set('session.save_handler', 'files');
-    session_save_path($sessions);
-    session_name('ACROREDLEGACY');
+    session_name(VISIT_HOSTED ? 'ACROREDHOST' : 'ACROREDLEGACY');
     session_cache_limiter('');
-    if (ini_get('session.use_trans_sid') || ini_get('session.use_cookies') || !ini_get('session.use_only_cookies') || session_save_path() !== $sessions) legacyStop(503, '請檢查 Session 設定。');
+    if (ini_get('session.use_trans_sid') || ini_get('session.use_cookies') || !ini_get('session.use_only_cookies') || (!VISIT_HOSTED && session_save_path() !== $sessions)) legacyStop(503, '請檢查 Session 設定。');
     $key = hash_hmac('sha256', $cfg['username'], $cfg['pbkdf2_sha256_600000']);
-    $cookie = legacyInput($_COOKIE, 'ACROREDLEGACY');
+    $cookie = legacyInput($_COOKIE, session_name());
     if (preg_match('/^([A-Za-z0-9,-]{16,128})[.]([a-f0-9]{64})$/D', $cookie, $m) &&
         legacyEqual(hash_hmac('sha256', 'sid:'.$m[1], $key), $m[2])) session_id($m[1]);
     if (!session_start()) legacyStop(503, '無法啟動工作階段。');
@@ -199,7 +229,7 @@ function legacyAdmin($interactive)
         if (legacyInput($_POST, 'action')==='logout') {
             $_SESSION = array();
             session_destroy();
-            header('Set-Cookie: ACROREDLEGACY=; Max-Age=0; Path=/; Secure; HttpOnly; SameSite=Strict');
+            header('Set-Cookie: '.session_name().'=; Max-Age=0; Path=/; Secure; HttpOnly; SameSite=Strict');
             header('Location: visit.php?login=1', true, 303);
             exit;
         }
@@ -217,7 +247,7 @@ function legacyAdmin($interactive)
     } else $_SESSION['seen'] = $now;
     $id = session_id();
     $_SESSION['csrf'] = hash_hmac('sha256', 'csrf:'.$id, $key);
-    header('Set-Cookie: ACROREDLEGACY='.$id.'.'.hash_hmac('sha256', 'sid:'.$id, $key).'; Path=/; Secure; HttpOnly; SameSite=Strict');
+    header('Set-Cookie: '.session_name().'='.$id.'.'.hash_hmac('sha256', 'sid:'.$id, $key).'; Path=/; Secure; HttpOnly; SameSite=Strict');
     session_write_close();
     if ($redirect) {
         header('Location: visit.php?login=1', true, 303);
@@ -248,7 +278,7 @@ function legacyClear()
     legacyCheckToken();
     if (legacyInput($_POST, 'confirm')!=='1') legacyStop(403, 'Confirmation required');
     $fp = legacyLog(LOCK_EX);
-    if (!ftruncate($fp, 0) || !fflush($fp)) legacyStop(503, '無法清除紀錄。');
+    if (!ftruncate($fp, VISIT_HOSTED ? strlen(VISIT_GUARD) : 0) || !fflush($fp)) legacyStop(503, '無法清除紀錄。');
     fclose($fp);
     if (legacyInput($_POST, 'return')==='visit') header('Location: visit.php?login=1', true, 303);
     else {

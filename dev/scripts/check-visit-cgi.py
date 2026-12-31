@@ -28,6 +28,7 @@ with tempfile.TemporaryDirectory() as tmp:
     env.update(PHPRC=str(root), PHP_INI_SCAN_DIR=str(root / "no-ini"))
     subprocess.run([cli, "-n", str(repo / "dev/scripts/init-visit.php"), "qa", "--credentials-only"],
                    input=password.encode(), check=True, env=dict(env, ACRORED_DATA_DIR=str(private)))
+    env["ACRORED_DATA_DIR"] = str(private)
     log = private / "visits.jsonl"
     login = "visit.php?login=1"
     download = "visit_log_download.php?download=1"

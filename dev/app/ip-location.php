@@ -62,15 +62,27 @@ function ipLocationFetch($ip, $key)
     return $status === 200 && is_string($body) ? json_decode($body, true) : false;
 }
 
-function ipLocationResponse($input)
+function ipLocationKind($ip)
 {
-    $ip = is_string($input) ? trim($input, " \t\n\r") : '';
     if ($ip === '' || strlen($ip) > 45 || !preg_match('/^[0-9a-fA-F:.]+$/D', $ip) ||
         (strpos($ip, '.') !== false && preg_match('/(?:^|[.:])0[0-9]+(?:\.|$)/D', $ip)) ||
         !filter_var($ip, FILTER_VALIDATE_IP)) {
-        return array('success'=>false, 'error'=>$ip === '' ? '請提供 IP 地址參數 (ip)' : '無效的 IP 地址格式');
+        return 'invalid';
     }
     if (!ipLocationPublic($ip) || (defined('FILTER_FLAG_GLOBAL_RANGE') && !filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_GLOBAL_RANGE))) {
+        return 'local';
+    }
+    return 'public';
+}
+
+function ipLocationResponse($input)
+{
+    $ip = is_string($input) ? trim($input, " \t\n\r") : '';
+    $kind = ipLocationKind($ip);
+    if ($kind === 'invalid') {
+        return array('success'=>false, 'error'=>$ip === '' ? '請提供 IP 地址參數 (ip)' : '無效的 IP 地址格式');
+    }
+    if ($kind === 'local') {
         return array('success'=>true, 'ip'=>$ip, 'country'=>'本地網路', 'city'=>'本地網路', 'region'=>'本地網路');
     }
     $key = trim((string)getenv('IP2LOCATION_API_KEY'));

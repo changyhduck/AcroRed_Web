@@ -5,13 +5,6 @@ declare(strict_types=1);
 function visitDataDirectory(): string
 {
     $configured = getenv('ACRORED_DATA_DIR');
-    // Shared hosting can provide a private sibling of public_html without setting env vars.
-    $docRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '';
-    if ($configured === false && !empty($_SERVER['DOCUMENT_ROOT']) && $docRoot !== '') {
-        // Preserve existing installations even when the host already provides private/.
-        $legacy = dirname($docRoot) . '/acrored-private';
-        $configured = is_dir($legacy) ? $legacy : dirname($docRoot) . '/private';
-    }
     $directory = $configured === false || $configured === '' ? false : realpath($configured);
     if ($directory === false || !is_dir($directory) || !is_writable($directory)) {
         throw new RuntimeException('ACRORED_DATA_DIR must be an existing writable directory.');

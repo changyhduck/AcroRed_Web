@@ -38,3 +38,24 @@ th, td { padding: .65rem .8rem; text-align: left; border-bottom: 1px solid #2947
 th { background: #19416a; position: sticky; top: 0; white-space: nowrap; }
 td:first-child { white-space: nowrap; }
 td:last-child { min-width: 15rem; overflow-wrap: anywhere; }
+
+.geo-tools:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: 1rem; }
+.geo-tools small { width: 100%; color: #c1d6ed; }
+.geo-tools button, [data-geo-ip] { padding: .35rem .7rem; font-size: .9rem; }
+[data-geo-ip] { background: #133b58; color: #9ce5ff; white-space: nowrap; }
+button:disabled { cursor: wait; opacity: .7; }
+.geo-country, .geo-region, .geo-city { color: #a8eadd; min-width: 6rem; }
+.geo-country { min-width: 8rem; }
+td { overflow-wrap: anywhere; }
+td:nth-child(2) { min-width: 10rem; font-variant-numeric: tabular-nums; }
+td:nth-child(6) { min-width: 8rem; }
+@media (max-width: 760px) {
+  .table-wrap { max-height: 68vh; }
+  table, tbody { display: block; background: transparent; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody tr { display: block; padding: .6rem .9rem; margin-bottom: .75rem; background: #0b2038; border: 1px solid #294764; border-radius: .65rem; }
+  tbody tr td[data-label] { display: grid; grid-template-columns: 5rem minmax(0, 1fr); padding: .3rem 0; border: 0; min-width: 0; align-items: center; }
+  td::before { content: attr(data-label); color: #98b8d7; font-size: .875rem; }
+  td button { justify-self: start; }
+  .geo-country span { grid-column: 2; }
+}

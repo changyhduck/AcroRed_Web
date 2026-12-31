@@ -561,6 +561,18 @@ async function checkPages(origin, testPassword) {
       }
     }
     if (testPassword && new URL(origin).hostname === '127.0.0.1') {
+      await command('Page.enable');
+      await command('Page.addScriptToEvaluateOnNewDocument', { source: `
+        const realFetch = window.fetch;
+        window.geoCalls = [];
+        window.fetch = async (url, options) => {
+          if (!url.startsWith('ip_location.php?')) return realFetch(url, options);
+          const ip = new URL(url, location.href).searchParams.get('ip');
+          geoCalls.push(ip);
+          if (ip === '1.1.1.1' && geoCalls.filter(value => value === ip).length === 1) return new Response('', {status: 503});
+          return Response.json({success: true, ip, country: 'Country', region: 'Region', city: '<b>City</b>'});
+        };
+      ` });
       for (const width of [1280, 360]) {
         await command('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: width < 600 });
         await command('Page.navigate', { url: origin + '/visit.html' });
@@ -570,10 +582,23 @@ async function checkPages(origin, testPassword) {
           document.querySelector('[name=password]').value = ${JSON.stringify(testPassword)};
           document.querySelector('.login form').requestSubmit()`);
         await waitFor(() => evaluate("!!document.querySelector('button[value=logout]')"), 'signed in');
+        await waitFor(() => evaluate("document.querySelector('.geo-tools')?.hidden === false"), 'IP lookup controls');
+        assert.equal(await evaluate("document.documentElement.scrollWidth <= innerWidth"), true);
+        assert.equal(await evaluate("document.querySelector('tbody').textContent.includes('本地網路')"), true);
+        assert.deepEqual(await evaluate('window.geoCalls'), []);
+        await click('[data-geo-ip="8.8.8.8"]');
+        await waitFor(() => evaluate("document.querySelectorAll('[data-geo-ip][hidden]').length === 2"), 'duplicate IP');
+        assert.deepEqual(await evaluate(`Array.from(document.querySelector('[data-geo-ip="8.8.8.8"]').closest('tr').cells)
+          .slice(2, 5).map(cell => cell.innerText.trim())`), ['Country', 'Region', '<b>City</b>']);
+        await click('#geo-all');
+        await waitFor(() => evaluate("document.querySelector('#geo-status').textContent.includes('失敗')"), 'lookup error');
+        await click('#geo-all');
+        await waitFor(() => evaluate("document.querySelector('#geo-all').hidden"), 'retry');
+        assert.deepEqual(await evaluate('window.geoCalls'), ['8.8.8.8', '1.1.1.1', '1.1.1.1']);
         await click('button[value=logout]');
         await waitFor(() => evaluate("!!document.querySelector('.login') && !document.querySelector('table')"), 'signed out');
       }
-      console.log('Browser: desktop and mobile visit.html login and logout passed.');
+      console.log('Browser: desktop and mobile visit.html login, IP location, retry and logout passed.');
     }
     console.log('Browser: verified Simplified Chinese navigation and metadata for', pages.length, 'pages.');
     console.log('Browser: bilingual architecture, independent actions, reset, reduction of motion and video entry passed.');
@@ -670,7 +695,7 @@ try {
   mkdirSync(current);
   const resolveData = (env) => execFileSync(php, ['-r',
     '$_SERVER["DOCUMENT_ROOT"] = $argv[1]; require "app/visit-store.php"; echo visitDataDirectory();', docRoot,
-  ], { cwd: site, env, encoding: 'utf8' });
+  ], { cwd: site, env, encoding: 'utf8', stdio: 'pipe' });
   const autoEnv = { ...privateEnv };
   delete autoEnv.ACRORED_DATA_DIR;
   // Windows PHP expands short names in TEMP while Node may preserve them.
@@ -678,13 +703,18 @@ try {
     const { dev, ino } = statSync(path, { bigint: true });
     return [dev, ino];
   };
-  assert.deepEqual(directoryId(resolveData(autoEnv)), directoryId(current));
+  assert.throws(() => resolveData(autoEnv), error => /ACRORED_DATA_DIR/.test(error.stdout + error.stderr));
   execFileSync(php, ['scripts/init-visit.php', 'qa', '--credentials-only'], {
     cwd: root, env: { ...autoEnv, ACRORED_DATA_DIR: current }, input: password,
   });
   assert.deepEqual(readdirSync(current), ['visit-admin.json']);
   mkdirSync(legacy);
-  assert.deepEqual(directoryId(resolveData(autoEnv)), directoryId(legacy));
+  assert.throws(() => resolveData(autoEnv), error => /ACRORED_DATA_DIR/.test(error.stdout + error.stderr));
+  const missingLog = execFileSync(php, ['-r',
+    'define("ACRORED_VISIT_ENTRY", true); require "app/visit-mode.php"; require "app/visit-legacy.php"; legacyDirectory();',
+  ], {cwd: site, env: autoEnv, encoding: 'utf8'});
+  assert.match(missingLog, /index[.]html.*log\//);
+  console.log('PHP: no implicit parent directory when ./log is missing.');
   assert.deepEqual(directoryId(resolveData(privateEnv)), directoryId(workspace));
   const isolated = await startSite(privateEnv);
   assert.equal((await fetch(isolated + loginPath)).status, 503);
@@ -743,7 +773,10 @@ try {
     assert.equal((await fetch(csv, { headers })).status, 401);
   }
   console.log('Session login, initialization, IP restriction, CSRF, CSV and logout passed.');
-  await checkPages(origin, password);
+  // Synthetic file-store rows only. Public lookups are intercepted in Chrome.
+  writeFileSync(log, ['8.8.8.8', '8.8.8.8', '192.168.95.121', '1.1.1.1'].map(ip =>
+    JSON.stringify({ ip, time: '2026-01-01 00:00:00', title: 'QA geo', domain: '' }) + '\n').join(''));
+  await checkPages(fileSite, password);
 } finally {
   for (const child of childProcesses.reverse()) {
     if (!child.pid || child.exitCode !== null) continue;

@@ -16,6 +16,7 @@ assets/js/home.js
 assets/js/inquiry.js
 assets/js/navigation.js
 assets/js/visit-tracking.js
+assets/js/visit-location.js
 download/瑞紅科技_替代 VMware 的新選擇.pdf
 pic/about-backup.svg
 pic/about-client.svg

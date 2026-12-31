@@ -22,7 +22,7 @@ function releaseFiles(): array
     $files = [
         'visit.html', 'visit.php', 'visit_log_download.php', 'clear_logs.php',
         'data_collection.php', 'ip_location.php', 'ipl.php',
-        'app/visit-legacy.php', 'app/modern-visit.php', 'app/modern-clear_logs.php',
+        'app/visit-mode.php', 'app/visit-legacy.php', 'app/modern-visit.php', 'app/modern-clear_logs.php',
         'app/modern-data_collection.php', 'app/modern-visit_log_download.php',
         'app/ip-location.php', 'app/visit-admin.php', 'app/visit-store.php',
     ];
@@ -93,12 +93,8 @@ try {
         $extra = array_diff(scandir($output), ['.', '..', 'public_html', 'private']);
         if ($extra) throw new RuntimeException('請先移出 release 根目錄的額外檔案，避免誤上傳。');
     }
-    $secretDir = $split ? $private : $stage . '/private';
-    if (!is_dir($secretDir) && !mkdir($secretDir, 0700)) throw new RuntimeException('無法建立 private。');
-    $admin = $secretDir . '/visit-admin.json';
-    if (array_diff(scandir($secretDir), ['.', '..', 'visit-admin.json'])
-        || is_link($admin) || (file_exists($admin) && !is_file($admin))) {
-        throw new RuntimeException('private 僅允許管理設定檔，請先將其他檔案安全移出。');
+    if (file_exists($public . '/log') || is_link($public . '/log')) {
+        throw new RuntimeException('發布目錄內有 log，請先安全移出保管，避免替換帳密與紀錄。');
     }
     foreach ($files as $name) {
         $source = $dev . '/' . $name;
@@ -130,10 +126,7 @@ try {
         }
         $stage = null;
     }
-    if (!is_file($private . '/visit-admin.json')) echo "首次啟用訪問管理前，請依 dev/VISIT_SETUP.md 設定 private/visit-admin.json。\n";
-    elseif (!isset(json_decode(file_get_contents($private . '/visit-admin.json'), true)['pbkdf2_sha256_600000'])) {
-        echo "現有管理設定僅支援新版 PHP。部署至 5.2.17 前請依 dev/VISIT_SETUP.md 更新。\n";
-    }
+    echo "首次使用單目錄模式請依 dev/VISIT_SETUP.md 另外初始化 log。更新時請保留遠端 log。\n";
     printf("發布驗證完成：%s，共 %d 個公開檔案。\n", $public, count($files));
 } catch (Throwable $error) {
     fwrite(STDERR, $error->getMessage() . "\n");
