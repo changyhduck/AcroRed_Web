@@ -57,7 +57,7 @@ foreach (siteRoutes() as $page => [, $translation]) {
         if (str_contains($html, 'data-subject-template=')) {
             $assets[] = '  <script type="module" src="' . $prefix . 'assets/js/inquiry.js"></script>';
         }
-        if ($page === 'index.html') {
+        if (in_array($page, ['index.html', 'vmware.html'], true)) {
             $assets[] = '  <link rel="stylesheet" href="' . $prefix . 'assets/css/architecture.css">';
             $assets[] = '  <script src="' . $prefix . 'assets/js/architecture.js" defer></script>';
             $html = preg_replace_callback('~^        <!-- site:architecture -->\R.*?^        <!-- /site:architecture -->~ms',

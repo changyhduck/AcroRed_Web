@@ -376,6 +376,105 @@ async function checkPages(origin, testPassword) {
     const action = name => click(`[data-architecture-action="${name}"]`);
     await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
     await checkCardMotion(2);
+    for (const prefix of ['/', '/zh-hans/']) {
+      await command('Page.navigate', { url: origin + prefix + 'index.html' });
+      await ready(prefix + 'index.html');
+      if (await evaluate("matchMedia('(width < 64rem)').matches")) await click('#nav-toggle');
+      const menu = '.site-nav-disclosure:has(a[href="vmware.html"])';
+      await click(menu + ' summary');
+      assert.equal(await evaluate(`document.querySelector('${menu}').open`), true);
+      assert.deepEqual(
+        await evaluate(`Array.from(document.querySelectorAll('${menu} a'), a => a.getAttribute('href'))`),
+        ['info_security.html', 'vmware.html', 'recovery.html', 'legacy.html']
+      );
+      await click(menu + ' a[href="vmware.html"]');
+      await ready(prefix + 'vmware.html');
+      assert.equal(await evaluate("document.querySelectorAll('.faq details').length"), 8);
+      const phase = () => evaluate("document.querySelector('.wizard').dataset.phase");
+      const countVMs = () => evaluate("document.querySelectorAll('[data-vm]:not([hidden])').length");
+      assert.equal(await evaluate("document.querySelector('#migrate').disabled"), true);
+      await click('[data-move=physical]');
+      await click('#migrate');
+      assert.equal(await phase(), 'moving');
+      await click('#restart');
+      assert.equal(await phase(), 'start');
+      let migrated = 0;
+      for (const source of ['vmware', 'hyperv', 'physical']) {
+        await click('[data-move=' + source + ']');
+        assert.equal(await phase(), 'ready');
+        assert.equal(await countVMs(), migrated);
+        await click('#migrate');
+        await waitFor(async () => await phase() === 'creating', 'VM conversion');
+        assert.equal(await countVMs(), migrated);
+        await waitFor(async () => await phase() === 'done', 'VM created');
+        assert.equal(await countVMs(), ++migrated);
+        assert.equal(await evaluate("document.querySelector('[data-move=" + source + "]').disabled"), true);
+        assert.equal(await evaluate("document.querySelector('[data-vm=" + source + "]').hidden"), false);
+        assert.equal(await evaluate("document.documentElement.scrollWidth <= innerWidth"), true);
+      }
+      await click('#restart');
+      assert.equal(await countVMs(), 0);
+      await action('compute');
+      await action('storage');
+      assert.equal(await evaluate("document.querySelector('[data-architecture]').dataset.storageHosts"), '2');
+      await action('reset');
+      assert.equal(await evaluate("document.documentElement.scrollWidth <= innerWidth"), true);
+      if (await evaluate("matchMedia('(width < 64rem)').matches")) await click('#nav-toggle');
+      await click(menu + ' summary');
+      await click(menu + ' a[href="recovery.html"]');
+      await ready(prefix + 'recovery.html');
+      assert.equal(await evaluate("document.querySelector('.site-nav a[aria-current=page]').getAttribute('href')"), 'recovery.html');
+      for (const step of ['backup', 'snapshot', 'attack', 'restore', 'initial', 'attack', 'initial']) {
+        await click(`button[data-step="${step}"]`);
+        if (step === 'restore') {
+          assert.equal(await evaluate("document.querySelector('#demo').dataset.stage"), 'transfer');
+          assert.equal(await evaluate("document.querySelector('.locked').offsetWidth > 0 && !document.querySelector('.running').offsetWidth && document.querySelector('.recovered').hidden"), true);
+          assert.equal(await evaluate("document.querySelector('.transfer u').getAnimations()[0].finished.then(() => true)"), true);
+          await sleep(100);
+        }
+        assert.equal(await evaluate("document.querySelector('#demo').dataset.stage"), step);
+        assert.equal(await evaluate("document.querySelector('[data-copy]:not([hidden])').dataset.copy"), step);
+        assert.equal(await evaluate("getComputedStyle(document.querySelector('.locked')).display !== 'none'"), step === 'attack');
+        assert.equal(await evaluate("document.querySelectorAll('.origin .running, .origin .available, .verified').length"), 4);
+        assert.equal(await evaluate("Array.from(document.querySelectorAll('.origin .running, .origin .available, .verified')).filter(el => el.offsetWidth > 0).length"), step === 'restore' ? 4 : 0);
+        if (step === 'snapshot') await click('input[value="08:00"]');
+        if (step === 'restore') assert.equal(await evaluate("document.querySelector('.recovered output').textContent"), '08:00');
+        if (step === 'initial') assert.equal(await evaluate("document.querySelector('#demo input:checked').value"), '12:00');
+        assert.equal(await evaluate("document.documentElement.scrollWidth <= innerWidth"), true);
+      }
+      assert.equal(await evaluate("document.querySelectorAll('.products a').length"), 4);
+      assert.equal(await evaluate("document.querySelectorAll('.faq details').length"), 8);
+      assert.equal(await evaluate("document.documentElement.scrollWidth <= innerWidth"), true);
+      if (await evaluate("matchMedia('(width < 64rem)').matches")) await click('#nav-toggle');
+      await click(menu + ' summary');
+      await click(menu + ' a[href="legacy.html"]');
+      await ready(prefix + 'legacy.html');
+      assert.equal(await evaluate("document.querySelector('.site-nav a[aria-current=page]').getAttribute('href')"), 'legacy.html');
+      for (const step of ['aging', 'p2v', 'replace', 'offline', 'initial', 'offline', 'initial']) {
+        await click(`button[data-step="${step}"]`);
+        assert.equal(await evaluate("document.querySelector('#demo').dataset.stage"), step);
+        assert.equal(await evaluate("document.querySelector('[data-copy]:not([hidden])').dataset.copy"), step);
+        if (step === 'p2v' || step === 'replace') {
+          assert.ok(await evaluate(`(() => {
+            const upload = document.querySelector('#demo').dataset.stage === 'p2v';
+            const rect = selector => document.querySelector('#diagram ' + selector).getBoundingClientRect();
+            const cloud = rect('.cloud');
+            const unit = rect(upload ? '.old' : '.fresh');
+            const wire = rect(upload ? '.upload' : '.network');
+            const x = upload ? wire.left + 1 : wire.right - 1;
+            return x > cloud.left + 16 && x < cloud.right - 16 &&
+              x > unit.left + 18 && x < unit.right - 18 &&
+              Math.abs(wire.top - cloud.bottom) < 1 && Math.abs(wire.bottom - unit.top) < 1;
+          })()`), step + ' must connect the cloud to the workstation');
+        }
+        assert.equal(await evaluate("getComputedStyle(document.querySelector('.new-label')).display !== 'none'"), ['replace', 'offline'].includes(step));
+        assert.equal(await evaluate("getComputedStyle(document.querySelector('.network .broken')).display !== 'none'"), step === 'offline');
+        assert.equal(await evaluate("document.documentElement.scrollWidth <= innerWidth"), true);
+      }
+      assert.equal(await evaluate("document.querySelectorAll('.products a').length"), 4);
+      assert.equal(await evaluate("document.querySelectorAll('.faq details').length"), 8);
+      assert.equal(await evaluate("document.documentElement.scrollWidth <= innerWidth"), true);
+    }
     await command('Page.navigate', { url: origin + '/info_security.html' });
     await ready('/info_security.html');
     assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll(

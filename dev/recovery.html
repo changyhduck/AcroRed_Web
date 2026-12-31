@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="keywords" content="勒索攻擊復原,避風港備份,異地備援,AcroRR,AcroBK,AcroSS,AcroNAS">
+<meta property="og:title" content="勒索攻擊復原方案｜瑞紅科技">
+<meta property="og:description" content="從企業檔案到虛擬機器，了解 AcroRR 如何從遠端建立避風港備份，為企業保留復原選擇。">
+<meta property="og:type" content="website">
+<title>勒索攻擊復原方案｜瑞紅科技</title>
+<meta name="description" content="即使沒有虛擬機器，也能用 AcroRR 將相容的檔案伺服器或 NAS 資料備份至遠端避風港。若使用 AcroFlex，還能搭配 AcroBK 保護虛擬機器。">
+<link rel="stylesheet" href="assets/css/solution.css">
+<link rel="stylesheet" href="assets/css/recovery.css">
+<script defer src="assets/js/recovery.js"></script>
+  <!-- site:assets -->
+  <link rel="canonical" href="https://www.acrored.com/recovery.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://www.acrored.com/recovery.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://www.acrored.com/zh-hans/recovery.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.acrored.com/recovery.html">
+  <link rel="stylesheet" href="assets/css/navigation.css">
+  <link rel="stylesheet" href="assets/css/languages.css">
+  <link rel="stylesheet" href="assets/css/site-theme.css">
+  <script src="assets/js/visit-tracking.js" defer></script>
+  <script src="assets/js/navigation.js" defer></script>
+  <!-- /site:assets -->
+</head>
+<body class="site-theme">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand notranslate" translate="no" href="index.html" aria-label="瑞紅科技首頁">
+        <img src="pic/acrored-wordmark.svg" width="136" height="48" alt="瑞紅科技 AcroRed Technologies, Inc.">
+      </a>
+      <button id="nav-toggle" class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>選單</button>
+      <nav id="site-nav" class="site-nav" aria-label="主要導覽">
+        <a href="index.html">首頁</a>
+                <a href="news.html">最新消息</a>
+                <details class="site-nav-disclosure">
+          <summary>產品</summary>
+          <div class="site-nav-panel">
+                        <div class="site-nav-category">
+              <a href="cloud_computing.html">雲計算</a>
+                                          <a class="site-nav-subitem" href="cloud_computing.html#host-cloud">超融合主機雲</a>
+                            <a class="site-nav-subitem" href="cloud_computing.html#smart-desktop-cloud">超融合智慧桌面雲</a>
+                            <a class="site-nav-subitem" href="cloud_computing.html#desktop-cloud">超融合桌面雲</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="cloud_storage.html">雲儲存</a>
+                                          <a class="site-nav-subitem" href="cloud_storage.html#iscsi">iSCSI儲存器</a>
+                            <a class="site-nav-subitem" href="cloud_storage.html#nas">NAS儲存器</a>
+                            <a class="site-nav-subitem" href="cloud_storage.html#airgap">避風港儲存器</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="edge_computing.html">邊計算</a>
+                                          <a class="site-nav-subitem" href="edge_computing.html#smart-office-workstation">智慧文書工作站</a>
+                            <a class="site-nav-subitem" href="edge_computing.html#smart-graphics-workstation">智慧3D繪圖工作站</a>
+                            <a class="site-nav-subitem" href="edge_computing.html#smart-industrial-workstation">智慧工控工作站</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="client.html">端裝置</a>
+                                          <a class="site-nav-subitem" href="client.html#acroviewer">虛擬桌面連線軟體(免費)</a>
+                            <a class="site-nav-subitem" href="client.html#office-thin-client">文書型精簡型電腦</a>
+                            <a class="site-nav-subitem" href="client.html#professional-thin-client">3D繪圖型精簡型電腦</a>
+                            <a class="site-nav-subitem" href="client.html#industrial-thin-client">工控型精簡型電腦</a>
+                                        </div>
+                        <div class="site-nav-category">
+              <a href="backup.html">資料保全</a>
+                                          <a class="site-nav-subitem" href="backup.html#snapshot">快照和排程快照</a>
+                            <a class="site-nav-subitem" href="backup.html#backup">備份和排程備份</a>
+                                        </div>
+                      </div>
+        </details>
+                <details class="site-nav-disclosure">
+          <summary>解決方案</summary>
+          <div class="site-nav-panel">
+            <a href="info_security.html">資安解決方案</a>
+            <a href="vmware.html">VMware 替代方案</a>
+            <a href="recovery.html" aria-current="page">勒索攻擊復原方案</a>
+            <a href="legacy.html">老舊系統延壽方案</a>
+          </div>
+        </details>
+        <a href="seeking_distributors.html">徵經銷商</a>
+                <div class="nav-language-group">
+                    <a href="about_acrored.html">關於我們</a>
+                    <details class="language-picker">
+            <summary>繁體中文</summary>
+            <ul>
+              <li><span lang="zh-Hant" aria-current="true">繁體中文</span></li>
+              <li><a href="zh-hans/recovery.html" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+            </ul>
+          </details>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main><div class="sky"><div class="wrap hero">
+<div><small>勒索攻擊復原方案</small><h1>當備份也遭到勒索攻擊，資料還能救回來嗎？</h1><h2>異地備援・資安斷點・資料復原</h2>
+<p>即使沒有虛擬機器，也能用 AcroRR 將相容的檔案伺服器或 NAS 資料備份至遠端避風港。若使用 AcroFlex，還能搭配 AcroBK 保護虛擬機器。</p>
+<div class="actions"><a class="primary" href="cloud_storage.html#airgap">探索 AcroRR →</a><a href="#demo">體驗復原流程</a><a href="#consult">預約諮詢</a></div></div>
+<img src="pic/backup-snapshot.svg" alt=""></div></div>
+<section class="wrap" id="needs"><small>企業挑戰</small><h2>哪些風險會讓備份也派不上用場？</h2>
+<div class="tiles challenges"><div class="tile"><img width="90" height="90" src="pic/about-storage.svg" alt=""><h3>備份也可能遭到破壞</h3><p>正式資料與備份放在同一環境，一次事故可能同時影響兩者。</p></div>
+<div class="tile"><img width="90" height="90" src="pic/about-client.svg" alt=""><h3>重要資料散落各處</h3><p>實體伺服器、共用儲存與虛擬機器各自管理，容易漏掉日常工作依賴的檔案。</p></div>
+<div class="tile"><img width="90" height="90" src="pic/snapshot.svg" alt=""><h3>最新版本也可能受損</h3><p>異常若沒有立即被發現，企業可能需要回到更早的版本。</p></div>
+<div class="tile"><img width="90" height="90" src="pic/about-team.svg" alt=""><h3>資料取回了，為什麼還不能復工？</h3><p>資料雖然留住了，若缺少帳號、應用或相依服務，部門仍可能無法工作。</p></div></div></section>
+<section id="demo" data-stage="initial" aria-labelledby="demo-title">
+  <div class="wrap">
+    <small>避風港備份　／　互動架構圖</small>
+    <h2 id="demo-title">從異地備份到營運復原</h2>
+    <p>依序操作或直接選擇情境，觀察企業資料、異地副本與復原環境的變化。</p>
+    <div class="steps" role="group" aria-label="選擇示範階段" hidden>
+      <button type="button" data-step="backup" aria-pressed="false"><b>01</b>執行異地備份</button>
+      <button type="button" data-step="snapshot" aria-pressed="false"><b>02</b>建立資料快照</button>
+      <button type="button" data-step="attack" aria-pressed="false"><b>03</b>模擬勒索攻擊</button>
+      <button type="button" data-step="restore" aria-pressed="false"><b>04</b>執行資料復原</button>
+      <button type="button" data-step="initial"><b aria-hidden="true">↺</b>回初始狀態</button>
+    </div>
+    <div class="map">
+      <div class="origin">
+        <h3>企業正式環境</h3>
+        <strong class="running">✓ 已恢復運作</strong>
+        <div class="device"><img src="pic/spec-nas.svg" alt=""><div><b>檔案伺服器／NAS</b><span>企業檔案、資料庫備份檔</span><strong class="available">✓ 檔案可正常存取</strong></div></div>
+        <div class="device"><img src="pic/cloud-vm.svg" alt=""><div><b>AcroFlex 虛擬機器</b><span>AcroBK → 本地備份儲存器</span><strong class="available">✓ 虛擬機器運行中</strong></div></div>
+        <div class="locked"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M4 9V6a5 5 0 0110 0v3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1" y="8" width="16" height="12" rx="3" fill="currentColor"/><path d="M9 12v4" stroke="#661b34" stroke-width="2"/></svg>來源遭加密，暫停連線</div>
+      </div>
+      <div class="bridge">
+        <div class="route request"><span>遠端發起讀取</span><i></i></div>
+        <div class="gate"><svg width="30" height="34" viewBox="0 0 32 36" aria-hidden="true"><path d="M16 2L30 7V17Q30 27 16 34Q2 27 2 17V7Z" stroke="currentColor" stroke-width="2" fill="#403524"/><path d="M9 17l5 5 9-10" stroke="currentColor" stroke-width="3" fill="none"/></svg>資安斷點</div>
+        <div class="route payload"><span>備份資料傳送</span><i></i></div>
+        <strong class="blocked">已隔離</strong>
+        <div class="route request transfer"><span>復原資料傳送中</span><i aria-hidden="true"><u></u></i></div>
+        <strong class="verified">✓ 復原驗證完成</strong>
+      </div>
+      <div class="vault">
+        <h3>遠端避風港</h3>
+        <div class="device"><img src="pic/about-shelter.svg" alt=""><div><b>AcroRR</b><span>避風港式異地備援</span></div></div>
+        <div class="history"><b>AcroSS 歷史快照</b>
+          <span class="empty">等待建立快照</span>
+          <fieldset hidden><legend>選擇已確認的復原點</legend>
+            <label><input type="radio" name="version" value="08:00">08:00</label>
+            <label><input type="radio" name="version" value="12:00" checked>12:00</label>
+            <label><input type="radio" name="version" value="16:00">16:00</label>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+    <div class="recovered" hidden><span aria-hidden="true">✓</span><img src="pic/spec-desktop.svg" alt=""><div><b>復原完成</b><p>已使用 <output>12:00</output> 的副本恢復服務。</p></div></div>
+    <div class="explain" role="status" aria-atomic="true">
+      <p data-copy="initial">檔案可直接納入避風港備份。AcroFlex 虛擬機器則先由 AcroBK 備份，兩種來源都由遠端 AcroRR 主動讀取。</p>
+      <p data-copy="backup" hidden>金色箭頭顯示 AcroRR 從遠端發出讀取請求。藍色箭頭顯示資料由來源傳往避風港，來源端無須直接寫入遠端儲存器。</p>
+      <p data-copy="snapshot" hidden>AcroSS 在避風港保留多個時間點的資料。可點選時間，指定後續要示範的復原版本。</p>
+      <p data-copy="attack" hidden>示範來源資料遭加密後中止連線。在權限分離、隔離措施有效且歷史副本仍完整的情況下，可從避風港選擇事發前的可信版本。</p>
+      <p data-copy="transfer" hidden>正在將選定的副本從遠端避風港傳回企業端的隔離復原環境。正式服務暫停，待資料與應用程式驗證完成後再恢復運作。</p>
+      <p data-copy="restore" hidden>企業正式環境已恢復運作，員工可再次存取檔案並使用應用程式。本示範將副本取回隔離環境，確認威脅已排除、資料完整且服務正常後，由乾淨的主機接手。受感染的原機仍維持隔離。</p>
+    </div>
+    <p class="note">此為概念動畫，快照時間僅供示意。實際復原取決於備份完整性、保存期間、隔離配置與可用的復原設備。</p>
+  </div>
+</section>
+<section class="band"><div class="wrap"><small>六大核心優勢</small><h2>讓不同來源的重要資料都有異地副本</h2>
+<div class="tiles benefits"><div class="tile"><img width="90" height="90" src="pic/spec-nas.svg" alt=""><h3>既有檔案也能納入</h3><p>AcroRR 能從相容的非虛擬機器資料來源建立遠端備份，保留原有系統架構。</p></div>
+<div class="tile"><img width="90" height="90" src="pic/cloud-vm.svg" alt=""><h3>保護虛擬機器</h3><p>AcroFlex 內建 AcroBK，可先備份虛擬機器，再由 AcroRR 取得異地副本。</p></div>
+<div class="tile"><img width="90" height="90" src="pic/about-shelter.svg" alt=""><h3>由遠端主動取回</h3><p>避風港儲存器主動讀取來源，可搭配獨立管理權限與隔離安排，減少正式環境直接接觸備份的機會。</p></div>
+<div class="tile"><img width="90" height="90" src="pic/backup-snapshot.svg" alt=""><h3>AcroSS 區塊級快照</h3><p>搭配 AcroSS 快照與適當的保存週期，為誤刪、資料損毀或勒索事件保留可回溯版本。</p></div>
+<div class="tile"><img width="90" height="90" src="pic/about-trust.svg" alt=""><h3>建立資安斷點</h3><p>安排獨立管理帳號與存取時段，降低正式環境發生異常時連帶影響副本的風險。</p></div>
+<div class="tile"><img width="90" height="90" src="pic/partner-support.svg" alt=""><h3>差異備份減少重複傳輸</h3><p>AcroRR 可針對變更的資料進行備份，減少大型檔案重複傳輸的頻寬與寫入需求。</p></div></div></div></section>
+<section class="light"><div class="wrap"><small>方案比較</small><h2>已經有備份，為什麼還需要避風港？</h2>
+<table aria-label="比較直接寫入與遠端主動讀取">
+<thead><tr><th scope="col">項目</th><th scope="col">常見的來源端直接寫入</th><th scope="col">AcroRR 避風港備份</th></tr></thead>
+<tbody>
+<tr><th scope="row">誰發起備份</th><td>來源端將資料寫入備份設備</td><td>遠端避風港主動讀取來源資料</td></tr>
+<tr><th scope="row">存取權限</th><td>來源端需要對備份位置有寫入權限</td><td>可限制來源端直接存取異地副本</td></tr>
+<tr><th scope="row">隔離安排</th><td>依現有網路與權限設計</td><td>搭配獨立帳號與存取時段，建立資安斷點</td></tr>
+<tr><th scope="row">歷史版本</th><td>依備份工具與保存設定</td><td>搭配 AcroSS 快照保留多個復原點</td></tr>
+</tbody></table>
+<p class="source">上表比較兩種配置。異地與離線各有用途，另須規劃離線副本、權限隔離與定期還原演練。</p>
+<h2>沿用既有環境，從重要資料開始</h2>
+<p>無須先購買 AcroFlex。既有 NAS、實體檔案伺服器、VMware 或 Hyper-V 的備份檔，都可先確認來源與存取方式是否相容。資料庫請先以應用工具建立一致性備份。</p>
+<table aria-label="不同資料，怎麼送進避風港？"><thead><tr><th scope="col">項目</th><th scope="col">企業檔案</th><th scope="col">AcroFlex 虛擬機器</th></tr></thead>
+<tbody><tr><th scope="row">保護對象</th><td>文件、設計資料或應用程式匯出的備份檔</td><td>作業系統、應用及虛擬磁碟</td></tr>
+<tr><th scope="row">本地來源</th><td>相容的檔案伺服器或儲存設備</td><td>AcroBK 產生的虛擬機器備份</td></tr>
+<tr><th scope="row">異地保護</th><td>AcroRR 取回來源資料</td><td>AcroRR 取回虛擬機器備份檔</td></tr>
+<tr><th scope="row">復原規劃</th><td>選回可信版本，核對內容及權限</td><td>另備運算環境，還原系統及相依服務</td></tr></tbody></table></div></section>
+<section class="wrap"><small>產品導覽</small><h2>從資料備份到異地保護</h2><p><a href="info_security.html#components">了解完整資安解決方案 →</a></p>
+<div class="tiles products"><a href="cloud_storage.html#airgap" class="tile"><img width="90" height="90" src="pic/about-shelter.svg" alt=""><h3>AcroRR 避風港異地備援</h3><p>由遠端主動取得重要資料，建立異地副本。</p><strong>查看產品 →</strong></a>
+<a href="cloud_storage.html#airgap" class="tile"><img width="90" height="90" src="pic/snapshot.svg" alt=""><h3>AcroSS 區塊級快照</h3><p>避風港儲存器內建快照功能，保留不同時間點的資料版本。</p><strong>了解快照 →</strong></a>
+<a href="backup.html#backup" class="tile"><img width="90" height="90" src="pic/backup-snapshot.svg" alt=""><h3>AcroBK 虛擬機器備份</h3><p>AcroFlex 內建的虛擬機器備份功能。</p><strong>查看產品 →</strong></a>
+<a href="cloud_storage.html#nas" class="tile"><img width="90" height="90" src="pic/spec-nas.svg" alt=""><h3>AcroNAS 儲存器</h3><p>提供檔案儲存，支援避風港備份。</p><strong>查看產品 →</strong></a></div></section>
+<section class="wrap faq"><small>常見問題</small><h2>導入前，您可能也想知道</h2>
+<details><summary>沒有虛擬機器也能用嗎？</summary><p>保留相容的實體檔案來源即可評估 AcroRR，無須先導入虛擬化平台。</p></details>
+
+<details><summary>AcroBK 和 AcroRR 各負責什麼？</summary><p>AcroBK 備份虛擬機器。AcroRR 將重要資料或既有備份帶到遠端避風港。</p></details>
+
+<details><summary>能保護資料庫嗎？</summary><p>建議先由資料庫工具建立一致性備份，再將備份檔納入異地保護。</p></details>
+
+<details><summary>最新檔案已經損毀怎麼辦？</summary><p>可從仍保留的歷史版本選擇可信副本。可回溯的期間取決於保存策略。</p></details>
+
+<details><summary>遠端儲存等於離線嗎？</summary><p>遠端表示地點分離。離線保存還需確保網路無法直接存取該副本。</p></details>
+
+<details><summary>可以沿用現有 NAS 嗎？</summary><p>可先確認現有設備的存取方式、讀取權限與相容性。</p></details>
+
+<details><summary>有了備份就能防止入侵嗎？</summary><p>備份著重事件後的復原，仍需做好帳號保護、修補及異常監控。</p></details>
+
+<details><summary>可以分階段導入嗎？</summary><p>先保護最重要的資料，再依業務需要擴大範圍與保存時間。</p></details>
+</section>
+<section class="wrap contact" id="consult"><h2>若明天無法使用原有設備，您最想先取回哪些資料或服務？</h2><p>企業可先保護合約、研發成果、財務紀錄或作業資料，再把相關系統納入復原規劃。優先順序由各部門對營運的影響決定。</p>
+<div class="actions"><a class="primary" href="mailto:sales@acrored.com?subject=AcroRR%20%2F%20AcroBK">諮詢異地備份與復原</a><a href="get_spec.html">索取技術資料 →</a><a href="tel:+88633526659">服務專線 03-3526659</a></div>
+<p class="note">預約會開啟郵件草稿。請勿附上帳密或正式系統資料。</p></section></main>
+  <footer class="site-footer">
+    <div>
+      <div>
+                <p>公司地址：桃園市蘆竹區南崁路一段99號11樓之3</p>
+                <p class="footer-phones">
+          <span>公司電話：<a href="tel:+88633527678">886-3-3527678</a></span>
+          <span>服務專線：<a href="tel:+88633526659">886-3-3526659</a></span>
+        </p>
+      </div>
+      <p>&copy; 2007-2027 瑞紅科技 | 版權所有</p>
+    </div>
+  </footer>
+</body></html>

@@ -41,7 +41,7 @@ function releaseFiles(): array
             $files[] = $asset;
             continue;
         }
-        if (!preg_match('~^(?:assets/css/[\w-]+\.css|assets/js/[\w-]+\.js|pic/[\w-]+\.(?:png|jpe?g|gif|svg|webp|mp4)|download/[\p{L}\p{N}_ -]+\.pdf)$~uD', $asset)) {
+        if (!preg_match('~^(?:robots\.txt|sitemap\.xml|assets/css/[\w-]+\.css|assets/js/[\w-]+\.js|pic/[\w-]+\.(?:png|jpe?g|gif|svg|webp|mp4)|download/[\p{L}\p{N}_ -]+\.pdf)$~uD', $asset)) {
             throw new RuntimeException("無效資源：$asset");
         }
         $files[] = $asset;
@@ -130,6 +130,7 @@ try {
         $kept[$name] = $hash;
     }
     runCheck('scripts/check.php', '--site', $web);
+    runCheck('scripts/check-seo.php', $web);
     foreach ($kept as $name => $hash) {
         if (hash_file('sha256', "$log/$name") !== $hash) {
             throw new RuntimeException("發布期間 log/$name 已改動，請重新發布。");

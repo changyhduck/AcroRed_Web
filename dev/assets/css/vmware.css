@@ -1,0 +1,70 @@
+#migration{--ice:#80e2ff;--mint:#78f0cb;--edge:#376184}
+.wizard[hidden],.wizard [hidden]{display:none}
+.wizard{margin:26px 0 14px;padding:clamp(12px,3vw,34px);border-radius:22px;border:1px solid var(--edge);background:radial-gradient(ellipse at top,#144264,#091e35 75%);line-height:1.5}
+.wizard button{font:inherit;cursor:pointer;color:inherit}
+.wizard button:focus-visible{outline:3px solid #ffdc85;outline-offset:3px}
+.wizard button:disabled{cursor:default}
+.wizard-bar,.console-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wizard-bar strong{font-size:clamp(17px,2vw,22px)}
+#restart{background:none;border:0;color:var(--ice);font-size:15px;padding:8px 0;flex:none}
+#restart:hover{text-decoration:underline}
+.guide,.sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.guide{margin:18px 0;color:#aac2d9;text-align:center}
+.guide b{border-bottom:3px solid var(--edge);padding-bottom:10px}
+.guide [aria-current]{color:var(--ice);border-color:currentColor}
+.guide .complete,[data-phase=done] .guide [aria-current]{color:var(--mint);border-color:currentColor}
+.sources button{display:grid;grid-template-columns:auto 1fr;align-items:center;justify-items:start;gap:3px 12px;padding:14px;border:1px solid var(--edge);background:#102f4c;border-radius:14px}
+.sources img{width:clamp(58px,7vw,92px);grid-row:1/4}
+.sources span,.inventory span{font-size:15px;color:#bfd6ea}
+.sources em{font-size:14px;color:var(--ice);font-style:normal;font-weight:bold}
+.sources button:hover:enabled,.sources [aria-pressed=true]{border-color:var(--ice);background:#10466a;box-shadow:0 0 16px #65daff24}
+.sources button.moved{border-color:#3fae96;background:#0c373f}
+.sources em{display:none}
+.sources button:not(.moved)[aria-pressed=false] em:first-of-type,
+.sources button:not(.moved)[aria-pressed=true] em:nth-of-type(2),
+.sources button.moved em:last-of-type{display:block}
+.sources em:not(:first-of-type){color:var(--mint)}
+.console-row{margin-top:18px;padding:14px 18px;border-radius:12px;background:#051728}
+#move-state strong{color:var(--ice)}
+[data-phase=done] #move-state :is(p,strong){color:var(--mint)}
+#migrate{background:var(--ice);border:0;color:#05233a;border-radius:9px;font-weight:bold;padding:11px 36px;flex:none}
+#migrate:hover:enabled{background:#bbf6ff}
+#migrate:disabled{background:#233e57;color:#a2bad0}
+.conduit{position:relative;width:2px;height:46px;margin:auto;background:#436682;color:var(--ice)}
+.conduit:after{content:"";position:absolute;bottom:4px;left:-5px;width:10px;height:10px;transform:rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0}
+.conduit i{display:none;position:absolute;width:10px;height:10px;left:-4px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+[data-phase=moving] .conduit i{display:block;animation:send-system .85s linear infinite both}
+.conduit i:nth-child(2){animation-delay:.28s}
+.conduit i:nth-child(3){animation-delay:.56s}
+.destination{padding:16px;border-radius:14px;text-align:center;border:1px solid var(--edge);background:linear-gradient(110deg,#113957,#092940)}
+.destination>strong{font-size:20px}
+.vacant,.next-source{margin-top:6px;font-size:15px}
+[data-phase=done] .destination{color:var(--mint);border-color:var(--mint);background:#0c393f}
+.inventory{display:flex;justify-content:center;gap:14px}
+.inventory>div{flex:1;min-width:0;margin-top:12px;display:grid;justify-items:center;color:var(--mint)}
+.inventory img{width:68px}
+@media(prefers-reduced-motion:no-preference){
+  [data-phase=creating] .destination{animation:create-vm .95s ease-in-out}
+  .inventory>div{animation:vm-arrival .5s ease-out both}
+}
+@keyframes send-system{0%{top:0;opacity:0}20%,80%{opacity:1}100%{top:80%;opacity:0}}
+@keyframes create-vm{50%{box-shadow:0 0 28px #69fada70;border-color:var(--mint)}}
+@keyframes vm-arrival{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media(max-width:900px){
+  .sources button{grid-template-columns:1fr;justify-items:center;text-align:center;padding:10px 2px}
+  .sources img{grid-row:auto}
+}
+@media(max-width:650px){
+  .wizard{font-size:14px;padding:12px 8px}
+  .wizard-bar strong{font-size:15px}
+  #restart,.next-source,.vacant{font-size:13px}
+  .guide,.sources,.inventory{gap:5px}
+  .sources span,.inventory span{font-size:12px}
+  .sources span{min-height:3em;display:grid;align-items:center}
+  .console-row{padding:10px;gap:8px}
+  #migrate{padding:10px 14px}
+  .conduit{height:32px}
+  .destination{padding:10px 4px}
+  .destination>strong{font-size:17px}
+  .inventory img,.sources img{width:50px}
+}

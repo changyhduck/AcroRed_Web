@@ -4,19 +4,26 @@ assets/css/cloud-computing.css
 assets/css/distributors.css
 assets/css/home.css
 assets/css/languages.css
+assets/css/legacy.css
 assets/css/navigation.css
+assets/css/recovery.css
 assets/css/site-theme.css
+assets/css/solution.css
 assets/css/spec.css
 assets/css/visit.css
+assets/css/vmware.css
 assets/js/about.js
 assets/js/architecture.js
 assets/js/cloud-computing.js
 assets/js/home-entry.js
 assets/js/home.js
 assets/js/inquiry.js
+assets/js/legacy.js
 assets/js/navigation.js
-assets/js/visit-tracking.js
+assets/js/recovery.js
 assets/js/visit-location.js
+assets/js/visit-tracking.js
+assets/js/vmware.js
 download/瑞紅科技_替代 VMware 的新選擇.pdf
 pic/about-backup.svg
 pic/about-client.svg
@@ -114,6 +121,8 @@ pic/spec-smart.svg
 pic/tc_indu.svg
 pic/tc_pro.svg
 pic/technical-info.svg
+robots.txt
+sitemap.xml
 zh-hans/about_acrored.html
 zh-hans/backup.html
 zh-hans/client.html
@@ -124,6 +133,7 @@ zh-hans/edge_computing.html
 zh-hans/get_spec.html
 zh-hans/index.html
 zh-hans/info_security.html
+zh-hans/legacy.html
 zh-hans/news.html
 zh-hans/pic/about-backup.svg
 zh-hans/pic/about-client.svg
@@ -177,4 +187,6 @@ zh-hans/pic/spec-nas.svg
 zh-hans/pic/spec-smart.svg
 zh-hans/pic/tc_indu.svg
 zh-hans/pic/tc_pro.svg
+zh-hans/recovery.html
 zh-hans/seeking_distributors.html
+zh-hans/vmware.html

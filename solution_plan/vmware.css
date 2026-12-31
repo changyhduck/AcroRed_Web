@@ -1,0 +1,24 @@
+.flow{gap:clamp(6px,2vw,24px)}
+button{cursor:pointer;font:inherit}
+.lane{text-align:center}
+.lane button,#restart{color:white;background:#123251;border:1px solid #5286ac;border-radius:12px;padding:10px}
+.lane button{width:100%;display:grid;justify-items:center;gap:3px}
+.lane img{width:clamp(54px,8vw,90px)}
+.lane button span{color:#77e2fc;font-size:15px}
+.lane button:hover,#restart:hover{border-color:#77e2fc;background:#184163}
+.lane button[aria-pressed=true]{border-color:#69dbc0;background:#0c3b44}
+.path{height:62px;width:2px;background:#345574;margin:auto;position:relative}
+.path:after{content:"";position:absolute;bottom:6px;left:-4px;width:8px;height:8px;border:solid #8bdcff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.slot{padding:9px;border-radius:12px 12px 0 0;border:1px dashed #5485ac;background:#0a253f;color:#b3cde0}
+.slot span{display:block;font-size:.9em}.lane:not(.active) .slot span,.lane:not(.active) .slot b,.active .slot em{display:none}
+.slot em{font-style:normal;line-height:3.3}
+.active .path i{display:block;width:12px;height:12px;background:#8fffe1;box-shadow:0 0 16px #58e4ff;border-radius:50%;margin-left:-5px;animation:transfer .65s ease-in 2 forwards}
+.active .slot{background:#0c514d;color:white;border:1px solid #6ce9cd;animation:arrive .5s .65s both}
+.target{background:linear-gradient(110deg,#114668,#0c344e);border-top:2px solid #5ae3d3;padding:16px 5px;text-align:center;font-size:16px}
+.target strong{font-size:22px;color:white}
+.feedback{display:flex;align-items:center;justify-content:space-between;margin:16px 0;gap:12px}
+#restart{flex-shrink:0;font-size:15px}
+@keyframes transfer{from{transform:translateY(0)}to{transform:translateY(50px)}}
+@keyframes arrive{from{transform:translateY(-12px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.active .path i,.active .slot{animation:none}}
+@media(max-width:670px){.lane button,.slot,.target{font-size:14px;padding:8px 2px}.feedback{flex-direction:column}}

@@ -91,3 +91,21 @@ P1 為安全或核心功能缺陷，應在相關功能上線前處理。P2 為�
 | R-11 | 待確認 | 基準版 `AGENTS.md` 的搜尋範例曾含一段疑似憑證的長十六進位值，現行範例已改為通用搜尋。版本歷史仍保有原值，請由憑證管理者確認來源。若曾作為金鑰使用，應撤銷並更換。[現行維護指引](../AGENTS.md) |
 
 另有一項維護決策需要確認。訪問紀錄含 IP，且第三方查詢會將查詢 IP 傳給服務商。正式啟用前應確認資料用途、保留期限、存取角色與刪除方式，並在部署文件留下對應設定。[OWASP 紀錄指引](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
+
+## 勒索攻擊復原互動示意
+
+recovery.html 以共用繁簡版產生流程維護。兩種資料來源共用遠端 AcroRR 讀取機制，AcroBK 只處理 AcroFlex 虛擬機器。assets/js/recovery.js 只切換瀏覽器中的示範狀態與選取時間，不存取實際設備或檔案。assets/css/recovery.css 以方向箭頭、色彩及文字區分讀取請求、資料傳送、隔離與復原，手機改為垂直排列。攻擊與復原情境假設已保留可信快照，原環境持續隔離。
+
+避風港互動圖的 restore 階段示範驗證完成、乾淨主機接手後的正式服務狀態。attack 與 transfer 保留紅色鎖頭。傳送動畫完成才進入 restore，切換步驟取消動畫，更換復原點重新傳送。減少動態時直接顯示結果。
+
+## 無痛遷移互動示意
+
+vmware.html 的遷移精靈以範例主機示意操作。vmware.js 控制連線、傳輸、轉換與完成狀態，保留各來源的遷移結果。所有操作在瀏覽器內完成，不蒐集連線資訊。
+
+## 老舊系統延壽方案
+
+legacy.html 沿用 solution.css。legacy.js 以 data-stage 切換五種示意狀態，由 legacy.css 呈現機台生命週期、控制權移轉與本地快取。示範不連接真實設備。簡體版由共用產生器同步。
+
+## 搜尋引擎探索與語系驗證
+
+依 siteRoutes() 的既有路徑與 HTML 語系配對維護網站地圖。調整公開路徑後用 `php dev/scripts/check-seo.php --write` 更新 dev/robots.txt 與 dev/sitemap.xml。執行 `php dev/scripts/check-seo.php` 僅驗證，不寫入頁面。發布會再次驗證暫存網站。搜尋規劃見 [SEO.md](SEO.md)。

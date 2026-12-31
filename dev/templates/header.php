@@ -41,6 +41,9 @@ $item = static function (string $href, string $label, string $page): string {
           <summary>解決方案</summary>
           <div class="site-nav-panel">
             <?= $item('info_security.html', $routes['info_security.html'][0], $page) . "\n" ?>
+            <?= $item('vmware.html', $routes['vmware.html'][0], $page) . "\n" ?>
+            <?= $item('recovery.html', $routes['recovery.html'][0], $page) . "\n" ?>
+            <?= $item('legacy.html', $routes['legacy.html'][0], $page) . "\n" ?>
           </div>
         </details>
         <?= $item('seeking_distributors.html', $routes['seeking_distributors.html'][0], $page) . "\n" ?>

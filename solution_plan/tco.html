@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AcroFlex 遷移成本試算｜瑞紅科技</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1000px;padding:4vw 18px;background:#f2f5f8;color:#162b40;font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+header{border-top:4px solid #b51c31;padding-top:16px}
+strong{color:#aa162b;letter-spacing:.08em}h1{font-size:clamp(24px,4vw,36px);margin:5px 0}
+p{margin:6px 0 14px}button,input{font:inherit;border:1px solid #b7c5cf;border-radius:7px;background:white;color:inherit;padding:6px 12px}
+button{cursor:pointer;margin:0 4px 8px 0}button:first-child{background:#aa162b;color:white;border-color:#aa162b}
+:focus-visible{outline:3px solid #2570b1}input{width:100%;text-align:right;padding:5px}input:invalid{border-color:#b51c31;background:#fff1ef}
+section,article{background:white;border:1px solid #dfe6ec;border-radius:14px;padding:16px}
+main,#cards{display:grid;gap:14px}main{grid-template-columns:3fr 2fr;margin:10px 0 20px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{padding:7px 4px;border-bottom:1px solid #e5eaef;text-align:right}
+th:first-child{text-align:left;width:44%}tbody th{font-weight:500}thead{font-size:14px;color:#465b70}
+article{border-left:4px solid #1c537a}b{display:block;font-size:21px;margin:6px 0;color:#13537a;overflow-wrap:anywhere}
+small,footer{color:#465b70;font-size:14px}#notice{font-weight:bold;color:#aa162b}
+@media(max-width:740px){main{grid-template-columns:1fr}section{padding:8px}th{font-size:14px}body{padding:14px 10px}}
+@media print{body{padding:0;background:white}nav{display:none}main{grid-template-columns:3fr 2fr}input{border:0;appearance:textfield}}
+</style>
+<header><strong>瑞紅科技　/　AcroFlex</strong><h1>遷移後，哪一年開始省下成本？</h1>
+<p>輸入兩案相同服務範圍的支出，單位為新臺幣萬元。空格以零計，請確認沒有漏列費用。</p></header>
+<nav><button id="sample">載入示範</button><button id="clear">清空</button><button onclick="window.print()">列印比較表</button></nav>
+<div id="notice"></div>
+<main><section><table><thead><tr><th>成本項目</th><th>原平台續用</th><th>遷移 AcroFlex</th></tr></thead><tbody id="rows"></tbody></table></section>
+<div id="cards" aria-live="polite"></div></main>
+<footer>累計成本 ＝ 初期支出 ＋ 每年費用 × 年數 ＋ 期間內各年追加支出。差額比例以續用成本為基準。採固定年費，未計折現、殘值與通膨。買斷費列入初期支出，遷移後仍需保留的 VMware 費用請填在雙平台共存，避免重複計算。<p>僅在本機計算，不會傳送或儲存報價。重整頁面即清空。示範金額僅供說明。</p></footer>
+<script>
+const get=id=>document.getElementById(id);
+const items=['初期｜硬體與買斷','初期｜移轉、訓練與停機','每年｜訂閱與授權','每年｜維護與保固','每年｜人力、電力與備份','每年｜雙平台共存',...Array.from({length:5},(_,i)=>'第 '+(i+1)+' 年追加支出')];
+const fields=items.map(label=>{
+ const row=get('rows').insertRow(),th=document.createElement('th');
+ th.scope='row';th.textContent=label;row.append(th);
+ return ['續用','遷移'].map(plan=>{
+ const el=document.createElement('input');
+ Object.assign(el,{type:'number',min:'0',max:'99999999',step:'0.01',placeholder:'0',autocomplete:'off',inputMode:'decimal'});
+ el.setAttribute('aria-label',plan+label);row.insertCell().append(el);return el;
+ });
+});
+const fmt=v=>(v/100).toLocaleString('zh-TW',{maximumFractionDigits:2});
+function update(){
+ const cards=get('cards');cards.replaceChildren();
+ if(fields.flat().some(e=>!e.validity.valid)){cards.textContent='請輸入 0 至 99,999,999 的金額，最多兩位小數。';return}
+ if(!fields.flat().some(e=>e.value!=='')){cards.textContent='請填寫支出，或載入示範比較三年與五年成本。';return}
+ const costs=[0,1].map(j=>{
+ const v=fields.map(pair=>Math.round(Number(pair[j].value)*100));
+ let sum=v[0]+v[1],annual=v[2]+v[3]+v[4]+v[5];
+ return v.slice(6).map(extra=>sum+=annual+extra);
+ });
+ function card(title,value,detail){
+ const box=document.createElement('article');
+ for(const [tag,line] of [['span',title],['b',value],['small',detail]]){
+ const e=document.createElement(tag);e.textContent=line;box.append(e)}
+ cards.append(box);
+ }
+ const [a,b]=costs;
+ for(const i of [2,4]){
+ const d=a[i]-b[i];
+ const ratio=a[i]&&d?'（'+(100*Math.abs(d)/a[i]).toFixed(1)+'%）':'';
+ card((i+1)+' 年累計',d?'遷移'+(d>0?'少':'多')+'支出 '+fmt(Math.abs(d))+' 萬'+ratio:'兩案成本相同','續用 '+fmt(a[i])+' 萬　／　遷移 '+fmt(b[i])+' 萬');
+ }
+ const first=a.findIndex((v,i)=>v>b[i]);
+ card('遷移累計成本首次低於續用',first<0?'五年內未出現':'第 '+(first+1)+' 年底','第 1 至 5 年各年底差額（續用減遷移，萬元）'+a.map((v,i)=>fmt(v-b[i])).join(' ／ '));
+}
+function fill(example){
+ fields.flat().forEach(e=>e.value='');
+ if(example){fields[0][0].value=30;fields[0][1].value=210;fields[2][0].value=90;fields[3][1].value=40}
+ get('notice').textContent=example?'示範金額，非原廠報價。可在遷移欄的雙平台共存填入 15，比較差異。':'';
+ update();
+}
+get('sample').onclick=()=>fill(true);
+get('clear').onclick=()=>fill(false);
+get('rows').oninput=()=>{if(get('notice').textContent)get('notice').textContent='以示範金額為基礎調整，非原廠報價。';update()};
+fill(false);
+</script>
+</html>

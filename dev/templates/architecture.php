@@ -163,5 +163,5 @@ $vmDisk = '<svg class="architecture-disk" viewBox="0 0 48 54"><use href="#af-pla
             <button type="button" data-architecture-action="storage" class="architecture-primary"><?= $copy['add_storage'] ?></button>
             <button type="button" data-architecture-action="reset"><?= $copy['reset'] ?></button>
           </div>
-          <a href="<?= $video ?>" id="open-video" aria-haspopup="dialog" aria-controls="videoModal" class="architecture-video"><?= $copy['video'] ?></a>
+          <a href="<?= $video ?>" <?= $page === 'index.html' ? 'id="open-video" aria-haspopup="dialog" aria-controls="videoModal" ' : '' ?>class="architecture-video"><?= $copy['video'] ?></a>
         </section>
