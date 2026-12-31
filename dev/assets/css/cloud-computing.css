@@ -103,3 +103,19 @@ html:has(#cloud-media[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .cloud-card:hover { transition: none; transform: none; }
 }
+
+/* 資安頁兩張圖各自占滿內容欄，放大時保留可捲動的原圖。 */
+.security-diagram.cloud-gallery {
+  max-width: 80rem;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+.security-diagram .cloud-preview img { display: block; height: auto; max-height: none; }
+.security-diagram .cloud-preview[href$=".mp4"] {
+  width: min(100%, 36rem);
+  justify-self: center;
+}
+.security-diagram .cloud-preview span { text-align: center; padding-inline: .5rem; }
+#security-perspectives { padding-top: clamp(1rem, 3vw, 3rem); }
+body:has(.security-diagram) #cloud-media:has(img:not([hidden])) { width: min(96vw, 100rem); }
+body:has(.security-diagram) #cloud-media .vm-viewport img { min-width: 90rem; }

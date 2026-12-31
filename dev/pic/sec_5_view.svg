@@ -1,7 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-weight="600" role="img" aria-labelledby="title desc">
 <title id="title">從五大構面檢視企業資安管控</title>
-<desc id="desc">NIST 網路安全框架的五大構面依序為辨識、保護、偵測、回應與復原，持續循環改善。</desc>
-<defs><linearGradient id="platform" x2="0" y2="1"><stop stop-color="#246aae"/><stop offset="1" stop-color="#123766"/></linearGradient></defs>
+<desc id="desc">NIST 網路安全框架的五大構面依序為辨識、保護、偵測、回應與復原，持續循環改善。瑞紅科技主力提供第 05 項「復原」解決方案。</desc>
+<defs><linearGradient id="platform" x2="0" y2="1"><stop stop-color="#246aae"/><stop offset="1" stop-color="#123766"/></linearGradient>
+  <linearGradient id="recovery-surface" x2=".85" y2="1">
+    <stop stop-color="#87511c"/><stop offset=".54" stop-color="#623c20"/><stop offset="1" stop-color="#352a26"/>
+  </linearGradient>
+  <linearGradient id="recovery-panel" x2="0" y2="1">
+    <stop stop-color="#443524"/><stop offset=".6" stop-color="#1d2939"/><stop offset="1" stop-color="#142337"/>
+  </linearGradient>
+  <linearGradient id="recovery-gold" x2="1" y2=".35">
+    <stop stop-color="#ffeab0"/><stop offset="1" stop-color="#ffbd55"/>
+  </linearGradient>
+  <filter id="recovery-halo" x="-30%" y="-40%" width="160%" height="180%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <path id="recovery-sector" d="M471,399A265 265 0 0 1 688,227L723,295L705,369A122 122 0 0 0 605,448L548,398Z"/>
+  <rect id="recovery-card" x="30" y="163" width="400" height="244" rx="24"/>
+</defs>
+<style>
+  .recovery-glow { opacity: .48; }
+  .recovery-trace { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .recovery-glow { animation: illuminate 3s ease-in-out infinite; }
+    .recovery-wheel { animation-delay: .6s; }
+    .recovery-trace { animation: connect 3s ease-in-out infinite; }
+    @keyframes illuminate {
+      0%, 70%, 100% { opacity: .28; }
+      30% { opacity: .96; }
+    }
+    @keyframes connect {
+      0%, 19% { stroke-dashoffset: 30; opacity: 0; }
+      26%, 45% { opacity: 1; }
+      53%, 100% { stroke-dashoffset: -95; opacity: 0; }
+    }
+  }
+</style>
 <text x="720" y="56" font-size="37" fill="#edf7ff">從五大構面檢視企業資安管控</text>
 <text x="1245" y="50" font-size="19" fill="#9bd4ff">瑞紅科技股份有限公司</text>
 <path d="M729,225A265 265 0 0 1 960,378L906,433L831,438A122 122 0 0 0 724,368L754,298Z" stroke="#6ebaff" stroke-width="3" fill="url(#platform)"/>
@@ -42,15 +75,29 @@
 <text x="230" y="663" font-size="22" fill="#fff">快速應變，調查並減輕損失</text>
 <text x="230" y="699" font-size="22" fill="#9bd4ff">回應計畫、溝通、分析</text>
 <text x="230" y="735" font-size="22" fill="#9bd4ff">緩解、改善</text>
-<path d="M471,399A265 265 0 0 1 688,227L723,295L705,369A122 122 0 0 0 605,448L548,398Z" stroke="#ffcf80" stroke-width="3" fill="url(#platform)"/>
-<text x="607" y="334" font-size="31" fill="#ffcf80">復原</text>
-<text x="607" y="365" font-size="21" fill="#edf7ff">Recover</text>
-<rect x="30" y="196" width="400" height="211" rx="24" fill="#10253c" stroke="#ffcf80" stroke-width="2"/>
-<text x="230" y="242" font-size="27" fill="#ffcf80">05   復原   Recover</text>
-<path d="M58 262h344" fill="none" stroke="#ffcf80" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="230" y="302" font-size="22" fill="#fff">啟動復原計畫，恢復業務運作</text>
-<text x="230" y="338" font-size="22" fill="#fff">檢討紀錄，避免類似事件再發生</text>
-<text x="230" y="374" font-size="22" fill="#9bd4ff">復原計畫、改善、溝通</text>
+<g id="recovery-focus">
+  <path d="M430 315H522" stroke="#d59643" stroke-width="3"/>
+  <path class="recovery-trace" d="M430 315H522" stroke="#fff4bc" stroke-width="6" stroke-linecap="round" stroke-dasharray="26 150"/>
+  <g fill="none" stroke="#ffb334" stroke-width="10" filter="url(#recovery-halo)">
+    <use class="recovery-glow" href="#recovery-card"/>
+    <use class="recovery-glow recovery-wheel" href="#recovery-sector"/>
+  </g>
+  <use href="#recovery-sector" stroke="#ffcf70" stroke-width="4" fill="url(#recovery-surface)"/>
+  <text x="607" y="334" font-size="34" fill="#ffe39a">復原</text>
+  <text x="607" y="365" font-size="21" fill="#fff5df">Recover</text>
+  <use href="#recovery-card" fill="url(#recovery-panel)" stroke="#ffcf70" stroke-width="3"/>
+  <rect x="101" y="139" width="258" height="48" rx="24" fill="url(#recovery-gold)"/>
+  <g transform="translate(134 163)" stroke="#513008" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+    <path d="M-10 -4a11 11 0 1 1 0 9M-10 -11v8h8"/>
+    <path d="M-4 0l3 3 6-6"/>
+  </g>
+  <text x="249" y="171" font-size="23" font-weight="700" fill="#392407">瑞紅科技主力方案</text>
+  <text x="230" y="237" font-size="31" font-weight="700" fill="#ffdb87">05   復原   Recover</text>
+  <path d="M58 262h344" fill="none" stroke="#ffcf80" stroke-width="2" stroke-linecap="round"/>
+  <text x="230" y="302" font-size="22" fill="#fff">啟動復原計畫，恢復業務運作</text>
+  <text x="230" y="338" font-size="22" fill="#fff">檢討紀錄，避免類似事件再發生</text>
+  <text x="230" y="374" font-size="22" fill="#ffdda0">復原計畫、改善、溝通</text>
+</g>
 <text x="720" y="473" font-size="36" fill="#79f3d2">NIST</text>
 <text x="720" y="509" font-size="24" fill="#edf7ff">網路安全</text>
 <text x="720" y="540" font-size="24" fill="#edf7ff">框架核心</text>

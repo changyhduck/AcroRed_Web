@@ -235,7 +235,7 @@ async function checkPages(origin, testPassword) {
     const hostCloudBlocks = await evaluate(`Promise.all(['nas_storage', 'shelter_storage', 'bk_struct', 'sec_solution'].map(async name => {
       const response = await fetch('/pic/' + name + '.svg');
       const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
-      return svg.getElementById('acroflex-host-cloud').textContent;
+      return Array.from(svg.querySelectorAll('#acroflex-host-cloud text'), label => label.textContent).join('\\n');
     }))`);
     checkAcroFlex(hostCloudBlocks[0]);
     for (const block of hostCloudBlocks.slice(1)) assert.equal(block, hostCloudBlocks[0]);
@@ -378,9 +378,15 @@ async function checkPages(origin, testPassword) {
     await command('Page.navigate', { url: origin + '/info_security.html' });
     await ready('/info_security.html');
     assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll(
-      'main h1, #security-videos .cloud-preview[href$=".svg"], main .cloud-card'
-    ), el => el.getAttribute('href') || el.tagName).slice(0, 4)`),
-      ['H1', 'pic/sec_solution.svg', 'pic/sec_5_view.svg', 'cloud_computing.html#host-cloud']);
+      'main h1, main .cloud-preview[href$=".svg"], #components, #security-perspectives + section h2'
+    ), el => el.getAttribute('href') || el.id || el.tagName)`),
+      ['H1', 'pic/sec_solution.svg', 'components', 'pic/sec_5_view.svg', 'H2']);
+    for (const width of [390, 1280]) {
+      await command('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: width < 600 });
+      assert(await evaluate(`Array.from(document.querySelectorAll('.security-diagram img')).every(img =>
+        img.clientWidth >= innerWidth - 52 && img.clientWidth <= innerWidth &&
+        img.clientHeight >= img.clientWidth * .53 - 1)`), 'full-width security diagrams at ' + width);
+    }
     await checkCloudCards(4);
     await checkCardMotion(4);
     assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('#components ul'), list => list.children.length)"), [1, 3, 2, 5]);
@@ -396,6 +402,24 @@ async function checkPages(origin, testPassword) {
       await click('#cloud-media button');
       await waitFor(() => evaluate("!document.querySelector('#cloud-media video').hasAttribute('src')"), 'security video released');
     }
+    for (const path of ['/pic/sec_5_view.svg', '/zh-hans/pic/sec_5_view.svg', '/pic/sec_solution.svg', '/zh-hans/pic/sec_solution.svg']) {
+      const backup = path.endsWith('sec_solution.svg');
+      const marker = backup ? 'offsite-backup' : 'recovery-focus';
+      const count = backup ? 4 : 3;
+      await command('Page.navigate', { url: origin + path });
+      await waitFor(() => evaluate(`location.pathname === '${path}' && !!document.getElementById('${marker}')`), path);
+      for (const value of ['no-preference', 'reduce']) {
+        await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value }] });
+        await waitFor(() => evaluate(`document.getAnimations().length === ${value === 'reduce' ? 0 : count}`), path + ' ' + value);
+        if (value === 'no-preference') {
+          assert.deepEqual(await evaluate('document.getAnimations().map(a => a.effect.getTiming().duration)'), Array(count).fill(3000));
+        }
+        const label = await evaluate(`document.getElementById('${marker}').textContent`);
+        assert.match(label, backup ? /AcroRR/ : /主力方案/);
+      }
+    }
+    await command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+    console.log('Browser: backup, recovery and reduced motion verified for both Chinese diagrams.');
     await command('Page.navigate', { url: origin + '/about_acrored.html' });
     await ready('/about_acrored.html');
     await checkCardMotion(12);

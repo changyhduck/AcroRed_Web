@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-weight="600" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="770" viewBox="0 0 1440 770" text-anchor="middle" font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" font-weight="600" role="img" aria-labelledby="title desc">
 <title id="title">資安解決方案架構圖</title>
 <desc id="desc">各分公司經 SD-WAN 與防火牆連接總公司 AcroFlex 超融合主機雲，包含虛擬機器、AcroServer、AcroSAN、AcroCube、AcroPFP 與 AcroBK。AcroBK 將快照與備份送至隔離區，AcroRR 跨越 40 公里以上進行避風港異地備援。</desc>
 <defs>
@@ -76,47 +76,91 @@
     <path d="M-77 28C-128 28 -124 -29 -75 -28C-62 -65 -10 -63 8 -41C40 -68 81 -47 82 -21C127 -17 124 28 78 28Z" fill="url(#platform)" stroke="#60d9ff" stroke-width="3"/>
   </g>
 
-  <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#79f3d2"/></marker>
+  <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffcc69"/></marker>
   <g id="wall">
     <rect x="-36" y="-23" width="72" height="46" rx="6" fill="#a14726" stroke="#ffc680" stroke-width="2"/>
     <path d="M-35 -8H35M-35 8H35M-13 -22V-8M15 -22V-8M0 -8V8M-13 8V22M15 8V22" fill="none" stroke="#ffcf80" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
     <path d="M0 -12L16 -6Q16 14 0 21Q-16 14 -16 -6Z" fill="#122c48" stroke="#ffdfa4" stroke-width="2"/>
     <path d="M-7 3L-2 8L8 -3" fill="none" stroke="#79f3d2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
   </g>
+  <g id="branch">
+    <use href="#af-hybrid" transform="translate(-47 -54) scale(.85)"/>
+    <use href="#wall" transform="translate(77 0) scale(.72)"/>
+  </g>
+  <g id="vault">
+    <ellipse cy="61" rx="84" ry="13" fill="#09192e" opacity=".7"/>
+    <use href="#af-storage" transform="translate(-80 -78) scale(1.45)"/>
+  </g>
+  <linearGradient id="backup-panel" x2="0" y2="1">
+    <stop stop-color="#593f24"/><stop offset="1" stop-color="#211f26"/>
+  </linearGradient>
+  <filter id="backup-halo" x="-40%" y="-80%" width="180%" height="260%">
+    <feGaussianBlur stdDeviation="5"/>
+  </filter>
+  <rect id="bk-panel" x="630" y="286" width="169" height="124" rx="17"/>
+  <rect id="rr-panel" x="1055" y="151" width="310" height="49" rx="24"/>
+<path id="bk-route" pathLength="100" d="M964 346H1005"/>
+<path id="rr-route" pathLength="100" d="M1077 270V248Q1077 217 1108 217H1312Q1343 217 1343 248V270"/>
 </defs>
-<text x="720" y="56" font-size="37" fill="#edf7ff">資安解決方案架構圖</text>
-<text x="1245" y="50" font-size="19" fill="#9bd4ff">瑞紅科技股份有限公司</text>
-<rect x="40" y="106" width="275" height="56" rx="16" fill="url(#platform)" stroke="#65dfff" stroke-width="2"/>
-<text x="177.5" y="143" font-size="27" fill="#edf7ff">各分公司</text>
-<text x="622" y="117" font-size="24" fill="#9bd4ff">總公司資訊中心（IDC）</text>
-<path d="M158 235H335L402 365" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<g transform="translate(99 187) scale(0.9)">
-<use href="#af-hybrid" x="-55" y="0"/>
+<style>
+  .backup-light { opacity: .45; fill: none; stroke: #ffbc46; stroke-width: 8; filter: url(#backup-halo); }
+  .backup-flow { opacity: 0; fill: none; stroke: #fff9cf; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 15 120; }
+  @media (prefers-reduced-motion: no-preference) {
+    .backup-light { animation: highlight 3s ease-in-out infinite; }
+    .replica { animation-delay: 1.35s; }
+    .backup-flow { animation: transfer 3s ease-in-out infinite; }
+    .offsite-flow { animation-delay: .75s; }
+    .backup-flow:not(.offsite-flow) { animation-name: snapshot; }
+    @keyframes snapshot {
+      0%, 19% { stroke-dashoffset: 15; opacity: 0; }
+      23%, 34% { opacity: 1; }
+      39%, 100% { stroke-dashoffset: -100; opacity: 0; }
+    }
+    @keyframes highlight {
+      0%, 54%, 100% { opacity: .2; }
+      23% { opacity: 1; }
+    }
+    @keyframes transfer {
+      0%, 19% { stroke-dashoffset: 15; opacity: 0; }
+      24%, 52% { opacity: 1; }
+      57%, 100% { stroke-dashoffset: -100; opacity: 0; }
+    }
+  }
+</style>
+<text x="720" y="48" font-size="36" fill="#edf7ff">資安解決方案架構圖</text>
+<text x="1310" y="43" font-size="19" fill="#9bd4ff">瑞紅科技股份有限公司</text>
+<g fill="#cdeeff" font-size="24">
+  <text x="177" y="106">各分公司</text>
+  <text x="755" y="106">總公司資訊中心（IDC）</text>
+  <text x="1325" y="106">避風港資料中心</text>
 </g>
-<text x="99" y="300" font-size="21" fill="#9bd4ff">分公司 1</text>
-<use href="#wall" x="250" y="235"/>
-<path d="M158 365H335L402 365" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<g transform="translate(99 317) scale(0.9)">
-<use href="#af-hybrid" x="-55" y="0"/>
+<path d="M16 128H342 M370 128H1168 M1196 128H1424" stroke="#538bb4" stroke-width="2"/>
+<path d="M16 128h52 M370 128h52 M1196 128h52" stroke="#6debd8" stroke-width="4" stroke-linecap="round"/>
+<g id="branches">
+  <g fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round">
+    <path d="M92 244H171L210 399L171 554H92 M92 399H271 M271 344V454 M271 344H351V454H271 M351 399H362V346H374"/>
+  </g>
+  <use href="#branch" x="56" y="244"/>
+  <use href="#branch" x="56" y="399"/>
+  <use href="#branch" x="56" y="554"/>
+  <g fill="#badfff" font-size="20">
+    <text x="56" y="302">分公司 1</text>
+    <text x="56" y="457">分公司 2</text>
+    <text x="56" y="612">分公司 N</text>
+    <text x="56" y="495" font-size="30">⋮</text>
+  </g>
+  <use href="#net" transform="translate(219 404) scale(.47 .76)"/>
+  <text x="219" y="401" font-size="19" fill="#edf7ff">Internet</text>
+  <text x="237" y="298" font-size="20" fill="#8cdcff">SD-WAN</text>
+  <use href="#wall" transform="translate(311 344) scale(.82)"/>
+  <use href="#wall" transform="translate(311 454) scale(.82)"/>
+  <g font-size="19" fill="#ffcf80">
+    <text x="133" y="665">分公司防火牆</text>
+    <text x="299" y="511">雙備援</text>
+    <text x="299" y="538">防火牆</text>
+  </g>
 </g>
-<text x="99" y="430" font-size="21" fill="#9bd4ff">分公司 2</text>
-<use href="#wall" x="250" y="365"/>
-<path d="M158 495H335L402 365" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<g transform="translate(99 447) scale(0.9)">
-<use href="#af-hybrid" x="-55" y="0"/>
-</g>
-<text x="99" y="560" font-size="21" fill="#9bd4ff">分公司 N</text>
-<use href="#wall" x="250" y="495"/>
-<text x="250" y="570" font-size="21" fill="#ffcf80">分公司防火牆</text>
-<text x="200" y="438" font-size="23" fill="#edf7ff">⋮</text>
-<path d="M402 365H529M529 305V425M529 305H630V425H529M630 365H650V284H671" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<use href="#net" x="412" y="372"/>
-<text x="412" y="370" font-size="23" fill="#edf7ff">Internet</text>
-<text x="412" y="282" font-size="23" fill="#9bd4ff">SD-WAN</text>
-<use href="#wall" x="572" y="305"/>
-<use href="#wall" x="572" y="425"/>
-<text x="548" y="492" font-size="21" fill="#ffcf80">雙備援防火牆</text>
-<g transform="translate(640 30) scale(.73)">
+<g transform="translate(340 74) scale(.78)">
 <g id="acroflex-host-cloud">
 <text x="421" y="119" font-size="33" fill="#edf7ff">AcroFlex 超融合主機雲</text>
 <g transform="translate(117 150)">
@@ -164,8 +208,10 @@
 <use href="#af-stack" x="436" y="310"/>
 <text x="555" y="341" font-size="26" fill="#edf7ff">AcroSAN</text>
 <text x="524" y="381" font-size="24" fill="#79f3d2">SDN</text>
-<text x="714" y="341" font-size="29" fill="#79f3d2">AcroBK</text>
-<text x="714" y="381" font-size="21" fill="#a0f2df">虛擬機器備份</text>
+<use href="#bk-panel" class="backup-light"/>
+<use href="#bk-panel" fill="url(#backup-panel)" stroke="#ffcc69" stroke-width="3"/>
+<text x="714" y="341" font-size="32" font-weight="700" fill="#ffda83">AcroBK</text>
+<text x="714" y="381" font-size="21" fill="#fff2ce">虛擬機器備份</text>
 <path d="M117 411V452" fill="none" stroke="#ffcf80" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 <g transform="translate(39 454)">
 <g transform="scale(1.45)" color="#ffc861">
@@ -250,31 +296,39 @@
 <text x="615" y="860" font-size="24" fill="#acc8df">通訊交換機</text>
 </g>
 </g>
-<path marker-end="url(#end)" d="M1224 284H1320V705" fill="none" stroke="#79f3d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="1320" y="184" font-size="24" fill="#79f3d2">AcroBK</text>
-<text x="1320" y="218" font-size="21" fill="#79f3d2">虛擬機器</text>
-<text x="1320" y="250" font-size="21" fill="#79f3d2">快照與備份</text>
-<rect x="953" y="712" width="435" height="164" rx="16" fill="#10233b" stroke="#43729e" stroke-width="2"/>
-<g transform="translate(1033 740) scale(1.1)">
-<use href="#af-storage" x="-55" y="0"/>
+<g id="offsite-backup">
+  <use href="#bk-route" fill="none" stroke="#ffcc69" stroke-width="4" marker-end="url(#end)"/>
+  <use href="#bk-route" class="backup-flow"/>
+  <use href="#rr-route" fill="none" stroke="#ffcc69" stroke-width="4" marker-end="url(#end)"/>
+  <use href="#rr-route" class="backup-flow offsite-flow"/>
+  <use href="#rr-panel" class="backup-light replica"/>
+  <use href="#rr-panel" fill="url(#backup-panel)" stroke="#ffcc69" stroke-width="2"/>
+  <g font-size="23" fill="#ffda83">
+    <text x="1210" y="184" font-weight="700">AcroRR · 避風港異地備援</text>
+    <text x="1009" y="249" font-size="19">快照與備份</text>
+  </g>
+  <use href="#vault" x="1077" y="346"/>
+  <use href="#vault" x="1343" y="346"/>
+  <g fill="#edf7ff" font-size="22">
+    <text x="1077" y="453">離線備份儲存器</text>
+    <text x="1343" y="453">避風港儲存器</text>
+  </g>
+  <g fill="#ffda83" font-size="19">
+    <text x="1077" y="484">內含 AcroRR</text>
+    <text x="1343" y="484">內含 AcroRR</text>
+  </g>
+  <path d="M1013 377H989V575H1426V377H1407" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round"/>
+  <use href="#wall" x="1077" y="575"/>
+  <use href="#wall" x="1343" y="575"/>
+  <use href="#net" transform="translate(1210 580) scale(.74 .84)"/>
+  <text x="1210" y="579" font-size="21" fill="#edf7ff">Internet</text>
+  <text x="1210" y="519" font-size="21" fill="#8cdcff">SD-WAN</text>
+  <text x="1210" y="630" font-size="21" fill="#badfff">距離 ＞ 40 公里</text>
+  <g font-size="19" fill="#ffcf80">
+    <text x="1077" y="676">隔離區網路</text>
+    <text x="1077" y="705">防火牆</text>
+    <text x="1343" y="676">避風港資料中心</text>
+    <text x="1343" y="705">防火牆</text>
+  </g>
 </g>
-<text x="1232" y="755" font-size="23" fill="#9bd4ff">隔離區網路</text>
-<text x="1232" y="799" font-size="27" fill="#edf7ff">離線備份儲存器</text>
-<text x="1232" y="843" font-size="22" fill="#79f3d2">內含 AcroRR</text>
-<rect x="43" y="712" width="392" height="164" rx="16" fill="#103243" stroke="#40998b" stroke-width="2"/>
-<g transform="translate(117 740) scale(1.1)">
-<use href="#af-storage" x="-55" y="0"/>
-</g>
-<text x="287" y="755" font-size="23" fill="#9bd4ff">避風港資料中心</text>
-<text x="287" y="799" font-size="27" fill="#edf7ff">避風港儲存器</text>
-<text x="287" y="843" font-size="22" fill="#79f3d2">內含 AcroRR</text>
-<path d="M436 795H952" fill="none" stroke="#64d6ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-<use href="#wall" x="510" y="795"/>
-<use href="#wall" x="877" y="795"/>
-<use href="#net" x="695" y="802"/>
-<text x="695" y="800" font-size="24" fill="#edf7ff">Internet</text>
-<text x="695" y="883" font-size="21" fill="#9bd4ff">距離 ＞ 40 公里</text>
-<text x="695" y="723" font-size="22" fill="#9bd4ff">SD-WAN</text>
-<path marker-end="url(#end)" d="M989 711V681H303V707" fill="none" stroke="#79f3d2" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="496" y="657" font-size="24" fill="#79f3d2">AcroRR  ·  避風港異地備援</text>
 </svg>
